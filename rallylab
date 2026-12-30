@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+runtime="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies"
+py="${RALLY_PYTHON:-$runtime/python/bin/python}"
+if [ ! -x "$py" ]; then py=python3; fi
+export NODE_PATH="${NODE_PATH:+$NODE_PATH:}$runtime/node/node_modules"
+export PYTHONPATH="$root/.rally-deps${PYTHONPATH:+:$PYTHONPATH}"
+exec "$py" "$root/tools/rallylab.py" "$@"
