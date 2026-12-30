@@ -1,0 +1,93 @@
+#home{--teal:#26ebd5;--lime:#caff52;--muted:#a8bacd;font-variant-numeric:tabular-nums}
+#overviewHeader{margin:20px 0 24px}
+#home h1{font-size:clamp(26px,3vw,36px);margin:14px 0 2px}
+#home>p{margin:4px 0 12px}
+#home .scope,#jump,#dashboard .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#gameScope button{font-size:14px;padding:7px 15px;border-radius:20px}
+#gameScope [aria-pressed=true]{background:var(--teal);color:#071525;font-weight:bold}
+#totals{display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(105deg,#182d40,#111d2e);border:1px solid #294359;border-radius:14px;margin:14px 0;overflow:hidden}
+.statCell{padding:16px 8px 16px clamp(12px,2vw,32px);border-right:1px solid #314053}
+.statCell span{display:block}
+.statCell strong,#dashboard .four strong{font:800 clamp(26px,3vw,40px)/1.25 system-ui;letter-spacing:-1px}
+.statCell:nth-child(3) strong{color:var(--lime)}
+.statCell:last-child strong{color:#ffb644}
+#home small{color:var(--muted);letter-spacing:0}
+.statCell small{margin-left:6px}
+#jump{column-gap:22px;font-size:14px}
+#jump a{color:#bccce2;padding-bottom:2px;border-bottom:1px solid #384a63}
+#jump a:hover{color:var(--lime)}
+#games .grid:empty{display:none}
+#games .grid{margin:12px 0 20px}
+#games .card{position:relative;padding:15px 20px}
+#games .card small{color:var(--lime)}
+#games .card strong{font-size:30px;margin:4px 0}
+#games .card:hover{background:#1b2a40}
+#dashboard{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#dashboard>*{min-width:0;scroll-margin-top:88px}
+#dashboard .dashTop{position:sticky;top:0;z-index:2;background:#0c1119f5;border-block:1px solid #2a384b;padding:12px 0}
+#dashboard .dashTop label{max-width:100%}
+#dashboard .dashTop select{max-width:min(280px,53vw)}
+#dashboard h2,#dashboard h3{margin:0}
+#dashboard h3{font-size:16px}
+#dashboard p{margin:9px 0}
+#dashboard button,#dashboard select{font-size:14px;padding:7px 11px}
+#dashboard button:hover:not(:disabled){border-color:var(--lime)}
+#dashboard .toolbar{margin:12px 0}
+#dashboard .four,#dashboard .charts,#dashboard .playGrid{display:grid;gap:14px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr))}
+#dashboard .charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+#dashboard .playGrid{grid-template-columns:minmax(0,1.85fr) minmax(305px,1fr)}
+#dashboard .four article strong{display:block;font-size:26px}
+#dashboard .leader{padding:17px;background:#141d29;text-align:left;border:1px solid #304054;border-top:3px solid var(--player);border-radius:14px}
+#dashboard .leader strong,#dashboard .leader b{color:var(--player)}
+.leader b{font-size:17px}
+.leader strong{display:inline-block;margin:8px 0}
+.leader .row span:last-child{color:#ecf1fa}
+.leader .where{padding-top:10px;margin-top:12px;border-top:1px solid #334256;color:var(--lime)}
+#dashboard th,#dashboard td{text-align:right}
+#dashboard th:first-child,#dashboard td:first-child{text-align:left}
+#dashboard .binned button{background:linear-gradient(90deg,var(--bar) var(--share),#0e1725 var(--share));width:100%;min-width:64px;text-align:right}
+#dashboard .ledger{max-height:410px}
+#dashboard .ledger th{position:sticky;top:0;background:#192638}
+#dashboard .scroll{max-width:100%}
+#dashboard #performance td,#dashboard #performance th{padding:9px 7px}
+#dashboard .rallyIndex{max-height:550px;overflow:auto}
+#dashboard .rallyIndex button{width:100%;text-align:left;margin:3px 0}
+#dashboard .rallyIndex span{float:right;color:#ffbe6d}
+#dashboard .rallyIndex button div{color:var(--muted);font-size:13px}
+#dashboard .screen{margin-top:12px;background:black;position:relative;line-height:0}
+#dashboard .screen video{aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+#dashboard .screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#dashboard .charts canvas{width:100%;display:block;cursor:crosshair;background:#0c141f;border-radius:9px;margin-top:12px}
+#dashboard .bands{height:8px;border-radius:4px;display:flex;overflow:hidden;background:#0c141f;margin-top:14px}
+#profiles h3:not(.row h3){margin-top:16px}
+#profiles p b{color:var(--teal)}
+#dashboard .caption{line-height:1.65}
+@media(max-width:920px){
+ #totals{grid-template-columns:repeat(3,1fr)}
+ #dashboard .four{grid-template-columns:1fr 1fr}
+ #dashboard .playGrid{grid-template-columns:minmax(0,1fr)}
+ #dashboard .rallyIndex{max-height:290px}
+}
+@media(max-width:600px){
+ #home h1{font-size:24px}#home>p{font-size:13px}
+ #dashboard .dashTop{gap:4px}
+ #dashboard .dashTop h2{font-size:15px}
+ #dashboard .dashTop label{font-size:0}
+ #dashboard .dashTop select{max-width:39vw}
+ #gameScope button{padding:5px 10px;font-size:13px}
+ #totals .statCell{padding:9px}
+ .statCell small{font-size:11px;margin-left:3px}
+ .statCell span{font-size:12px}
+ #dashboard .four{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboard .leader{padding:10px}
+ #dashboard .leader .row{gap:2px}
+ #dashboard .leader span,#dashboard .leader small,#dashboard .leader .where{font-size:12px}
+ #jump{gap:8px 16px}
+ #games #publicGames{grid-template-columns:100%;gap:7px}
+ #games a.card{padding:9px 14px;font-size:14px}
+ #games .card strong{float:right;font-size:22px}
+ #games .card small{display:block}
+ #games .card span{font-size:12px}
+}
+#totals .flag{display:inline-block;font-size:12px;color:#ffbe6d;margin-left:5px}
+@media(max-width:720px){#totals .flag{display:block;margin:0}}

@@ -7,9 +7,14 @@ const error = () => report('無法讀寫本機資料，請確認瀏覽器允許�
 const matchId = new URLSearchParams(location.search).get('match')
 const published = matchId === 'IMG_0005' || /^match-[0-9]{3,}$/.test(matchId)
 function openLibrary(){
-  const openDB = indexedDB.open('rally-library',1)
+  function unavailable(){
+    error()
+    if(!matchId)showOverview([])
+  }
+  let openDB
+  try{openDB=indexedDB.open('rally-library',1)}catch{return unavailable()}
   openDB.onsuccess = () => {db=openDB.result;loadLibrary()}
-  openDB.onerror = error
+  openDB.onerror = unavailable
   openDB.onupgradeneeded = () => {
     for(const key of ['matches','videos']) openDB.result.createObjectStore(key)
   }
@@ -48,8 +53,8 @@ async function loadLibrary(){
       if(!match) return report('此瀏覽器找不到該場次。')
       return review(await read('videos',id))
     }
-    const matches = await read('matches')
-    showCareers(matches)
+    const matches = await read('matches').catch(()=>{error();return []})
+    showOverview(matches).catch(()=>report("總覽載入失敗，請重新整理。"))
     for(const m of matches.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))){
       const link = document.createElement('a')
       link.className = 'card'
@@ -97,6 +102,7 @@ $('upload').onsubmit = async e => {
   }catch{error(); $('submit').disabled = false}
 }
 function review(file,auto=false){
+  $('dashboard').querySelector('video')?.pause()
   $('home').hidden = true
   $('review').hidden = false
   $('name').textContent = match.title

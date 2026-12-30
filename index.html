@@ -17,12 +17,12 @@ video{width:100%;max-height:55vh;background:black;border-radius:12px}
 #list{max-height:480px;overflow:auto}#list button{width:100%;text-align:left;margin:3px 0}
 .active{border-color:#26ebd5}output{display:block;margin:12px 0}
 [hidden]{display:none!important}
-</style><link rel="stylesheet" href="lab.css">
+</style><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="dashboard.css">
 <header><b><i>///</i> RALLY LAB　<small>2.0</small></b><a href="index.html">場次總覽</a></header>
 <output id="status" role="status"></output>
 <main id="home">
-<div class="row"><h1>我的比賽</h1><button class="primary" id="add">＋ 匯入比賽</button></div>
-<p>新影片與分析只保存在此裝置的目前瀏覽器。清除網站資料會移除紀錄，請保留原片並匯出 JSON。</p>
+<div class="row"><h1>比賽總覽</h1><button class="primary" id="add">＋ 匯入比賽</button></div>
+<p>自行匯入的影片與分析只保存在目前瀏覽器，請另存原片和 JSON。</p>
 <form hidden id="upload">
 <h2>建立場次</h2>
 <label>比賽影片（建議固定機位 MP4，每場一支）<input type="file" accept="video/*" required id="file"></label>
@@ -37,13 +37,33 @@ video{width:100%;max-height:55vh;background:black;border-radius:12px}
 </div>
 <button class="primary" id="submit">儲存並分析</button>
 </form>
+<div id="overviewHeader" hidden>
+<div class="row"><div class="scope" id="gameScope"></div><span id="rangeInfo"></span></div>
+<div id="totals"></div>
+<nav id="jump"><a href="#games">場次</a><a href="#leaders">初速排行</a><a href="#distribution">速度分布</a><a href="#log">逐拍慢動作</a><a href="#rallyReview">回合與路徑</a><a href="#trends">比賽走勢</a><a href="#performance">球員表現</a><a href="#profiles">個人復盤</a></nav>
+</div>
+<section id="games">
 <div class="grid" id="matches"></div>
 <div class="row"><h2>公開復盤</h2><a href="archive.html">前兩場合計 ↗</a></div>
 <div class="grid" id="publicGames">
 <a class="card" href="archive.html#1"><small>01　雙打</small><strong>16 – 21</strong>第一場 · 37 回合　↗<br><span>Ethan＋柏潔 vs 強哥＋志弘</span></a>
 <a class="card" href="archive.html#2"><small>02　雙打</small><strong>20 – 22</strong>第二場 · 41 回合　↗<br><span>Ethan＋柏潔 vs 強哥＋志弘</span></a>
 </div>
-<article><h2>球員資料庫</h2><p>依球員姓名合併公開與本機場次。勝率只計入已標記完賽的場次。</p><div id="career"></div></article></main>
+</section>
+<section id="dashboard" hidden>
+<div class="row dashTop"><h2 id="scopeTitle">全場分析</h2><label>分析範圍　<select id="gameSelect"></select></label></div>
+<section id="leaders"></section>
+<article id="distribution"></article>
+<article id="log"></article>
+<section id="rallyReview"></section>
+<section id="trends"></section>
+<article id="performance"></article>
+<section id="profiles"></section>
+<details><summary>統計方式與判讀限制</summary>
+<p>初速依影像平面推估，受取樣、遮擋及景深影響。缺測的拍次不計入球速排名與平均，區段均速也不計入離拍初速。接殺間隔包含羽球飛行與回拍時間。</p>
+<p>站位以側拍畫面中央為網柱，按水平距離分成前、中、後場。軌跡可用率以每秒 6 次檢查附近是否有站位紀錄，與辨識準確率不同。非側拍影片的前後場估計僅供參考。</p>
+<p>回合按關鍵事件歸類，一球只歸到一人。待確認得分不列入發球方得分率。個人勝率採有終場比分的經典兩場與已確認完賽的場次。相同的公開與本機紀錄優先採本機版本。</p></details>
+</section></main>
 <section hidden id="review">
 <div class="row"><h1 id="name"></h1><div><button id="prior" hidden>下載前版分析</button> <button id="backup">匯出 JSON ↓</button> <button id="export">匯出 CSV ↓</button></div></div>
 <p id="teams"></p>
@@ -82,4 +102,4 @@ video{width:100%;max-height:55vh;background:black;border-radius:12px}
 <p><select id="who" aria-label="球員"></select> <select id="category" aria-label="分類"></select></p><div id="list"></div></article>
 </div><div id="analysis"></div><button id="erase">移除此場與影片</button>
 </section>
-<script src="history.js"></script><script src="app.js?v=3"></script><script src="speed.js"></script><script src="overlay.js"></script><script src="analysis.js"></script><script src="lab.js?v=6"></script><script src="replay.js"></script><script src="published.js?v=2"></script></html>
+<script src="history.js?v=2"></script><script src="app.js?v=4"></script><script src="speed.js"></script><script src="overlay.js"></script><script src="analysis.js"></script><script src="lab.js?v=6"></script><script src="replay.js"></script><script src="dashboard.js"></script><script src="published.js?v=3"></script></html>

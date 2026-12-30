@@ -29,6 +29,7 @@ const publicGames=matchId ? null : (async()=>{
     const games=[]
     results.forEach((result,index)=>{
       if(result.status==='fulfilled'){
+        result.value.gameNumber=index+3
         addPublicCard(result.value,index)
         games.push(result.value)
       }else report('部分公開場次尚未載入，請稍後重新整理。')
@@ -40,15 +41,16 @@ const publicGames=matchId ? null : (async()=>{
   }
 })()
 
-async function showCareers(local){
-  const games=[...classics,...local]
+async function showOverview(local){
+  const games=classicGames()
+  const remaining=new Set(local)
   for(const game of await publicGames){
-    // Prefer a locally corrected copy of the same analysis.
-    if(!local.some(m=>m.date===game.date && m.title===game.title &&
-        m.rows[0]?.start===game.rows[0].start))games.push(game)
+    const copy=local.find(m=>m.date===game.date && m.title===game.title &&
+      m.rows[0]?.start===game.rows[0].start)
+    if(copy)remaining.delete(copy)
+    games.push(copy ? {...copy,gameNumber:game.gameNumber} : game)
   }
-  $('career').replaceChildren()
-  careers(games)
+  showDashboard([...games,...remaining])
 }
 
 function useCutTimeline(data){
