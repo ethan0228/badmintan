@@ -20,7 +20,9 @@ $('replace').onchange=async e=>{
     if(match.rows.length&&!confirm('更新此場分析？保留原片，並備份上一版分析與筆記。'))return
     const {previousAnalysis,id,...prior}=match
     if(match.rows.length)next.previousAnalysis={...prior,version:2,manual:!prior.players}
-    await save(next);location.reload()
+    await save(next)
+    if(hasAnalysis(next))location.replace(reviewURL(next.id))
+    else location.reload()
   }catch(err){report('未匯入：'+err.message)}
 }
 function element(parent,tag,text){
@@ -75,10 +77,6 @@ const toggles=options.map((name,i)=>{
 const on=i=>toggles[i].checked
 const canvas=$('fx'),ctx=canvas.getContext('2d')
 function cutInfo(){
-  if(published){
-    $('cutInfo').textContent='公開剪輯 · '+v.duration.toFixed(1)+' 秒 · 特效已嵌入影片。播放與回看使用成片秒數，下載的分析檔保留原片時間。'
-    return
-  }
   const seconds=match.rows.reduce((n,r)=>n+r.end-r.start,0)
   const cut=on(7)&&match.rows.length>0
   $('movie').textContent=cut?'匯出回合 MP4':'匯出全片 MP4'
@@ -138,7 +136,6 @@ function setup(){
   $('full').onclick=()=>$('stage').requestFullscreen?.()
   $('modes').onclick=e=>{
     if(e.target.tagName!=='BUTTON')return
-    if(published && mode!==e.target.textContent)switchPublished(e.target.textContent)
     mode=e.target.textContent
     for(const b of $('modes').children)b.classList.toggle('active',b===e.target)
     paint()
@@ -174,7 +171,7 @@ function paint(){
   $('timeline').value=t
   $('clock').textContent=t.toFixed(2)+' / '+v.duration.toFixed(1)+' s'
   ctx.clearRect(0,0,960,H)
-  if(published||mode==='ORIGINAL')return
+  if(mode==='ORIGINAL')return
   const rows=match.rows,r=rows.find(x=>x.start<=t&&t<x.end)
   rallyOverlay(ctx,match,r,t,mode,on,H)
 }
@@ -196,13 +193,13 @@ function analytics(){
   }
   if(selected?.shots?.some(h=>Array.isArray(h.samples))){
     const details=element(shots,'details')
-    element(details,'summary',published?'球心取樣 · 點擊原片影格定位成片':'球心取樣 · 點擊影格定位原片')
+    element(details,'summary','球心取樣 · 點擊影格定位原片')
     for(const h of selected.shots){
       if(!Array.isArray(h.samples))continue
       element(details,'p',h.player+' · '+h.type+' · '+(h.scale??'—')+' px/m · '+h.samples.length+' 格　'+(h.review||''))
       for(const [f,x,y] of h.samples){
         const btn=element(details,'button',f+' ('+x+', '+y+')')
-        btn.onclick=()=>{v.pause();stopAt=null;v.currentTime=(f+(published?selected.frameOffset:0))/(match.fps||30)}
+        btn.onclick=()=>{v.pause();stopAt=null;v.currentTime=f/(match.fps||30)}
       }
     }
   }
@@ -251,7 +248,7 @@ function analytics(){
       result.replaceChildren()
       const items=records.filter(({h})=>kind==='全部'||(kind==='待複核'?h.review:h.type===kind))
       for(const b of filters.children)b.classList.toggle('active',b.value===kind)
-      table(result,['回合／拍','球員','球種',published?'成片秒':'原片秒','估速 km/h','接殺 ms','回看'],items.map(({i,j,h})=>[i+1+' / '+(j+1),h.player,h.type,h.time,h.speed,h.ms]))
+      table(result,['回合／拍','球員','球種','原片秒','估速 km/h','接殺 ms','回看'],items.map(({i,j,h})=>[i+1+' / '+(j+1),h.player,h.type,h.time,h.speed,h.ms]))
       const rows=result.querySelectorAll('tr')
       items.forEach(({row,h},i)=>{
         const button=element(rows[i+1].lastChild,'button',h.review?'▶ 待複核':'▶ 慢動作')

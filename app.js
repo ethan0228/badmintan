@@ -6,6 +6,8 @@ const report = text => statusLine.textContent = text
 const error = () => report('無法讀寫本機資料，請確認瀏覽器允許網站儲存且空間足夠。')
 const matchId = new URLSearchParams(location.search).get('match')
 const published = matchId === 'IMG_0005' || /^match-[0-9]{3,}$/.test(matchId)
+const reviewURL=id=>'archive.html?match='+encodeURIComponent(id)
+const hasAnalysis=data=>data.players?.length===4&&data.rows.length>0
 function openLibrary(){
   function unavailable(){
     error()
@@ -51,6 +53,8 @@ async function loadLibrary(){
     if(id){
       match = await read('matches',id)
       if(!match) return report('此瀏覽器找不到該場次。')
+      if(hasAnalysis(match)&&!new URLSearchParams(location.search).has('edit'))
+        return location.replace(reviewURL(id))
       return review(await read('videos',id))
     }
     const matches = await read('matches').catch(()=>{error();return []})
@@ -58,7 +62,7 @@ async function loadLibrary(){
     for(const m of matches.sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))){
       const link = document.createElement('a')
       link.className = 'card'
-      link.href = '?match='+m.id
+      link.href = hasAnalysis(m)?reviewURL(m.id):'?match='+m.id
       const parts = {small:m.date,h2:m.title,strong:score(m.rows),span:m.teamA+' vs '+m.teamB+' · '+m.rows.length+' 回合'}
       for(const [tag,text] of Object.entries(parts)){
         link.appendChild(document.createElement(tag)).textContent = text
@@ -97,6 +101,7 @@ $('upload').onsubmit = async e => {
     }
     report('正在儲存影片…')
     await save(match,file)
+    if(hasAnalysis(match))return location.assign(reviewURL(match.id))
     history.replaceState(null,'','?match='+match.id)
     review(file,!$('ai').files.length)
   }catch{error(); $('submit').disabled = false}
@@ -105,6 +110,7 @@ function review(file,auto=false){
   $('dashboard').querySelector('video')?.pause()
   $('home').hidden = true
   $('review').hidden = false
+  $('openReview').href=reviewURL(match.id)
   $('name').textContent = match.title
   $('teams').textContent = match.date+'　 A · '+match.teamA+'　 B · '+match.teamB
   v.onerror = () => report('影片無法播放，請確認格式。')
@@ -114,9 +120,10 @@ function review(file,auto=false){
     edit(match.rows[0])
     if(auto) scan()
   }
-  v.src = published ? matchId+'/LAB.mp4' : URL.createObjectURL(file)
+  v.src = URL.createObjectURL(file)
 }
 function render(){
+  $('openReview').hidden=!hasAnalysis(match)
   const rows = match.rows, done = rows.filter(r=>r.winner)
   $('score').textContent = (match.complete?'已確認　A ':'推估　A ')+score(rows)+' B'
   const avg = done.reduce((sum,r)=>sum+r.end-r.start,0)/(done.length||1)

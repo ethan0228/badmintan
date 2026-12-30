@@ -1,0 +1,42 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const vm=require('node:vm')
+const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8')
+const context={}
+vm.runInNewContext(read('history.js')+'\n'+read('review-data.js'),context)
+const {toReviewData,reviewProfiles}=context
+const validate=require('../analysis.js')
+const third=validate(JSON.parse(read('IMG_0005/RallyLab.json')),Infinity,'IMG_0005')
+const game=toReviewData(third,3,false)
+const hits=game.rows.flatMap(r=>r.hits)
+assert.equal(game.rows.length,41)
+assert.equal(game.rows.at(-1).post.join('-'),'17-20')
+assert.equal(game.rows.filter(r=>r.w<0).length,4)
+assert.equal(hits.length,157)
+assert.equal(hits.filter(h=>h.ms).length,11)
+assert.equal(hits.filter(h=>h.review).length,31)
+assert.equal(hits.filter(h=>h.k==='F').length,20)
+assert.equal(Object.keys(reviewProfiles(game)).length,4)
+const csv=read('IMG_0005/Shots.csv').trim().split('\n').slice(1)
+for(const h of hits){
+  const r=game.rows[h.i]
+  assert.equal(r.g,3)
+  assert.equal(r.hi-r.lo,Math.round(r.b)-Math.round(r.a))
+  const replay=(r.pos+Math.max(0,h.f-r.lo))/30
+  assert.ok(Math.abs(replay-Number(csv[h.id].split(',')[7]))<.001)
+}
+const local=toReviewData(third,1,true)
+for(const r of local.rows)assert.equal(r.pos,r.lo)
+const next=validate(JSON.parse(read('RallyLab.json')),Infinity,'match-004')
+next.rows[0].headline='<待確認>'
+delete next.rows[0].tracks
+delete next.rows[0].ball
+delete next.rows[0].shots[0].speed
+const fourth=toReviewData(next,4,false)
+assert.equal(fourth.rows[0].g,4)
+assert.equal(fourth.rows[0].title,'&lt;待確認&gt;')
+assert.equal(fourth.rows[0].hits[0].v,null)
+assert.equal(fourth.rows[0].ball.length,0)
+assert.equal(Object.keys(reviewProfiles(fourth)).length,4)
+console.log('PASS · 第三場逐拍時間、未計分回合、本機原片時間、模擬第四場與缺值處理')
