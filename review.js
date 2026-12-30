@@ -1,6 +1,7 @@
 function startReview(D){
 const extra=!!D.source
 if(extra)mountMatch(D)
+else refreshClassic(D)
 const {rows:R,names:N,colors:C,cats:K}=D,$=id=>document.getElementById(id),v=$('v'),players=[...'EBGT'],team=p=>'EB'.includes(p)?0:1,tn=extra?[D.source.teamA,D.source.teamB].map(escapeText):['Ethan／柏潔','強哥／志弘'],clk=x=>[Math.floor(x/60),Math.floor(x%60)].map(n=>String(n).padStart(2,'0')).join(':'),len=r=>(r.b-r.a)/30,at=r=>r.pos/30,finish=r=>(r.pos+r.hi-r.lo)/30,score=r=>r.post.join(' – '),sum=(rows,f)=>rows.reduce((s,r)=>s+ +f(r),0),pct=(a,b)=>b?Math.round(a*100/b)+'%':'—',num=n=>String(n).padStart(2,'0'),dot=p=>'<span style="color:'+C[p]+'"><i class="dot"></i>'+N[p]+'</span>';
 const drawFX=D.local?mountLocalFX(D,v):null
 const media=mode=>!extra?(mode?'02_Rally_Lab.mp4':'01_Rally_Live.mp4'):D.local?D.video:D.source.id+'/'+(mode?'LAB':'LIVE')+'.mp4'
@@ -9,6 +10,8 @@ const fullLabel=g=>D.local?'本機場次':'第 '+g+' 場'
 const speedText=s=>s.v??(s.average?s.average+' 均速':'—')
 const speedSort=(a,b)=>(b.v||0)-(a.v||0)
 let cur=-1,loop=false,lab=true,scope='',filtered=R,hidden=new Set(),seeking=false;
+$('type').add(new Option('已複核','reviewed'))
+if(!extra)$('type').add(new Option('得分待確認','unknown'))
 for(const p of players)$('who').add(new Option(extra?D.source.players[players.indexOf(p)]:N[p],p));for(const k in K)$('type').add(new Option(K[k],k));
 const hits=R.flatMap(r=>r.hits), shotClock=s=>(R[s.i].pos+s.f-R[s.i].lo)/30;
 const kinds=D.types, mean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):'—';
@@ -103,16 +106,22 @@ filtered=R.filter(r=>{
   const fx=extra?r.fx:r.fx.map(e=>e[3][0])
   const player=!p||(k==='serve'?p===r.s:k==='fx'?fx.includes(p):K[k]?r.p===p:
     r.s===p||r.p===p||fx.includes(p)||r.hits.some(h=>h.p===p))
-  const category=!k||k==='serve'||k===r.k||k==='check'&&r.check||k==='fx'&&fx.length||
+  const category=!k||k==='serve'||k===r.k||k==='check'&&r.check||k==='reviewed'&&r.reviewed&&!r.check||k==='fx'&&fx.length||
     k==='long'&&len(r)>=5.9999||k==='unknown'&&r.w<0
   return (!g||r.g==g)&&player&&category
 })
 $('count').textContent=filtered.length+' / '+R.length;
-$('list').innerHTML=filtered.map(r=>'<button class="entry" id="e'+r.id+'" data-id="'+r.id+'"><div class="id">'+num(r.n)+'<small>'+label(r.g)+'</small></div><div><b>'+r.title+'</b>'+(r.check?'<em>待核</em>':'')+'<small>'+N[r.s]+' 發球 · '+len(r).toFixed(1)+' 秒</small></div><div class="sc '+(r.w<0?'warn':r.w?'b':'a')+'">'+(r.w<0?'待確認':score(r))+'<small>'+clk(r.a/30)+'</small></div></button>').join('')||'<div class="pad small">沒有符合條件的回合，請調整篩選。</div>';mark()}
+$('list').innerHTML=filtered.map(r=>'<button class="entry" id="e'+r.id+'" data-id="'+r.id+'"><div class="id">'+num(r.n)+'<small>'+label(r.g)+'</small></div><div><b>'+r.title+'</b>'+(r.check?'<em>待核</em>':r.reviewed?'<em>已複核</em>':'')+'<small>'+N[r.s]+' 發球 · '+len(r).toFixed(1)+' 秒</small></div><div class="sc '+(r.w<0?'warn':r.w?'b':'a')+'">'+(r.w<0?'待確認':score(r))+'<small>'+clk(r.a/30)+'</small></div></button>').join('')||'<div class="pad small">沒有符合條件的回合，請調整篩選。</div>';mark()}
 function mark(){document.querySelector('.entry.sel')?.classList.remove('sel');let el=$('e'+cur);if(el){el.classList.add('sel');let l=$('list'),y=el.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y+el.offsetHeight>l.clientHeight)l.scrollTop+=y-l.clientHeight/2+32}
 $('next').disabled=!filtered.some(r=>r.id>cur);$('prev').disabled=!filtered.some(r=>r.id<cur)}
 function choose(g='',p='',k=''){$('games').value=g;$('who').value=p;$('type').value=k;filter()}
-$('list').onclick=e=>{let b=e.target.closest('button');if(b)go(+b.dataset.id)};
+$('list').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const reviewing=['check','reviewed','unknown'].includes($('type').value)
+ if(reviewing)editor.open()
+ go(+b.dataset.id,true,reviewing&&window.innerWidth<=1000)
+};
 for(let id of ['games','who','type'])$(id).onchange=filter;
 $('clear').onclick=()=>choose();$('next').onclick=()=>go(filtered.find(r=>r.id>cur)?.id);$('prev').onclick=()=>go(filtered.findLast(r=>r.id<cur)?.id);$('replay').onclick=()=>go(cur);
 $('loop').onclick=()=>{resetClip();loop=!loop;$('loop').classList.toggle('active',loop)};
@@ -150,11 +159,25 @@ $('bird').onclick=e=>{let {x,y}=mouse(e),best=1e6,t;for(let [i,u,h] of R[cur].ba
 function pointer(){let r=R[cur],f=v.currentTime*30-r.pos+r.lo,x=45+534*Math.min(1,Math.max(0,(f-r.a)/(r.b-r.a)));$('pin').setAttribute('x1',x);$('pin').setAttribute('x2',x);
 for(const s of r.hits)$('hit'+s.id).classList.toggle('now',f>=s.f&&f<s.f+22);
 let pt=r.ball.flat().find(t=>Math.abs(t[0]-f)<.6);$('spot').innerHTML=pt?circle(...xy(pt[1],pt[2]),6,'#caff52'):''}
-function focusRow(i){if(i==cur)return;cur=i;let r=R[i];$('clipInfo').hidden=true;hitButtons(r);mark();$('tag').textContent=' ／ '+fullLabel(r.g)+' · '+num(r.n);
-$('cue').innerHTML='<div class="between"><h3>'+label(r.g)+'　'+num(r.n)+'　'+r.title+'</h3><div class="tags"><span class="pill">'+(r.p==='-'?'':N[r.p]+' · ')+K[r.k]+'</span>'+(r.check?'<span class="warn small">待複核</span>':'')+'</div></div><p>'+r.note+'</p>'+
+const editor=mountRulingEditor(D,()=>{
+  if(extra)mountMatch(D,true)
+  else refreshClassic(D)
+  const id=cur
+  cur=-1
+  filter()
+  setScope(scope)
+  renderProfiles()
+  focusRow(id)
+  drawFX?.(lab?'LAB':'LIVE')
+},id=>go(id,false))
+function focusRow(i){if(i==cur)return;cur=i;let r=R[i];editor.show(r);$('clipInfo').hidden=true;hitButtons(r);mark();$('tag').textContent=' ／ '+fullLabel(r.g)+' · '+num(r.n);
+$('cue').innerHTML='<div class="between"><h3>'+label(r.g)+'　'+num(r.n)+'　'+r.title+'</h3><div class="tags"><span class="pill">'+(r.p==='-'?'':N[r.p]+' · ')+K[r.k]+'</span>'+(r.check?'<span class="warn small">待複核</span>':'')+'</div></div><p>'+(r.reviewed?'原觀察 · ':'')+r.note+'</p>'+
 (r.reason?'<p class="small"><b>判讀依據'+(r.keyShot?' · 第 '+r.keyShot+' 拍':'')+'</b>　'+r.reason+'</p>':'')+
 '<div class="hint">原片 '+clk(r.a/30)+'　·　'+len(r).toFixed(1)+' 秒　·　'+N[r.s]+' 發球　·　<span class="'+(r.w<0?'warn':r.w?'b':'a')+'">'+ (r.w<0?'得分待確認':tn[r.w]+' 得分')+'</span>　'+r.score.join('–')+' → '+score(r)+(!extra&&r.id===58?'　·　暫停後依報分校準':'')+'</div>';plot();pointer()}
-function sync(){if(!seeking&&cur>=0){let t=v.currentTime;watchClip(t);if(loop&&!v.paused&&!v.seeking&&t>=finish(R[cur])-.025&&t<finish(R[cur])+.25){v.currentTime=at(R[cur]);return}
+function sync(){if(!seeking&&cur>=0){let t=v.currentTime;watchClip(t);if(editor.active()&&!loop&&!v.paused&&t>=finish(R[cur])-.025&&t<finish(R[cur])+.25){
+  v.pause();v.currentTime=Math.max(at(R[cur]),finish(R[cur])-.034);return
+}
+if(loop&&!v.paused&&!v.seeking&&t>=finish(R[cur])-.025&&t<finish(R[cur])+.25){v.currentTime=at(R[cur]);return}
 if(drawFX){
   if(!v.paused&&!v.seeking&&!R.some(r=>t>=at(r)&&t<finish(r))){
     const next=R.find(r=>at(r)>t)
@@ -189,9 +212,13 @@ return '<tr><td>'+dot(p)+'</td><td>'+button('serve',ser)+'</td><td>'+pct(ok,know
 $('statnote').textContent='發球方得分率是該球員發球時，全隊拿下此分的比例，分母不含得分待確認的回合。每球只標一項關鍵事件，括號內為其中待複核的球數。另有 '+rows.filter(r=>r.k=='R'||r.k=='X').length+' 球未分類或末拍待核。點表格中的數字，可回看相符回合。'}
 $('stats').onclick=e=>{let b=e.target.closest('button');if(b){choose(scope,b.dataset.p,b.dataset.k);go(filtered[0]?.id,true,true)}}
 $('scope').onclick=e=>{let b=e.target.closest('button');if(b)setScope(b.dataset.s)}
+function renderProfiles(){
 const notes=extra?reviewProfiles(D):classicNotes
 $('profiles').innerHTML=players.map(p=>{let [title,a,b,c,ids]=notes[p],pts=R.flatMap(r=>r.paths[p]).filter(Boolean),zones=[0,0,0];for(let pt of pts)zones[Math.min(2,Math.floor(Math.abs(pt[0]-480)/160))]++;
-return '<article class="profile panel pad"><div class="line"><h3>'+dot(p)+'</h3><b>'+title+'</b></div><div class="bands">'+zones.map((n,i)=>'<span style="width:'+pct(n,pts.length)+';background:'+C[p]+';opacity:'+(1-i*.27)+'"></span>').join('')+'</div><small>畫面位置估計　'+zones.map((n,i)=>['前','中','後'][i]+' '+pct(n,pts.length)).join('　')+'</small><p><label>'+(extra?'表現':'優勢')+'</label>'+a+'</p><p><label>'+(extra?'復盤':'留意')+'</label>'+b+'</p><p><label>練習</label>'+c+'</p>'+ids.map(i=>'<button data-i="'+i+'">▶ '+label(R[i].g)+' · '+num(R[i].n)+'　'+R[i].title+'</button>').join('')+'</article>'}).join('')
+const totals=R.some(r=>r.reviewed)?'<p>'+(extra?'本場':'前兩場合計')+' · '+['A','D','S','U','O'].map(k=>K[k]+' '+R.filter(r=>r.p===p&&r.k===k).length).join(' ／ ')+'</p><small>以下為原分析與練習建議</small>':''
+return '<article class="profile panel pad"><div class="line"><h3>'+dot(p)+'</h3><b>'+title+'</b></div>'+totals+'<div class="bands">'+zones.map((n,i)=>'<span style="width:'+pct(n,pts.length)+';background:'+C[p]+';opacity:'+(1-i*.27)+'"></span>').join('')+'</div><small>畫面位置估計　'+zones.map((n,i)=>['前','中','後'][i]+' '+pct(n,pts.length)).join('　')+'</small><p><label>'+(extra?'表現':'優勢')+'</label>'+a+'</p><p><label>'+(extra?'復盤':'留意')+'</label>'+b+'</p><p><label>練習</label>'+c+'</p>'+ids.map(i=>'<button data-i="'+i+'">▶ '+label(R[i].g)+' · '+num(R[i].n)+'　'+R[i].title+'</button>').join('')+'</article>'}).join('')
+}
+renderProfiles()
 $('profiles').onclick=e=>{let b=e.target.closest('button');if(b){choose();go(+b.dataset.i,true,true)}}
 $('quick').onclick=$('profiles').onclick;
 watchReplay(v);
@@ -203,9 +230,15 @@ if(extra)v.addEventListener('loadedmetadata',()=>{
 $('loading').hidden=true
 const initialGame = !extra && ['#1','#2'].includes(location.hash) ? location.hash.slice(1) : '';
 mountSpeeds();choose(initialGame);focusRow(filtered[0].id);setScope(initialGame);tick();
-if(initialGame==='2'){
-  if(v.readyState)go(filtered[0].id,false,true);
-  else v.addEventListener('loadedmetadata',()=>go(filtered[0].id,false,true),{once:true});
+const requested=Number(new URLSearchParams(location.search).get('rally'))
+const target=filtered.find(r=>r.n===requested)
+if(target||initialGame==='2'){
+  const start=()=>{
+    go((target||filtered[0]).id,false,true)
+    if(target)editor.open()
+  }
+  if(v.readyState)start()
+  else v.addEventListener('loadedmetadata',start,{once:true})
 }
 window.addEventListener('hashchange',()=>{
   if(extra||!['#1','#2',''].includes(location.hash))return;

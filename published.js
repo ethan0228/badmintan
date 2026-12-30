@@ -1,7 +1,7 @@
 async function publicData(id){
   const response=await fetch(id+'/RallyLab.json',{cache:'no-cache'})
   if(!response.ok)throw Error('無法讀取公開分析')
-  return validateAnalysis(await response.json(),Infinity,id)
+  return RallyCalls.loadPublic(validateAnalysis(await response.json(),Infinity,id))
 }
 
 function addPublicCard(game,index){
@@ -10,10 +10,12 @@ function addPublicCard(game,index){
   card.className='card'
   const pending=game.rows.filter(row=>!row.winner).length
   const num=index+3
+  const reviewed=game.rows.filter(r=>r.reviewed).length
   element(card,'small',String(num).padStart(2,'0')+'　'+game.date+(game.complete?'':' · 推估'))
   element(card,'strong',score(game.rows))
   element(card,'div','第 '+num+' 場 · '+game.rows.length+' 回合'+(pending?' · '+pending+' 球待確認':'')+' ↗')
   element(card,'span',game.teamA+' vs '+game.teamB)
+  if(reviewed)element(card,'div','本機已複核 '+reviewed+' 球')
 }
 
 const publicGames=matchId ? null : (async()=>{
@@ -40,7 +42,13 @@ const publicGames=matchId ? null : (async()=>{
 })()
 
 async function showOverview(local){
+  RallyCalls.classic(classicData)
   const games=classicGames()
+  games.forEach((g,i)=>{
+    const card=$('publicGames').children[i]
+    card.querySelector('strong').textContent=g.rows.at(-1).post.join(' – ')
+    if(g.rows.some(r=>r.reviewed))element(card,'div','本機已複核')
+  })
   const remaining=new Set(local)
   for(const game of await publicGames){
     const copy=local.find(m=>m.date===game.date && m.title===game.title &&
@@ -48,9 +56,29 @@ async function showOverview(local){
     if(copy)remaining.delete(copy)
     // A saved import may predate the published rally rulings. Leave it intact in the library.
     const older=copy&&game.rows.every(r=>r.reason)&&!copy.rows.some(r=>r.reason)
-    games.push(copy&&!older ? {...copy,gameNumber:game.gameNumber} : game)
+    games.push(copy&&!older&&!game.rows.some(r=>r.reviewed) ? {...copy,gameNumber:game.gameNumber} : game)
   }
   showDashboard([...games,...remaining])
+  try{
+    const scope=sessionStorage.getItem('rallylab:scope')
+    sessionStorage.removeItem('rallylab:scope')
+    const menu=$('gameSelect')
+    if(scope&&scope!=='all'&&Array.from(menu.options).some(o=>o.value===scope)){
+      menu.value=scope
+      menu.onchange()
+    }
+  }catch{}
+}
+
+// Reload stale overview data when navigating back or reviewing in another tab.
+if(!matchId){
+  const refresh=()=>{
+    if(!$('upload').hidden)return
+    try{sessionStorage.setItem('rallylab:scope',$('gameSelect').value)}catch{}
+    location.reload()
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+  window.addEventListener('storage',e=>{if(e.key?.startsWith(RallyCalls.prefix))refresh()})
 }
 
 // Keep old shared links working.

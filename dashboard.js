@@ -6,7 +6,7 @@ function classicGames(){
   return [1,2].map(n=>{
     const rallies=rows.filter(r=>r.g===n).map(r=>({
       start:r.a/30,end:r.b/30,offset:(r.pos-r.lo)/30,post:r.post,before:r.score,
-      classicId:r.id,winner:'AB'[r.w],server:names[r.s],player:names[r.p],
+      classicId:r.id,winner:'AB'[r.w],server:names[r.s],player:r.p==='-'?'':names[r.p],reviewed:r.reviewed,reason:r.reason,
       kind:cats[r.k],headline:r.title,note:r.note,check:r.check,
       segments:r.ball.map(seg=>seg.map(normalize)),
       tracks:Object.fromEntries(codes.map(k=>[names[k],r.paths[k].flatMap((pt,i)=>
@@ -16,7 +16,7 @@ function classicGames(){
     }))
     return {id:'classic-'+n,gameNumber:n,classic:true,players,rows:rallies,
       teamA:players.slice(0,2).join('＋'),teamB:players.slice(2).join('＋'),
-      final:rallies.at(-1).post,fps:30}
+      final:rallies.every(r=>r.winner)?rallies.at(-1).post:null,fps:30}
   })
 }
 
@@ -58,7 +58,7 @@ function showDashboard(input){
   const bySpeed=(a,b)=>(b.initial||0)-(a.initial||0)
   const loc=r=>r.game.short+' / '+String(r.n).padStart(2,'0')
   const long=r=>r.duration>=5.9999
-  const needsReview=r=>r.check||r.trackingReview||!r.winner
+  const needsReview=r=>r.check||(!r.reviewed&&r.trackingReview)||!r.winner
   const eventNames=['有效進攻','防守反擊','發球失誤','非受迫性失誤','主動失誤']
   const bins=['< 60','60–99','100–139','140–179','180+']
   const bin=h=>[60,100,140,180,Infinity].findIndex(t=>h.initial<t)
@@ -267,7 +267,7 @@ function showDashboard(input){
     const caption=box(main,'caption'),tags=box(main,'toolbar'),details=box(main)
     const picker=box(side,'toolbar')
     const who=select(picker,'回合球員',[['全部球員',''],...people])
-    const by=select(picker,'回合分類',[['全部分類',''],'發球','得分待確認','待複核','長回合',...unique(rows.map(r=>r.kind).filter(Boolean))])
+    const by=select(picker,'回合分類',[['全部分類',''],'發球','得分待確認','待複核','已複核','長回合',...unique(rows.map(r=>r.kind).filter(Boolean))])
     const found=el(side,'p')
     const index=box(side,'rallyIndex')
     const legend=box(section,'toolbar')
@@ -362,9 +362,12 @@ function showDashboard(input){
     })
     function showSelection(r,h){
       current.textContent=loc(r)+'　'+(r.headline||r.kind||'回合')+' · '+r.post.join(' – ')
-      link.href=r.game.link
-      caption.textContent=(r.server?r.server+' 發球 · ':'')+(r.winner?r.winner+' 隊得分':'得分待確認')+' · '+r.duration.toFixed(2)+' 秒　'+(r.note||'')
-      if(r.kind)caption.textContent+='　'+[r.player,r.kind,r.keyShot?'第 '+r.keyShot+' 拍':'',needsReview(r)?'待複核':''].filter(Boolean).join(' · ')
+      const reviewable=r.game.players.length===4
+      link.textContent=reviewable?'複核這一球 ↗':'完整復盤 ↗'
+      link.href=!reviewable?r.game.link:r.game.classic?'archive.html?rally='+r.n+'#'+r.game.gameNumber:
+        'archive.html?match='+encodeURIComponent(r.game.id)+'&rally='+r.n
+      caption.textContent=(r.server?r.server+' 發球 · ':'')+(r.winner?r.winner+' 隊得分':'得分待確認')+' · '+r.duration.toFixed(2)+' 秒　'+(r.reviewed?'原觀察 · ':'')+(r.note||'')
+      if(r.kind)caption.textContent+='　'+[r.player,r.kind,r.keyShot?'第 '+r.keyShot+' 拍':'',needsReview(r)?'待複核':r.reviewed?'已複核':''].filter(Boolean).join(' · ')
       if(r.reason)caption.textContent+='　'+r.reason
       tags.replaceChildren();details.replaceChildren()
       for(const hit of r.shots){
@@ -405,7 +408,7 @@ function showDashboard(input){
         if(k==='發球')return r.server&&(!p||r.server===p)
         if(eventNames.includes(k))return r.kind===k&&(!p||p===r.player)
         if(p&&![r.server,r.player,...r.shots.map(h=>h.player)].includes(p))return false
-        return !k||(k==='長回合'?long(r):k==='待複核'?needsReview(r):k==='得分待確認'?!r.winner:r.kind===k)
+        return !k||(k==='長回合'?long(r):k==='待複核'?needsReview(r):k==='已複核'?r.reviewed&&!needsReview(r):k==='得分待確認'?!r.winner:r.kind===k)
       })
       index.replaceChildren()
       found.textContent=filtered.length+' / '+rows.length+' 回合'
@@ -530,7 +533,7 @@ function showDashboard(input){
           })
         }
       },x=>{selectRally(a[Math.max(0,Math.min(a.length-1,Math.round((x-40)*a.length/540)-1))]);jump('rallyReview')})
-      el(card,'p',game.id==='classic-2'?'第 21 球後依現場報分校準為 12 – 10，未增加回合或球員得分。':
+      el(card,'p',game.id==='classic-2'?'第 21 球後保留現場報分校準，A 隊加 1 分，不計入球員事件。':
         a.some(r=>!r.winner)?'陰影為得分待確認的回合，暫不累加。':'點擊走勢回看該球。')
     }
   }
@@ -587,6 +590,7 @@ function showDashboard(input){
         part.style.background=color(p);part.style.opacity=1-.28*i
       })
       el(card,'p',zones.map((n,i)=>['前場','中場','後場'][i]+' '+pct(n,total)).join('　'))
+      if(rows.some(r=>r.reviewed))el(card,'p','目前統計 · '+eventNames.map(k=>k+' '+rows.filter(r=>r.player===p&&r.kind===k).length).join(' ／ ')+'。以下為原分析建議。')
       const code=Object.keys(classicData.names).find(k=>classicData.names[k]===p)
       if(scope.some(g=>g.classic)&&classicNotes[code]){
         const [title,a,b,c,ids]=classicNotes[code]

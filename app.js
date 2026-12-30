@@ -171,7 +171,9 @@ $('edit').onsubmit = e => {
   const row = {...selected,...Object.fromEntries(fields.map(key=>[key,$(key).value]))}
   row.start = Number(row.start)
   row.end = Number(row.end)
-  if(row.kind!==selected?.kind){
+  if(selected&&(row.kind!==selected.kind||row.winner!==selected.winner)){
+    delete row.reviewed
+    delete row.rulingOriginal
     delete row.reason
     delete row.keyShot
     row.check=true

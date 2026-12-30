@@ -64,7 +64,7 @@ function toReviewData(data,number,local){
     return {id:i,g:number,n:i+1,a,b,lo,hi,pos,s:key(r.server),p:key(r.player),w,k,score,
       post:[...scoreboard],title:escapeText(r.headline||r.kind),note:escapeText(r.note),
       reason:escapeText(r.reason),keyShot:r.keyShot,
-      check:!!(r.check||r.trackingReview||w<0),hits,paths,ball,fx,left:left<0?null:left<2?0:1}
+      reviewed:r.reviewed===true,check:!!(r.check||(!r.reviewed&&r.trackingReview)||w<0),hits,paths,ball,fx,left:left<0?null:left<2?0:1}
   })
   return {rows,names,cats,types,colors:classicData.colors,source:data,local,number}
 }
@@ -87,7 +87,7 @@ function readLocalGame(id){
 
 async function loadReview(){
   const id=new URLSearchParams(location.search).get('match')
-  if(!id)return classicData
+  if(!id)return {...classicData,callGames:RallyCalls.classic(classicData)}
   let data,file,number
   if(id==='IMG_0005'||/^match-\d{3,}$/.test(id)){
     const response=await fetch(id+'/RallyLab.json',{cache:'no-cache'})
@@ -102,6 +102,7 @@ async function loadReview(){
   }else throw Error('場次編號無效')
   const game=validateAnalysis(data,Infinity,id)
   if(!game.players?.length||!game.rows.length)throw Error('此場尚未完成分析')
+  if(!file)RallyCalls.loadPublic(game)
   const review=toReviewData(game,number,!!file)
   if(file)review.video=URL.createObjectURL(file)
   return review
