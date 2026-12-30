@@ -4,10 +4,18 @@ function mountRulingEditor(D,refresh,go){
   const kind=$('callKind'),player=$('callPlayer'),winner=$('callWinner'),keep=$('keepCall')
   const video=$('v'),output=$('callMessage')
   const calls=RallyCalls
+  const publisher=RallyPublisher.mount(D)
+  document.addEventListener('rulings-published',()=>{
+    const row=game.rows[index]
+    if(calls.isPublished(row)&&!calls.edited(row)){
+      undo.hidden=true
+      $('callOriginal').textContent='公開判讀　'+describe(row)
+    }
+  })
   let current,game,index,saving=false
   for(const k of calls.kinds)kind.add(new Option(k,k))
   $('callHelp').textContent=D.local?'儲存至本機場次，保留原片與逐拍紀錄。':
-    '修改只保存在此瀏覽器。成片字幕仍為原判，請以頁面統計為準。'
+    '儲存後先在本機生效。擁有者可在公開網站發布已確認的回合。影片內嵌字幕維持原判。'
   function message(text,warn=false){
     output.classList.toggle('warn',warn)
     output.textContent=text
@@ -52,8 +60,12 @@ function mountRulingEditor(D,refresh,go){
     keep.checked=false
     configure()
     undo.hidden=!calls.edited(row)
-    $('callOriginal').textContent='原判　'+describe(calls.original(row))
-    message('')
+    const live=calls.isPublished(row)
+    undo.textContent=live?'還原公開判讀':'還原原判'
+    $('callOriginal').textContent=(live?'公開判讀　':'原判　')+describe(calls.original(row))
+    publisher(game,r.g)
+    if(calls.conflict(row))message('公開版本已變更，舊草稿未套用。請核對後重新儲存。',true)
+    else message('')
   }
   function open(){
     video.pause()

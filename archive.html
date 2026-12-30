@@ -59,7 +59,16 @@ header .line:last-child{flex-wrap:wrap}
 .ruling p,.ruling output:not(:empty){margin-top:8px;display:block}
 #callResult{color:#caff52;text-align:center;font-weight:600}
 #callMessage{font-size:14px;color:var(--a)}
-#callMessage.warn{color:#ffbf67}
+#callMessage.warn,#gitStatus.warn{color:#ffbf67}
+#publishPanel{border-top:1px solid #314358;margin-top:12px;padding-top:10px}
+#publishPanel summary{cursor:pointer;font-weight:600;color:var(--a)}
+#gitTitle,#gitChanges,#gitStatus{font-size:13px}
+#gitChanges{padding-left:20px;max-height:155px;overflow:auto}
+#gitSetup .link{display:inline-block;font-size:13px}
+#publishPanel .between{margin-top:10px}
+#gitKey{min-width:0;flex:auto;border:1px solid var(--edge);padding:8px;border-radius:6px;font-size:16px;background:var(--box);color:var(--txt)}
+#gitPublish{margin-left:auto}
+#gitStatus{color:var(--a)}
 @media(max-width:620px){
  .ruling{margin:0 8px 8px;padding:10px}
  .callFields{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -91,6 +100,19 @@ header .line:last-child{flex-wrap:wrap}
 <p class="small" id="callHelp"></p>
 </form>
 <output id="callMessage" role="status"></output>
+<details hidden id="publishPanel">
+<summary>發布到 GitHub　<span id="gitTitle"></span></summary>
+<p class="small">只公開本場已確認的分類、球員和得分方。待核項目及影片不會上傳。</p>
+<ul id="gitChanges"></ul>
+<div id="gitSetup">
+<a class="link" href="https://github.com/settings/personal-access-tokens/new?name=Rally%20Lab&amp;target_name=ethan0228&amp;expires_in=30&amp;contents=write" target="_blank" rel="noopener noreferrer">在 GitHub 建立專用憑證 ↗</a>
+<p class="small">僅限擁有者。選 Only select repositories → badmintan，Contents 設 Read and write。憑證只在此頁面使用，離開即清除。</p>
+<div class="between"><input id="gitKey" type="password" aria-label="GitHub 專用憑證" placeholder="Fine-grained token" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="gitLogin">連線 GitHub</button></div>
+</div>
+<div class="between"><button type="button" id="gitLogout" hidden>中斷連線</button><button type="button" id="gitPublish" class="primary" disabled>發布到 GitHub</button></div>
+<output id="gitStatus" role="status"></output>
+<a id="gitCommit" class="small" hidden target="_blank" rel="noopener noreferrer">查看 GitHub 提交 ↗</a>
+</details>
 </section>
 <div id="clipNote" aria-live="polite"></div><div id="clipInfo" hidden></div><div class="tags" id="perShot"></div><div class="cue" id="cue"></div></section>
 <aside class="panel side"><div class="filters"><div class="between"><h3>逐球索引 <span class="secondary" id="count"></span></h3><button id="clear" class="plain">重設篩選</button></div>
@@ -127,8 +149,8 @@ header .line:last-child{flex-wrap:wrap}
 <p>單球循環會重播當前回合。用逗號和句號前後移動一格，空白鍵播放或暫停。篩選影響索引和上下球按鈕，影片正常播放時仍依原始順序。點球路圖可跳到最接近的偵測點。站位分布以距網柱的水平畫面距離分三等份統計。</p></details></main>
 <script src="history.js?v=2"></script>
 <script src="replay.js"></script>
-<script src="analysis.js?v=10"></script><script src="rulings.js?v=1"></script>
-<script src="overlay.js?v=10"></script>
-<script src="review-data.js?v=10"></script>
-<script src="review-layout.js?v=10"></script>
-<script src="review-editor.js?v=1"></script><script src="review.js?v=10"></script></html>
+<script src="analysis.js?v=11"></script><script src="rulings.js?v=2"></script>
+<script src="overlay.js?v=11"></script>
+<script src="review-data.js?v=11"></script>
+<script src="review-layout.js?v=11"></script>
+<script src="review-publish.js?v=1"></script><script src="review-editor.js?v=2"></script><script src="review.js?v=11"></script></html>

@@ -81,6 +81,14 @@ git diff --cached -- public-matches.json
 
 在首頁「回合與路徑」點「複核這一球」，或開啟個別場次，在逐球索引篩選「待複核」。影片下方可重播、慢放、逐格檢查，再選分類、關鍵球員和得分方。確認後會重新計算後續比分、得分率、回合分類及球員統計。「保留待複核」可暫存未定案的判讀。末拍待核不指派球員，得分待確認不加分。選「已複核」可再檢視或還原原判。球速估計的複核標記獨立保留。
 
-公開比賽的複核結果存放在該網站的瀏覽器儲存空間，不會寫回 GitHub。本機場次更新 IndexedDB 內的分析列，還原時保留原片和逐拍紀錄。清除網站資料前請下載新版逐球 CSV 或分析 JSON。成片中的字幕及原始評語不會隨網頁操作重製。若要正式發布改判結果，須另核實人工修正、關鍵拍序和評語，並按授權範圍更新成片與資料。
+## 7. 從網站發布已確認回合
 
-維護網頁時執行 node tools/test_rulings.cjs、node tools/test_dashboard.cjs 及 node tools/test_review.cjs。以隔離瀏覽器確認公開場次與本機匯入都能複核、重新載入、匯出、還原，第二場的報分校準仍保留。
+在 https://ethan0228.github.io/badmintan/ 的公開場次完成複核後，展開「發布到 GitHub」。清單僅包含當前場次已儲存且確認的本機判讀。前兩場共用頁面，依目前播放的場次分開發布。保留待核、末拍不明、未計分與本機私有比賽均不會發布。
+
+以 ethan0228 在 GitHub 建立短效 Fine-grained personal access token，選 Only select repositories 中的 badmintan，僅開啟 Contents 的 Read and write。請自行妥善保管，勿傳給代理、寫入檔案或貼到對話。僅在上方正式網址的發布面板輸入，點「連線 GitHub」。此頁面只在記憶體中使用憑證，不寫入瀏覽器儲存或 Git。離開或重新整理後須重新連線。結束時可中斷連線，必要時在 GitHub 撤銷憑證。
+
+核對清單後按「發布到 GitHub」。網站只更新 main 上的 public-rulings.json，儲存場次與回合編號、起訖秒、分類、球員索引（依陣容從 0 起算）及得分方。原片、私人筆記、影片字幕、原始評語及分析來源檔均不改動。首頁與個別場次讀取公開判讀後重算統計，網站的逐球 CSV 和分析 JSON 下載會合併修正。同一球若有新版，請重新整理再核對。提交成功後等候 GitHub Pages 部署，顯示已公開後其他使用者重新整理即可看到。若部署逾時，先檢查提交和 Pages 狀態，不需反覆發布。
+
+後續維護或新增場次前先同步遠端 main，保留網站寫入的 public-rulings.json 以及所有既有場次。網站發布以外的複核仍留在本機。本機匯入場次使用 IndexedDB，清除網站資料前請自行備份。
+
+維護網頁時執行 node tools/test_publish.cjs、node tools/test_rulings.cjs、node tools/test_dashboard.cjs 及 node tools/test_review.cjs。以隔離瀏覽器確認公開場次與本機匯入都能複核、重新載入、匯出、還原，第二場的報分校準仍保留。

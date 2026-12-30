@@ -1,4 +1,5 @@
 async function publicData(id){
+  await RallyCalls.init()
   const response=await fetch(id+'/RallyLab.json',{cache:'no-cache'})
   if(!response.ok)throw Error('無法讀取公開分析')
   return RallyCalls.loadPublic(validateAnalysis(await response.json(),Infinity,id))
@@ -15,7 +16,7 @@ function addPublicCard(game,index){
   element(card,'strong',score(game.rows))
   element(card,'div','第 '+num+' 場 · '+game.rows.length+' 回合'+(pending?' · '+pending+' 球待確認':'')+' ↗')
   element(card,'span',game.teamA+' vs '+game.teamB)
-  if(reviewed)element(card,'div','本機已複核 '+reviewed+' 球')
+  if(reviewed)element(card,'div','複核紀錄 '+reviewed+' 球')
 }
 
 const publicGames=matchId ? null : (async()=>{
@@ -42,12 +43,13 @@ const publicGames=matchId ? null : (async()=>{
 })()
 
 async function showOverview(local){
+  await RallyCalls.init()
   RallyCalls.classic(classicData)
   const games=classicGames()
   games.forEach((g,i)=>{
     const card=$('publicGames').children[i]
     card.querySelector('strong').textContent=g.rows.at(-1).post.join(' – ')
-    if(g.rows.some(r=>r.reviewed))element(card,'div','本機已複核')
+    if(g.rows.some(r=>r.reviewed))element(card,'div','含複核紀錄')
   })
   const remaining=new Set(local)
   for(const game of await publicGames){

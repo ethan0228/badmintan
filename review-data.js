@@ -87,6 +87,7 @@ function readLocalGame(id){
 
 async function loadReview(){
   const id=new URLSearchParams(location.search).get('match')
+  if(!id||!/^\d+$/.test(id))await RallyCalls.init()
   if(!id)return {...classicData,callGames:RallyCalls.classic(classicData)}
   let data,file,number
   if(id==='IMG_0005'||/^match-\d{3,}$/.test(id)){

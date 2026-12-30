@@ -1,4 +1,4 @@
-// Public matches are immutable. Store only the viewer's decisions, keyed to the original cut.
+// Apply confirmed public rulings to immutable cuts, then apply this viewer’s drafts.
 const RallyCalls=(()=>{
   const prefix='rallylab:ruling:1:'
   const codes=[...'EBGT']
@@ -36,11 +36,62 @@ const RallyCalls=(()=>{
     }
     return next
   }
+  let shared={},available=false,loading
+  const published=new WeakMap()
+  const stale=new WeakSet()
+  const stamp=value=>value?JSON.stringify([value.start,value.end,value.kind,value.player,value.winner]):''
+  function parseFile(data){
+    if(data?.version!==1||!data.calls||typeof data.calls!=='object'||Array.isArray(data.calls))
+      throw Error('無法辨識公開複核檔。')
+    for(const [name,c] of Object.entries(data.calls)){
+      if(!/^(classic-[12]|IMG_0005|match-\d{3,}):[1-9]\d*$/.test(name)||
+         !c||!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<0||c.end<=c.start||
+         !kinds.includes(c.kind)||c.kind===pending||![0,1,2,3].includes(c.player)||!['A','B'].includes(c.winner)||
+         Object.keys(c).length!==5)throw Error('公開複核檔含無效回合。')
+    }
+    return data.calls
+  }
+  async function readFile(version=''){
+    const res=await fetch('public-rulings.json'+version,{cache:'no-store',signal:AbortSignal.timeout(12000)})
+    if(!res.ok)throw Error('無法載入公開複核檔。')
+    return parseFile(await res.json())
+  }
+  function init(){
+    if(!loading)loading=readFile().then(data=>{shared=data;available=true}).catch(()=>{
+      const msg=document.createElement('p')
+      msg.className='warn'
+      msg.textContent='暫時無法載入公開複核，以下統計可能不是最新版。請重新整理後再發布。'
+      document.querySelector('main').prepend(msg)
+    })
+    return loading
+  }
+  function encode(game,row,call){
+    return {start:row.start,end:row.end,kind:call.kind,player:game.players.indexOf(call.player),winner:call.winner}
+  }
   function loadPublic(game){
-    for(const row of game.rows){
+    for(const [i,row] of game.rows.entries()){
+      const live=shared[game.id+':'+(i+1)]
+      if(live){
+        const call={kind:live.kind,player:game.players[live.player],winner:live.winner,check:false}
+        if(live.start!==row.start||live.end!==row.end||error(call,game.players,row.server)){
+          stale.add(row)
+          continue
+        }
+        Object.assign(row,update(row,call))
+        published.set(row,live)
+      }
       try{
-        const call=JSON.parse(localStorage.getItem(key(game,row)))
+        const id=key(game,row)
+        const call=JSON.parse(localStorage.getItem(id))
         if(!call||error(call,game.players,row.server))continue
+        if(live&&!call.check&&stamp(live)===stamp(encode(game,row,call))){
+          localStorage.removeItem(id)
+          continue
+        }
+        if((call.base||'')!==stamp(live)){
+          stale.add(row)
+          continue
+        }
         originals.set(row,pick(row))
         Object.assign(row,update(row,call))
       }catch{/* Browsing must still work with disabled storage. */}
@@ -49,14 +100,66 @@ const RallyCalls=(()=>{
   }
   function storePublic(game,row,call){
     const id=key(game,row)
+    const live=published.get(row)
     if(call&&error(call,game.players,row.server))throw Error('Invalid ruling')
-    if(call)localStorage.setItem(id,JSON.stringify(call))
+    if(call&&live&&!call.check&&stamp(live)===stamp(encode(game,row,call)))call=null
+    if(call)localStorage.setItem(id,JSON.stringify({...call,base:stamp(live)}))
     else localStorage.removeItem(id)
+    stale.delete(row)
     const next=update(row,call)
     if(call)originals.set(row,original(row))
     else originals.delete(row)
     for(const k of fields)delete row[k]
     Object.assign(row,next)
+  }
+  function batch(game){
+    const result=[]
+    for(const [i,row] of game.rows.entries()){
+      if(!originals.has(row)||row.check||!row.winner||row.kind===pending||error(row,game.players,row.server))continue
+      result.push({id:game.id+':'+(i+1),base:stamp(published.get(row)),value:encode(game,row,row)})
+    }
+    return result
+  }
+  function fresh(game,changes){
+    return changes.every(({id,value})=>{
+      const row=game.rows[Number(id.split(':')[1])-1]
+      try{
+        const draft=JSON.parse(localStorage.getItem(key(game,row)))
+        return draft&&!draft.check&&stamp(encode(game,row,draft))===stamp(value)
+      }catch{return false}
+    })
+  }
+  function merge(remote,changes){
+    const calls={...remote}
+    let changed=false
+    for(const {id,base,value} of changes){
+      if(stamp(remote[id])===stamp(value))continue
+      if(stamp(remote[id])!==base)throw Error('第 '+id.split(':')[1]+' 球已有新版判讀。請重新整理，核對公開結果後再修改。')
+      calls[id]=value
+      changed=true
+    }
+    parseFile({version:1,calls})
+    return changed?{version:1,calls}:null
+  }
+  // Retire only the exact draft acknowledged by Pages. An intervening edit stays local.
+  function acknowledge(game,changes){
+    for(const {id,value} of changes){
+      const row=game.rows[Number(id.split(':')[1])-1]
+      const storageKey=key(game,row)
+      const confirmed={kind:value.kind,player:game.players[value.player],winner:value.winner,check:false}
+      const changed=row.check||stamp(encode(game,row,row))!==stamp(value)
+      try{
+        const draft=JSON.parse(localStorage.getItem(storageKey))
+        if(draft&&!draft.check&&stamp(encode(game,row,draft))===stamp(value))localStorage.removeItem(storageKey)
+        else if(draft&&changed&&stamp(encode(game,row,draft))===stamp(encode(game,row,row))){
+          localStorage.setItem(storageKey,JSON.stringify({...draft,base:stamp(value)}))
+        }
+      }catch{}
+      if(changed)originals.set(row,pick(update(row,confirmed)))
+      else originals.delete(row)
+      published.set(row,value)
+      shared[id]=value
+    }
   }
   // Read and write a single local rally in the same transaction. Keep the original video untouched.
   async function storeLocal(game,index,call){
@@ -123,5 +226,7 @@ const RallyCalls=(()=>{
     }
     return games
   }
-  return {kinds,pending,error,edited,original,classic,loadPublic,storePublic,storeLocal,prefix}
+  return {kinds,pending,error,edited,original,classic,loadPublic,storePublic,storeLocal,prefix,
+    init,parseFile,readFile,batch,fresh,merge,acknowledge,stamp,ready:()=>available,
+    isPublished:row=>published.has(row),conflict:row=>stale.has(row)}
 })()
