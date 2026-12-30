@@ -85,10 +85,20 @@ git diff --cached -- public-matches.json
 
 在 https://ethan0228.github.io/badmintan/ 的公開場次完成複核後，展開「發布到 GitHub」。清單僅包含當前場次已儲存且確認的本機判讀。前兩場共用頁面，依目前播放的場次分開發布。保留待核、末拍不明、未計分與本機私有比賽均不會發布。
 
-以 ethan0228 在 GitHub 建立短效 Fine-grained personal access token，選 Only select repositories 中的 badmintan，僅開啟 Contents 的 Read and write。請自行妥善保管，勿傳給代理、寫入檔案或貼到對話。僅在上方正式網址的發布面板輸入，點「連線 GitHub」。此頁面只在記憶體中使用憑證，不寫入瀏覽器儲存或 Git。離開或重新整理後須重新連線。結束時可中斷連線，必要時在 GitHub 撤銷憑證。
+### Mac 免輸入憑證
+
+本機版使用已登入 ethan0228 的 GitHub CLI。只聆聽 127.0.0.1:38527。手動模式在 Finder 雙擊專案根目錄的 RALLY LAB.command，發布期間保留終端機視窗，關閉後停止。預設使用此 Mac 上的 ~/.local/node/bin/node 與 ~/.local/bin/gh。可用 node tools/mac-publisher.cjs --check 唯讀核對帳號、儲存庫權限和分析檔。
+
+在一般瀏覽器開啟 https://ethan0228.github.io/badmintan/archive.html?match=IMG_0005&pair=1 。建議用 Chrome。展開「發布到 GitHub」並按「配對這台 Mac」，若有提示，允許網站存取本機網路。確認自己剛才發出配對請求，對照網站和 macOS 視窗的六位數，完全相同才允許。配對本身不會發布內容。每次僅允許一個瀏覽器設定檔，新配對取代舊配對。之後在相同瀏覽器可直接發布，無需 GitHub token。無痕模式、清除網站資料、換瀏覽器或解除後須重新配對。登入失效時在 Mac 用 gh auth login 重新登入。
+
+瀏覽器 IndexedDB 儲存不可匯出、僅用於簽署複核請求的本機金鑰。Mac 只記錄對應公開金鑰，GitHub 憑證由 CLI 管理。服務只接受指定來源簽署的單次請求，會重新核對帳號、公開場次、回合時間、得分歸屬和 GitHub 檔案版本。只允許更新 ethan0228/badmintan 的 main 分支 public-rulings.json。可在連線狀態選「解除 Mac 配對」，清除瀏覽器及 Mac 上的配對資料。配對碼不符或非本人發起時請取消。
+
+### 其他裝置
+
+可展開「其他裝置 · 單次 GitHub 授權」。以 ethan0228 在 GitHub 建立短效 Fine-grained personal access token，選 Only select repositories 中的 badmintan，僅開啟 Contents 的 Read and write。請自行妥善保管，勿傳給代理、寫入檔案或貼到對話。僅在上方正式網址的發布面板輸入，點「連線 GitHub」。此頁面只在記憶體中使用憑證，不寫入瀏覽器儲存或 Git。離開或重新整理後須重新連線。結束時可中斷連線，必要時在 GitHub 撤銷憑證。
 
 核對清單後按「發布到 GitHub」。網站只更新 main 上的 public-rulings.json，儲存場次與回合編號、起訖秒、分類、球員索引（依陣容從 0 起算）及得分方。原片、私人筆記、影片字幕、原始評語及分析來源檔均不改動。首頁與個別場次讀取公開判讀後重算統計，網站的逐球 CSV 和分析 JSON 下載會合併修正。同一球若有新版，請重新整理再核對。提交成功後等候 GitHub Pages 部署，顯示已公開後其他使用者重新整理即可看到。若部署逾時，先檢查提交和 Pages 狀態，不需反覆發布。
 
 後續維護或新增場次前先同步遠端 main，保留網站寫入的 public-rulings.json 以及所有既有場次。網站發布以外的複核仍留在本機。本機匯入場次使用 IndexedDB，清除網站資料前請自行備份。
 
-維護網頁時執行 node tools/test_publish.cjs、node tools/test_rulings.cjs、node tools/test_dashboard.cjs 及 node tools/test_review.cjs。以隔離瀏覽器確認公開場次與本機匯入都能複核、重新載入、匯出、還原，第二場的報分校準仍保留。
+維護網頁時執行 node tools/test_mac_publisher.cjs、node tools/test_publish.cjs、node tools/test_rulings.cjs、node tools/test_dashboard.cjs 及 node tools/test_review.cjs。以隔離瀏覽器確認公開場次與本機匯入都能複核、重新載入、匯出、還原，第二場的報分校準仍保留。

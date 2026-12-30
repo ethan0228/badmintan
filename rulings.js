@@ -230,3 +230,5 @@ const RallyCalls=(()=>{
     init,parseFile,readFile,batch,fresh,merge,acknowledge,stamp,ready:()=>available,
     isPublished:row=>published.has(row),conflict:row=>stale.has(row)}
 })()
+
+if(typeof module!=='undefined')module.exports=RallyCalls

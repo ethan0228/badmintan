@@ -42,8 +42,11 @@ const RallyPublisher=(()=>{
   function mount(D){
     const $=id=>document.getElementById(id)
     const panel=$('publishPanel'),input=$('gitKey'),login=$('gitLogin'),logout=$('gitLogout')
+    const pair=$('macPair')
     const publish=$('gitPublish'),status=$('gitStatus'),link=$('gitCommit')
     if(D.local||window.top!==window.self||!location.href.startsWith(site))return ()=>{}
+    const setup=new URLSearchParams(location.search).get('pair')==='1'
+    if(setup)panel.open=true
     let send,game,number,busy=false,displayed='',session=0
     const show=(text,warn=false)=>{
       status.textContent=text
@@ -52,7 +55,8 @@ const RallyPublisher=(()=>{
     function draw(){
       const changes=calls.batch(game)
       displayed=JSON.stringify(changes)
-      panel.hidden=!changes.length&&!send&&!busy&&!status.textContent
+      if(changes.length&&send===MacLink.send&&panel.hidden)panel.open=true
+      panel.hidden=!setup&&!changes.length&&!send&&!busy&&!status.textContent
       $('gitTitle').textContent='第 '+number+' 場 · '+changes.length+' 球待發布'
       $('gitChanges').replaceChildren()
       for(const {id,value} of changes){
@@ -61,7 +65,8 @@ const RallyPublisher=(()=>{
         $('gitChanges').append(item)
       }
       $('gitSetup').hidden=!!send
-      login.disabled=busy
+      login.disabled=pair.disabled=logout.disabled=busy
+      logout.textContent=send===MacLink.send?'解除 Mac 配對':'中斷連線'
       publish.disabled=busy||!send||!changes.length||!calls.ready()
       logout.hidden=!send
       if(!calls.ready())show('未載入公開版本，請重新整理後再發布。',true)
@@ -75,7 +80,43 @@ const RallyPublisher=(()=>{
       draw()
     }
     window.addEventListener('pagehide',clear)
-    logout.onclick=clear
+    async function resume(){
+      const attempt=session
+      if(!busy&&!send&&await MacLink.paired().catch(()=>false)&&session===attempt&&!busy&&!send){
+        send=MacLink.send
+        show('已配對這台 Mac。按下發布後會使用本機 GitHub 登入。')
+        if(game){
+          if(calls.batch(game).length)panel.open=true
+          draw()
+        }
+      }
+    }
+    resume()
+    window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
+    logout.onclick=async()=>{
+      if(send!==MacLink.send){clear();return}
+      if(!confirm('解除這個瀏覽器的配對？下次發布前需重新配對。'))return
+      busy=true
+      draw()
+      try{await MacLink.unpair();clear();show('已解除 Mac 配對。')}
+      catch{clear();show('已清除瀏覽器配對。Mac 無回應，再次配對會取代舊授權。',true)}
+      finally{busy=false;draw()}
+    }
+    pair.onclick=async()=>{
+      if(busy)return
+      busy=true
+      session++
+      input.value=''
+      $('v').pause()
+      show('正在連線到這台 Mac…')
+      draw()
+      try{
+        await MacLink.pair(code=>show('配對碼 '+code+'。僅在 Mac 視窗顯示相同號碼時允許配對。'))
+        send=MacLink.send
+        show('已配對這台 Mac。重新開啟本頁後仍可直接發布。')
+      }catch(e){show(e.message,true)}
+      finally{busy=false;draw()}
+    }
     login.onclick=async()=>{
       if(busy)return
       busy=true

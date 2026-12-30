@@ -66,6 +66,7 @@ header .line:last-child{flex-wrap:wrap}
 #gitChanges{padding-left:20px;max-height:155px;overflow:auto}
 #gitSetup .link{display:inline-block;font-size:13px}
 #publishPanel .between{margin-top:10px}
+#otherLogin{margin:12px 0}#otherLogin summary{font-size:13px}#macPair{border-color:#78954d;color:var(--lime)}
 #gitKey{min-width:0;flex:auto;border:1px solid var(--edge);padding:8px;border-radius:6px;font-size:16px;background:var(--box);color:var(--txt)}
 #gitPublish{margin-left:auto}
 #gitStatus{color:var(--a)}
@@ -105,9 +106,12 @@ header .line:last-child{flex-wrap:wrap}
 <p class="small">只公開本場已確認的分類、球員和得分方。待核項目及影片不會上傳。</p>
 <ul id="gitChanges"></ul>
 <div id="gitSetup">
+<div class="between"><button type="button" id="macPair">配對這台 Mac</button><span class="small">僅限已安裝 RALLY LAB 發布工具的 Mac</span></div>
+<p class="small">第一次請允許連線到本機，再核對 Mac 視窗的配對碼。配對後，這個瀏覽器就能直接發布。</p>
+<details id="otherLogin"><summary>其他裝置 · 單次 GitHub 授權</summary>
 <a class="link" href="https://github.com/settings/personal-access-tokens/new?name=Rally%20Lab&amp;target_name=ethan0228&amp;expires_in=30&amp;contents=write" target="_blank" rel="noopener noreferrer">在 GitHub 建立專用憑證 ↗</a>
 <p class="small">僅限擁有者。選 Only select repositories → badmintan，Contents 設 Read and write。憑證只在此頁面使用，離開即清除。</p>
-<div class="between"><input id="gitKey" type="password" aria-label="GitHub 專用憑證" placeholder="Fine-grained token" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="gitLogin">連線 GitHub</button></div>
+<div class="between"><input id="gitKey" type="password" aria-label="GitHub 專用憑證" placeholder="Fine-grained token" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="gitLogin">連線 GitHub</button></div></details>
 </div>
 <div class="between"><button type="button" id="gitLogout" hidden>中斷連線</button><button type="button" id="gitPublish" class="primary" disabled>發布到 GitHub</button></div>
 <output id="gitStatus" role="status"></output>
@@ -153,4 +157,4 @@ header .line:last-child{flex-wrap:wrap}
 <script src="overlay.js?v=11"></script>
 <script src="review-data.js?v=11"></script>
 <script src="review-layout.js?v=11"></script>
-<script src="review-publish.js?v=1"></script><script src="review-editor.js?v=2"></script><script src="review.js?v=11"></script></html>
+<script src="mac-link.js?v=1"></script><script src="review-publish.js?v=2"></script><script src="review-editor.js?v=2"></script><script src="review.js?v=11"></script></html>
