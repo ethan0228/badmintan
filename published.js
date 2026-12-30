@@ -1,22 +1,53 @@
 // Public replays contain their own graphics. Only the in-memory player timeline
 // is translated to the cut. Downloads remain aligned with the uncut source.
-async function publicData(){
-  const response=await fetch('IMG_0005/RallyLab.json')
-  if(!response.ok)throw Error('無法讀取第三場分析')
-  return validateAnalysis(await response.json(),Infinity,'IMG_0005')
+async function publicData(id){
+  const response=await fetch(id+'/RallyLab.json')
+  if(!response.ok)throw Error('無法讀取公開分析')
+  return validateAnalysis(await response.json(),Infinity,id)
 }
+
+function addPublicCard(game,index){
+  const card=element($('publicGames'),'a')
+  card.href='?match='+game.id
+  card.className='card'
+  const pending=game.rows.filter(row=>!row.winner).length
+  const num=index+3
+  element(card,'small',String(num).padStart(2,'0')+'　'+game.date+(game.complete?'':' · 推估'))
+  element(card,'strong',score(game.rows))
+  element(card,'div','第 '+num+' 場 · '+game.rows.length+' 回合'+(pending?' · '+pending+' 球待確認':'')+' ↗')
+  element(card,'span',game.teamA+' vs '+game.teamB)
+}
+
+const publicGames=matchId ? null : (async()=>{
+  try{
+    const response=await fetch('public-matches.json',{cache:'no-cache'})
+    if(!response.ok)throw Error()
+    const ids=await response.json()
+    if(!Array.isArray(ids)||new Set(ids).size!==ids.length ||
+       ids.some((id,i)=>id!==(i===0?'IMG_0005':'match-'+String(i+3).padStart(3,'0'))))throw Error()
+    const results=await Promise.allSettled(ids.map(publicData))
+    const games=[]
+    results.forEach((result,index)=>{
+      if(result.status==='fulfilled'){
+        addPublicCard(result.value,index)
+        games.push(result.value)
+      }else report('部分公開場次尚未載入，請稍後重新整理。')
+    })
+    return games
+  }catch{
+    report('公開場次清單暫時無法讀取。')
+    return []
+  }
+})()
 
 async function showCareers(local){
   const games=[...classics,...local]
-  try{
-    const third=await publicData()
-    // An imported copy can have corrections. Prefer it over the public version.
-    const copy=local.some(m=>m.date===third.date&&m.title===third.title&&
-      m.rows[0]?.start===third.rows[0].start)
-    if(!copy)games.push(third)
-  }catch{
-    report('第三場公開資料暫時無法讀取，球員統計尚未納入該場。')
+  for(const game of await publicGames){
+    // Prefer a locally corrected copy of the same analysis.
+    if(!local.some(m=>m.date===game.date && m.title===game.title &&
+        m.rows[0]?.start===game.rows[0].start))games.push(game)
   }
+  $('career').replaceChildren()
   careers(games)
 }
 
@@ -32,7 +63,7 @@ function useCutTimeline(data){
     r.end=expected/fps
     const cut=t=>Math.max(r.start,Math.min(r.end,t+r.frameOffset/fps))
     for(const h of r.shots)h.time=+cut(h.time).toFixed(4)
-    for(const pts of [r.ball,...Object.values(r.tracks)]){
+    for(const pts of [r.ball||[],...Object.values(r.tracks||{})]){
       for(const point of pts)point[0]=cut(point[0])
     }
   }
@@ -41,7 +72,8 @@ function useCutTimeline(data){
 
 async function openPublished(){
   try{
-    match=useCutTimeline(await publicData())
+    match=useCutTimeline(await publicData(matchId))
+    for(const link of $('publishedFiles').querySelectorAll('[data-file]'))link.href=matchId+'/'+link.dataset.file
     $('publishedFiles').hidden=false
     for(const el of [$('backup'),$('export'),$('modes').firstElementChild,
       $('replace').closest('label'),$('movie'),$('edit').closest('details'),
@@ -49,7 +81,7 @@ async function openPublished(){
     toggles.forEach((box,i)=>{box.parentElement.hidden=i!==6})
     watchReplay(v)
     review()
-  }catch(e){report('第三場載入失敗，請重新整理。'+e.message)}
+  }catch(e){report('公開場次載入失敗，請重新整理。'+e.message)}
 }
 
 function switchPublished(next){
@@ -59,7 +91,7 @@ function switchPublished(next){
     v.playbackRate=rate
     if(resume)v.play().catch(()=>report('請點影片播放'))
   }
-  v.src='IMG_0005/'+next+'.mp4'
+  v.src=matchId+'/'+next+'.mp4'
 }
 
 if(published)openPublished()

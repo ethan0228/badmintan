@@ -1,5 +1,7 @@
 import json
 import unittest
+import tempfile
+from publication import FILES, prepare, record_render
 from copy import deepcopy
 from pathlib import Path
 from measure import analyze
@@ -53,3 +55,45 @@ class WorkflowTests(unittest.TestCase):
             for x,y in zip(a['shots'],b['shots'],strict=True):
                 for key in ('speed','drag','errorPx','ms','review'):
                     self.assertEqual(x.get(key), y.get(key), (x['time'],key))
+
+
+class PublicationTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.source = self.root/'private'
+        self.source.mkdir()
+        for name in (*FILES, 'original.MOV', 'previous.json', 'draft.json', 'raw.mp4'):
+            (self.source/name).write_text(name)
+        (self.root/'IMG_0005').mkdir()
+        (self.root/'IMG_0005/RallyLab.json').write_text('existing')
+        self.catalog = self.root/'public-matches.json'
+        self.catalog.write_text('["IMG_0005"]')
+        record_render(self.source, self.root)
+
+    def test_publish_files_only(self):
+        self.assertEqual(prepare(self.source, self.root), 'match-004')
+        self.assertEqual(set(p.name for p in (self.root/'match-004').iterdir()), set(FILES))
+        self.assertEqual(json.loads(self.catalog.read_text()), ['IMG_0005', 'match-004'])
+        with self.assertRaisesRegex(ValueError, '已發布'):
+            prepare(self.source, self.root)
+        self.assertFalse((self.root/'match-005').exists())
+
+    def test_swapped_video(self):
+        (self.source/'LIVE.mp4').write_text('original.MOV')
+        with self.assertRaisesRegex(ValueError, '不符'):
+            prepare(self.source, self.root)
+        self.assertFalse((self.root/'match-004').exists())
+        self.assertEqual(json.loads(self.catalog.read_text()), ['IMG_0005'])
+
+    def test_symlink(self):
+        (self.source/'LIVE.mp4').unlink()
+        (self.source/'LIVE.mp4').symlink_to(self.source/'original.MOV')
+        with self.assertRaises(ValueError):
+            prepare(self.source, self.root)
+
+    def test_never_overwrite(self):
+        (self.root/'match-004').mkdir()
+        with self.assertRaises(FileExistsError):
+            prepare(self.source, self.root)

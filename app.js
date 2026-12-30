@@ -5,7 +5,7 @@ let db, match, selected, stopAt, scanning = false
 const report = text => statusLine.textContent = text
 const error = () => report('無法讀寫本機資料，請確認瀏覽器允許網站儲存且空間足夠。')
 const matchId = new URLSearchParams(location.search).get('match')
-const published = matchId === 'IMG_0005'
+const published = matchId === 'IMG_0005' || /^match-[0-9]{3,}$/.test(matchId)
 function openLibrary(){
   const openDB = indexedDB.open('rally-library',1)
   openDB.onsuccess = () => {db=openDB.result;loadLibrary()}
@@ -108,7 +108,7 @@ function review(file,auto=false){
     edit(match.rows[0])
     if(auto) scan()
   }
-  v.src = published ? 'IMG_0005/LAB.mp4' : URL.createObjectURL(file)
+  v.src = published ? matchId+'/LAB.mp4' : URL.createObjectURL(file)
 }
 function render(){
   const rows = match.rows, done = rows.filter(r=>r.winner)

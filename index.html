@@ -38,21 +38,20 @@ video{width:100%;max-height:55vh;background:black;border-radius:12px}
 <button class="primary" id="submit">儲存並分析</button>
 </form>
 <div class="grid" id="matches"></div>
-<div class="row"><h2>公開復盤 · Ethan＋柏潔 vs 強哥＋志弘</h2><a href="archive.html">前兩場合計 ↗</a></div>
-<div class="grid">
-<a class="card" href="archive.html#1"><small>01　雙打</small><strong>16 – 21</strong>第一場 · 37 回合　↗</a>
-<a class="card" href="archive.html#2"><small>02　雙打</small><strong>20 – 22</strong>第二場 · 41 回合　↗</a>
-<a class="card" href="?match=IMG_0005"><small>03　雙打 · 推估</small><strong>17 – 20</strong>第三場 · 41 回合 · 4 球待確認 ↗</a>
+<div class="row"><h2>公開復盤</h2><a href="archive.html">前兩場合計 ↗</a></div>
+<div class="grid" id="publicGames">
+<a class="card" href="archive.html#1"><small>01　雙打</small><strong>16 – 21</strong>第一場 · 37 回合　↗<br><span>Ethan＋柏潔 vs 強哥＋志弘</span></a>
+<a class="card" href="archive.html#2"><small>02　雙打</small><strong>20 – 22</strong>第二場 · 41 回合　↗<br><span>Ethan＋柏潔 vs 強哥＋志弘</span></a>
 </div>
 <article><h2>球員資料庫</h2><p>依球員姓名合併公開與本機場次。勝率只計入已標記完賽的場次。</p><div id="career"></div></article></main>
 <section hidden id="review">
 <div class="row"><h1 id="name"></h1><div><button id="prior" hidden>下載前版分析</button> <button id="backup">匯出 JSON ↓</button> <button id="export">匯出 CSV ↓</button></div></div>
 <p id="teams"></p>
 <div id="publishedFiles" class="row" hidden>
-<a href="IMG_0005/RallyLab.json" download>原片分析 JSON ↓</a>
-<a href="IMG_0005/Shots.csv" download>逐拍 CSV ↓</a>
-<a href="IMG_0005/LIVE.mp4" download>LIVE 成片 ↓</a>
-<a href="IMG_0005/LAB.mp4" download>LAB 成片 ↓</a>
+<a data-file="RallyLab.json" download>原片分析 JSON ↓</a>
+<a data-file="Shots.csv" download>逐拍 CSV ↓</a>
+<a data-file="LIVE.mp4" download>LIVE 成片 ↓</a>
+<a data-file="LAB.mp4" download>LAB 成片 ↓</a>
 </div>
 <div class="row"><div id="modes"><button>ORIGINAL</button><button>LIVE</button><button class="active">LAB</button></div>
 <label class="btn">匯入 AI 分析<input hidden type="file" id="replace" accept=".json"></label>
@@ -83,4 +82,4 @@ video{width:100%;max-height:55vh;background:black;border-radius:12px}
 <p><select id="who" aria-label="球員"></select> <select id="category" aria-label="分類"></select></p><div id="list"></div></article>
 </div><div id="analysis"></div><button id="erase">移除此場與影片</button>
 </section>
-<script src="history.js"></script><script src="app.js"></script><script src="speed.js"></script><script src="overlay.js"></script><script src="analysis.js"></script><script src="lab.js?v=6"></script><script src="replay.js"></script><script src="published.js"></script></html>
+<script src="history.js"></script><script src="app.js?v=3"></script><script src="speed.js"></script><script src="overlay.js"></script><script src="analysis.js"></script><script src="lab.js?v=6"></script><script src="replay.js"></script><script src="published.js?v=2"></script></html>

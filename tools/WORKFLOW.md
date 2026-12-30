@@ -57,3 +57,19 @@ tools/measure.py 依本次側拍的模型，將垂直位移扣除 4.2t² 公尺�
 - 對照原片，抽查首末回合、跳剪、發球失誤、殺球、接殺及待複核片段。檢查中文字、比分和發球方、球速卡、ms、LIVE 提示、LAB 色環與球路是否準時且跟對人，確認錄音同步。重新調整有錯的標記再輸出。檢查 JSON 與 CSV 拍數一致。若網站程式有改動，用隔離測試環境測原片搭配 JSON 匯入及重新開啟。
 - 交付四個檔案連結，列出回合數、總拍數、有初速的拍數、殺球和接殺數、片長、待複核及限制。保留原片與既有場次。
 - 修改流程工具後，執行 `./rallylab test`。若本機有 IMG_0005/RallyLab.json，應重現其全部初速、接殺間隔、阻力和誤差。這只驗證結果可重現，無法驗證絕對真實球速。
+
+## 5. 公開新場次
+
+適用於擁有者交給本專案 Codex 分析且未要求保密的新比賽。這一步由 Codex 在驗收完成後執行。網站單獨匯入仍只保存在使用者瀏覽器。未公開的影片、草稿和工作檔放在網站目錄外。建議將第 4 步的輸出目錄改為 "$work/finished"。每次完整 finish 都會在忽略的 .rally-work/renders 下留下四檔校驗值。
+
+1. 確認 origin 是 ethan0228/badmintan，取得最新 main。檢查遠端與本機差異及其他待提交工作，避免推送無關提交。必要時用獨立乾淨的工作樹處理。驗收時核對分析欄位、檔案內文與影片，排除私人路徑、未剪片段、原片中繼資料、額外附件或內嵌原片。確認兩版確有各自的特效及剪輯。
+2. 執行 `./rallylab prepare-publication "$work/finished"`。工具依 public-matches.json 產生下一個公開目錄並複製驗證過的四個檔案。來源可以有額外工作檔，它們不會被複製。缺少驗證紀錄、檔案被替換、影片過大或同名時先解決原因。必要時重跑 finish，不可手動偽造收據或拿原片補檔。
+3. 以工具輸出的實際目錄名設定 game，例如 match-004。執行下列命令，確認暫存區只有本場四檔與清單的一筆新增。不可整批加入目錄、強制推送或覆蓋舊場次。
+
+```sh
+git add -- public-matches.json "$game/RallyLab.json" "$game/Shots.csv" "$game/LIVE.mp4" "$game/LAB.mp4"
+git diff --cached --name-status
+git diff --cached -- public-matches.json
+```
+
+4. 確認無誤後提交本場，核對 origin/main 到 HEAD 僅含預期更新，再執行 `git push origin main`。確認遠端提交及 GitHub Pages 部署成功。開啟 https://ethan0228.github.io/badmintan/ 及該站的 ?match=場次目錄，核對新卡片、四個下載連結、球員統計、逐拍跳轉和 LIVE／LAB 切換，再回報公開網址。部署未成功時明確說明進度。

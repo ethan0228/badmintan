@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess as sp
 import tempfile
 from measure import frame, analyze, write_csv
+from publication import prepare, record_render
 
 NODE = ['node', str(Path(__file__).with_name('overlay.cjs'))]
 FF = ['ffmpeg', '-nostdin', '-v', 'error', '-n']
@@ -60,7 +61,7 @@ def render(src, info, data, out, count):
                     sp.run(FF + ['-i',base,'-f','rawvideo','-pixel_format','rgba','-s',f'960x{height}',
                                 '-r','30','-i','pipe:0', *audio, '-filter_complex',
                                 f'[1:v]scale={size}[fg];[0:v][fg]overlay=shortest=1[out]',
-                                '-map','[out]','-c:v','libx264','-crf','19','-preset','veryfast',
+                                '-map','[out]','-map_metadata','-1','-map_chapters','-1','-c:v','libx264','-crf','19','-preset','veryfast',
                                 '-pix_fmt','yuv420p','-movflags','+faststart',str(dest)],
                            stdin=pipe.stdout, check=True)
                 finally:
@@ -85,6 +86,7 @@ def finish(src, info, draft, out, no_video):
         write_csv(data, stage/'Shots.csv')
         if not no_video:
             render(src, info, data, stage, total)
+            record_render(stage)
         stage.rename(out)
     hits = [h for r in data['rows'] for h in r['shots']]
     print(f"{len(data['rows'])} 回合，{len(hits)} 拍，{sum('speed' in h for h in hits)} 拍有估速，"
@@ -96,6 +98,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest='action', required=True)
     commands.add_parser('test')
+    publish = commands.add_parser('prepare-publication', help='整理已驗收的公開檔案，不會連線或推送')
+    publish.add_argument('folder', type=Path)
     for name in ('survey', 'evidence', 'finish'):
         sub = commands.add_parser(name)
         sub.add_argument('video', type=Path)
@@ -105,6 +109,10 @@ def main():
         if name == 'finish':
             sub.add_argument('--no-video', action='store_true', help='僅供驗證資料時使用')
     args = cli.parse_args()
+    if args.action == 'prepare-publication':
+        key = prepare(args.folder)
+        print(f'已準備 {key} 和 public-matches.json，尚未推送。')
+        return
     if args.action == 'test':
         import unittest
         unittest.main(module='test_workflow', argv=['rallylab test'], verbosity=2)

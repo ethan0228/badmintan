@@ -4,9 +4,18 @@ __pycache__/
 .venv/
 tools/node_modules/
 .DS_Store
-*.mov
-*.MOV
-*.mp4
-!IMG_0005/LIVE.mp4
-!IMG_0005/LAB.mp4
-IMG_0005/previous.json
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.m4v
+*.avi
+*.mkv
+*.webm
+**/previous.json
+**/draft.json
+**/rough.json
+# New public match directories only contain the four reviewed deliverables.
+/match-[0-9]*/*
+!/match-[0-9]*/RallyLab.json
+!/match-[0-9]*/Shots.csv
+!/match-[0-9]*/LIVE.mp4
+!/match-[0-9]*/LAB.mp4
