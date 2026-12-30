@@ -72,6 +72,33 @@ def measure(hit, stop, prev, names, height):
         hit['review'] = hit.get('review') or '取樣、角度或觸球點敏感，請複核'
 
 
+EVENTS = ('有效進攻', '防守反擊', '發球失誤', '非受迫性失誤', '主動失誤', '末拍待核')
+
+
+def check_event(row, names, i):
+    kind, player, key = row.get('kind'), row.get('player'), row.get('keyShot')
+    shots, winner = row['shots'], row.get('winner')
+    if kind not in EVENTS or not isinstance(row.get('reason'), str) or not row['reason'].strip():
+        raise ValueError(f'回合 {i} 請逐球分類並記錄判讀依據')
+    if type(row.get('check')) is not bool or (not row['check'] and
+            (kind in ('非受迫性失誤', '主動失誤', '末拍待核') or not winner)):
+        raise ValueError(f'回合 {i} 請核對待複核標記')
+    if kind == '末拍待核':
+        if player != '' or key is not None:
+            raise ValueError(f'回合 {i} 末拍待核不能歸責')
+        return
+    if (type(key) is not int or not 1 <= key <= len(shots)
+            or player not in names or shots[key-1]['player'] != player):
+        raise ValueError(f'回合 {i} 關鍵拍序與球員不符')
+    if kind == '發球失誤' and (key != 1 or len(shots) != 1):
+        raise ValueError(f'回合 {i} 發球失誤須確認未形成來回')
+    if kind in ('非受迫性失誤', '主動失誤') and (key == 1 or key != len(shots)):
+        raise ValueError(f'回合 {i} 請核對失誤末拍')
+    team = 'A' if names.index(player) < 2 else 'B'
+    if winner and (team == winner) != (kind in ('有效進攻', '防守反擊')):
+        raise ValueError(f'回合 {i} 分類與得分隊矛盾')
+
+
 def analyze(data, height):
     names = data['players']
     if data.get('fps') != 30 or data.get('version') != 2 or not data.get('rows'):
@@ -89,6 +116,7 @@ def analyze(data, height):
             raise ValueError(f'回合 {i} 請核對發球者、首拍與剪輯邊界')
         if not (row.get('headline') and row.get('note') and row.get('kind')):
             raise ValueError(f'回合 {i} 缺少分類、標題或戰術字幕')
+        check_event(row, names, i)
         if not (row.get('ball') and any(row.get('tracks', {}).values())) and not row.get('trackingReview'):
             raise ValueError(f'回合 {i} 需補球路和腳下軌跡，無法辨識時填 trackingReview 說明')
         row['cutFrame'] = total

@@ -46,14 +46,14 @@ function careers(matches,parent=$('career')){
     const final=m.final||(m.complete&&m.rows.length&&m.rows.every(r=>r.winner)?score(m.rows).split(' – ').map(Number):null)
     const shots=m.rows.flatMap(r=>r.shots||[])
     for(const [i,p] of (m.players||[]).entries()){
-      if(!people.has(p))people.set(p,{games:0,wins:0,done:0,serve:0,won:0,attack:0,def:0,fault:0,miss:0,speed:[],ms:[]})
+      if(!people.has(p))people.set(p,{games:0,wins:0,done:0,serve:0,won:0,attack:0,def:0,fault:0,miss:0,activeError:0,speed:[],ms:[]})
       const a=people.get(p),team=i<2?0:1
       a.games++
       if(final&&final[0]!==final[1]){a.done++;a.wins+=Number(final[team]>final[1-team])}
       for(const r of m.rows){
         if(r.server===p&&r.winner){a.serve++;a.won+=Number(r.winner==='AB'[team])}
         if(r.player===p){
-          const key=({有效進攻:'attack',防守反擊:'def',發球失誤:'fault',非受迫性失誤:'miss'})[r.kind]
+          const key=({有效進攻:'attack',防守反擊:'def',發球失誤:'fault',非受迫性失誤:'miss',主動失誤:'activeError'})[r.kind]
           if(key)a[key]++
         }
       }
@@ -64,7 +64,7 @@ function careers(matches,parent=$('career')){
     }
   }
   const pct=(n,d)=>d?Math.round(n*100/d)+'%':'—'
-  table(parent,['球員','場次','勝率','已判發球','發球得分率','進攻','反擊','發失','非受迫失誤','平均殺球 km/h','平均接殺 ms'],[...people].map(([p,a])=>[p,a.games,pct(a.wins,a.done),a.serve,pct(a.won,a.serve),a.attack,a.def,a.fault,a.miss,avg(a.speed),avg(a.ms)]))
+  table(parent,['球員','場次','勝率','已判發球','發球得分率','進攻','反擊','發失','非受迫性失誤','主動失誤','平均殺球 km/h','平均接殺 ms'],[...people].map(([p,a])=>[p,a.games,pct(a.wins,a.done),a.serve,pct(a.won,a.serve),a.attack,a.def,a.fault,a.miss,a.activeError,avg(a.speed),avg(a.ms)]))
 }
 let mode='LAB', recording=false
 const options=['比分','球速','球員追蹤','球路','戰術字幕','熱區','單球循環','只播及匯出回合']
@@ -184,7 +184,8 @@ function analytics(){
   root.replaceChildren();shots.replaceChildren()
   const panel=title=>{const el=element(root,'article');element(el,'h2',title);return el}
   if(selected){
-    element(shots,'p',selected.kind+' · '+(selected.note||'無筆記'))
+    element(shots,'p',selected.kind+(selected.check?'（待複核）':'')+' · '+(selected.note||'無筆記'))
+    if(selected.reason)element(shots,'p',(selected.keyShot?'第 '+selected.keyShot+' 拍 · ':'')+selected.reason)
     if(selected.trackingReview)element(shots,'p','追蹤待複核 · '+selected.trackingReview)
     for(const h of selected.shots||[]){
       const b=element(shots,'button',h.time+'s '+h.player+' '+h.type+' '+(h.speed?h.speed+' km/h':'')+(h.ms?' '+h.ms+' ms':''))

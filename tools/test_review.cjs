@@ -13,6 +13,18 @@ const hits=game.rows.flatMap(r=>r.hits)
 assert.equal(game.rows.length,41)
 assert.equal(game.rows.at(-1).post.join('-'),'17-20')
 assert.equal(game.rows.filter(r=>r.w<0).length,4)
+for(const [k,count] of Object.entries({A:17,D:3,S:4,U:8,O:4,R:5})){
+  const events=game.rows.filter(r=>r.k===k)
+  assert.equal(events.length,count,k)
+  for(const r of events){
+    assert.ok(r.reason)
+    if('UOR'.includes(k)||r.w<0)assert.ok(r.check)
+    if(k==='R'){
+      assert.equal(r.p,'-')
+      assert.equal(r.keyShot,null)
+    }else assert.equal(r.hits[r.keyShot-1].p,r.p)
+  }
+}
 assert.equal(hits.length,157)
 assert.equal(hits.filter(h=>h.ms).length,11)
 assert.equal(hits.filter(h=>h.review).length,31)
@@ -30,13 +42,21 @@ const local=toReviewData(third,1,true)
 for(const r of local.rows)assert.equal(r.pos,r.lo)
 const next=validate(JSON.parse(read('RallyLab.json')),Infinity,'match-004')
 next.rows[0].headline='<待確認>'
+next.rows[0].reason='<說明>'
 delete next.rows[0].tracks
 delete next.rows[0].ball
 delete next.rows[0].shots[0].speed
 const fourth=toReviewData(next,4,false)
 assert.equal(fourth.rows[0].g,4)
 assert.equal(fourth.rows[0].title,'&lt;待確認&gt;')
+assert.equal(fourth.rows[0].reason,'&lt;說明&gt;')
 assert.equal(fourth.rows[0].hits[0].v,null)
 assert.equal(fourth.rows[0].ball.length,0)
 assert.equal(Object.keys(reviewProfiles(fourth)).length,4)
+const old=JSON.parse(read('RallyLab.json'))
+delete old.rows[0].keyShot
+delete old.rows[0].reason
+old.rows[0].kind='未分類'
+const saved=toReviewData(validate(old,Infinity,'1'),1,true)
+assert.equal(saved.cats[saved.rows[0].k],'未分類')
 console.log('PASS · 第三場逐拍時間、未計分回合、本機原片時間、模擬第四場與缺值處理')

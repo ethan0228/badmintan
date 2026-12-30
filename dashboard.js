@@ -246,8 +246,8 @@ function showDashboard(input){
     const head=box(section,'row')
     el(head,'h2','逐球回放與路徑')
     button(head,'回合 CSV ↓',()=>csv('RallyLab-Rallies',[
-      ['場次','回合','原片開始秒','原片結束秒','發球者','得分隊','回合後比分','關鍵球員','分類','觀察'],
-      ...rows.map(r=>[r.game.label,r.n,r.start,r.end,r.server,r.winner,r.post.join('–'),r.player,r.kind,r.note])]))
+      ['場次','回合','原片開始秒','原片結束秒','發球者','得分隊','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核'],
+      ...rows.map(r=>[r.game.label,r.n,r.start,r.end,r.server,r.winner,r.post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,needsReview(r)?'是':'否'])]))
     if(!rows.length){
       el(section,'p','尚無回合。');filterRallies=()=>{};return
     }
@@ -364,6 +364,8 @@ function showDashboard(input){
       current.textContent=loc(r)+'　'+(r.headline||r.kind||'回合')+' · '+r.post.join(' – ')
       link.href=r.game.link
       caption.textContent=(r.server?r.server+' 發球 · ':'')+(r.winner?r.winner+' 隊得分':'得分待確認')+' · '+r.duration.toFixed(2)+' 秒　'+(r.note||'')
+      if(r.kind)caption.textContent+='　'+[r.player,r.kind,r.keyShot?'第 '+r.keyShot+' 拍':'',needsReview(r)?'待複核':''].filter(Boolean).join(' · ')
+      if(r.reason)caption.textContent+='　'+r.reason
       tags.replaceChildren();details.replaceChildren()
       for(const hit of r.shots){
         const b=button(tags,hit.player+' '+hit.type+' '+fmt(hit.initial)+(hit.ms?' · '+hit.ms+' ms':''),()=>selectRally(r,hit))

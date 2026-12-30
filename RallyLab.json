@@ -25,6 +25,9 @@
       "player": "丙",
       "winner": "",
       "kind": "有效進攻",
+      "keyShot": 2,
+      "check": true,
+      "reason": "丙主動下壓，乙被迫伸拍擋球，落點未能確認，僅暫記施壓。",
       "headline": "示範回合",
       "note": "丙在後場下壓，乙在中場接殺。",
       "shots": [

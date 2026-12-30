@@ -1,5 +1,5 @@
 async function publicData(id){
-  const response=await fetch(id+'/RallyLab.json')
+  const response=await fetch(id+'/RallyLab.json',{cache:'no-cache'})
   if(!response.ok)throw Error('無法讀取公開分析')
   return validateAnalysis(await response.json(),Infinity,id)
 }
@@ -46,7 +46,9 @@ async function showOverview(local){
     const copy=local.find(m=>m.date===game.date && m.title===game.title &&
       m.rows[0]?.start===game.rows[0].start)
     if(copy)remaining.delete(copy)
-    games.push(copy ? {...copy,gameNumber:game.gameNumber} : game)
+    // A saved import may predate the published rally rulings. Leave it intact in the library.
+    const older=copy&&game.rows.every(r=>r.reason)&&!copy.rows.some(r=>r.reason)
+    games.push(copy&&!older ? {...copy,gameNumber:game.gameNumber} : game)
   }
   showDashboard([...games,...remaining])
 }

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess as sp
 import tempfile
-from measure import frame, analyze, write_csv
+from measure import EVENTS, frame, analyze, write_csv
 from publication import prepare, record_render
 
 NODE = ['node', str(Path(__file__).with_name('overlay.cjs'))]
@@ -89,6 +89,8 @@ def finish(src, info, draft, out, no_video):
             record_render(stage)
         stage.rename(out)
     hits = [h for r in data['rows'] for h in r['shots']]
+    print('，'.join(f"{kind} {sum(r['kind']==kind for r in data['rows'])}" for kind in EVENTS)
+          + f"（其中 {sum(r['check'] for r in data['rows'])} 回合待複核）")
     print(f"{len(data['rows'])} 回合，{len(hits)} 拍，{sum('speed' in h for h in hits)} 拍有估速，"
           f"{sum(h['type']=='殺球' for h in hits)} 殺球，{sum('ms' in h for h in hits)} 接殺，"
           f"{sum(bool(h.get('review')) for h in hits)} 拍待複核，{total} 格。輸出至 {out}")

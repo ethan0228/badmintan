@@ -102,6 +102,8 @@ function rallyOverlay(c,data,r,time,mode,on,height=540){
       label((r.player||'')+'  '+(r.kind==='未分類'?'':r.kind),185,y+25,13,tone(r.player),135)
       const pad=n=>String(Math.floor(n)).padStart(2,'0')
       label('原片  '+pad(r.start/60)+':'+pad(r.start%60),327,y+25,12,'#c5d2e1')
+      if(r.keyShot)label('第 '+r.keyShot+' 拍',445,y+25,13,white,78)
+      if(r.check)label('待複核',570,y+25,13,'#ffcb68',62)
       label(r.note,43,y+57,14,white,590,500)
     }
     if(on(2)&&players.length){

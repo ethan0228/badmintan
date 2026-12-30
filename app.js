@@ -171,6 +171,12 @@ $('edit').onsubmit = e => {
   const row = {...selected,...Object.fromEntries(fields.map(key=>[key,$(key).value]))}
   row.start = Number(row.start)
   row.end = Number(row.end)
+  if(row.kind!==selected?.kind){
+    delete row.reason
+    delete row.keyShot
+    row.check=true
+    if(['末拍待核','未分類'].includes(row.kind))row.player=''
+  }
   if(row.end<=row.start || row.end>v.duration) return report('結束時間必須晚於開始，且位於影片內。')
   if(match.rows.some(r=>r!==selected && r.start<row.end && r.end>row.start)) return report('回合時間重疊')
   if(samplesOf(row).some(t=>t<row.start||t>row.end)) return report('回合需涵蓋擊球及座標時間')

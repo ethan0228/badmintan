@@ -39,8 +39,8 @@ function mountMatch(D){
     const text=lines.map(line=>line.map(quote).join(',')).join('\r\n')
     return URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}))
   }
-  link(actions,'逐球 CSV ↓',csv([['回合','原片開始秒','原片結束秒','發球','得分方','回合後比分','關鍵球員','分類','觀察'],
-    ...source.rows.map((r,i)=>[i+1,r.start,r.end,r.server,r.winner,rows[i].post.join('–'),r.player,r.kind,r.note])]),'Rallies.csv')
+  link(actions,'逐球 CSV ↓',csv([['回合','原片開始秒','原片結束秒','發球','得分方','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核'],
+    ...source.rows.map((r,i)=>[i+1,r.start,r.end,r.server,r.winner,rows[i].post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,rows[i].check?'是':'否'])]),'Rallies.csv')
   $('telemetry').querySelector('a[download]').href=local?csv([
     ['回合','拍序','球員','球種','估速 km/h','接殺 ms','原片秒','取樣格數','備註'],
     ...source.rows.flatMap((r,i)=>(r.shots||[]).map((h,j)=>

@@ -41,6 +41,28 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '球心超出'):
             analyze(self.data, 540)
 
+    def test_require_event(self):
+        for changes, error in [
+            (dict(kind='未分類'), '分類'),
+            (dict(reason=' '), '依據'),
+            (dict(keyShot=1), '關鍵拍序'),
+            (dict(winner='A'), '得分隊'),
+            (dict(kind='發球失誤'), '發球失誤'),
+            (dict(kind='末拍待核'), '不能歸責'),
+            (dict(check=False), '待複核'),
+            (dict(kind='非受迫性失誤', player='乙', keyShot=3, winner='B', check=False), '待複核'),
+            (dict(kind='主動失誤', player='乙', keyShot=3, winner='A'), '得分隊'),
+        ]:
+            with self.subTest(changes=changes):
+                data = deepcopy(self.data)
+                data['rows'][0].update(changes)
+                with self.assertRaisesRegex(ValueError, error):
+                    analyze(data, 540)
+
+    def test_unseen_finish(self):
+        self.data['rows'][0].update(kind='末拍待核', keyShot=None, player='', reason='末段出鏡')
+        self.assertEqual(analyze(self.data, 540), 60)
+
     @unittest.skipUnless(REFERENCE.exists(), '本機未保留參照場次')
     def test_reference(self):
         original = json.loads(REFERENCE.read_text(encoding='utf8'))

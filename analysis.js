@@ -1,5 +1,5 @@
 const samplesOf=r=>[...(r.shots||[]).map(h=>h.time),...(r.ball||[]).map(p=>p[0]),...Object.values(r.tracks||{}).flat().map(p=>p[0])]
-function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防守反擊','發球失誤','非受迫性失誤']){
+function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防守反擊','發球失誤','非受迫性失誤','主動失誤','末拍待核']){
   const check=(ok,msg)=>{if(!ok) throw Error(msg)}
   const text=x=>typeof x==='string'&&x.trim()
   const manual=d.manual===true&&!d.players&&text(d.teamA)&&text(d.teamB)
@@ -18,6 +18,7 @@ function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防�
     r.winner??='';r.kind??='未分類';r.note??=''
     valid(['','A','B'].includes(r.winner)&&kinds.includes(r.kind)&&typeof r.note==='string','分類、筆記或得分方無效')
     valid([r.server,r.player].every(x=>!x||p.includes(x)),'未知球員')
+    valid((r.reason==null||text(r.reason))&&(r.keyShot==null||Number.isInteger(r.keyShot)&&r.keyShot>0&&r.keyShot<=r.shots?.length),'判讀依據或關鍵拍序無效')
     valid(Array.isArray(r.shots??[])&&(r.shots??[]).every((h,j)=>p.includes(h.player)&&text(h.type)&&(!j||r.shots[j-1].time<=h.time)&&[h.speed,h.ms].every(x=>x==null||Number.isFinite(x)&&x>0)),'擊球資料無效')
     valid((r.shots??[]).every(h=>h.samples==null||Array.isArray(h.samples)&&h.samples.every(q=>Array.isArray(q)&&q.length===3&&q.every(Number.isFinite))),'取樣點格式錯誤')
     valid(dict(r.tracks??{})&&Object.keys(r.tracks??{}).every(k=>p.includes(k)),'追蹤姓名錯誤')

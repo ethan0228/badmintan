@@ -9,7 +9,8 @@ function toReviewData(data,number,local){
   const key=name=>playerKeys[players.indexOf(name)]||'-'
   const names=Object.fromEntries(players.map((p,i)=>[playerKeys[i],escapeText(p)]))
   names['-']='待核'
-  const cats={...classicData.cats,R:'未分類'}
+  const cats={...classicData.cats,R:'末拍待核'}
+  if(data.rows.some(r=>r.kind==='未分類'))cats.X='未分類'
   const types={...classicData.types}
   const codes=new Map(Object.entries(types).map(([k,v])=>[v,k]))
   const scoreboard=[0,0]
@@ -62,6 +63,7 @@ function toReviewData(data,number,local){
     const left=medians.findIndex(x=>x<.5)
     return {id:i,g:number,n:i+1,a,b,lo,hi,pos,s:key(r.server),p:key(r.player),w,k,score,
       post:[...scoreboard],title:escapeText(r.headline||r.kind),note:escapeText(r.note),
+      reason:escapeText(r.reason),keyShot:r.keyShot,
       check:!!(r.check||r.trackingReview||w<0),hits,paths,ball,fx,left:left<0?null:left<2?0:1}
   })
   return {rows,names,cats,types,colors:classicData.colors,source:data,local,number}
@@ -88,7 +90,7 @@ async function loadReview(){
   if(!id)return classicData
   let data,file,number
   if(id==='IMG_0005'||/^match-\d{3,}$/.test(id)){
-    const response=await fetch(id+'/RallyLab.json')
+    const response=await fetch(id+'/RallyLab.json',{cache:'no-cache'})
     if(!response.ok)throw Error('找不到公開分析檔')
     data=await response.json()
     number=id==='IMG_0005'?3:Number(id.slice(6))

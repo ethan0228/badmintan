@@ -11,20 +11,20 @@
  ],
  "complete": false,
  "profiles": {
-  "Ethan": "第 12 回合兩次後場下壓都被擋回。第二次殺球後注意前場空檔，與柏潔約定誰跟進。第 6 回合的接殺可對照看防守站位。",
-  "柏潔": "第 18、33 回合的殺球都被強哥接回。可比較後場大角度下壓與中場搶點後的回位。第 32 回合擋住志弘的殺球後，要防第二拍。",
-  "強哥": "第 28 回合前場連壓，Ethan 擋回後再補一拍。第 12 回合則先接殺再搶網，適合回看由守轉攻時的起步。",
-  "志弘": "第 6、8 回合可對照兩次後場下壓。第 6 回合對方擋回前場，出拍後可以更早向中路回位。第 12 回合注意與強哥的防守分工。"
+  "Ethan": "第 9、24、32 回合都有時間準備，後場回短卻在網邊下墜。對照第 22 回合成功的吊球，先練過網高度再縮短落點。第 4、31 回合搶攻時可多留邊界。",
+  "柏潔": "第 13、29 回合接短發時起球不足，可對照第 34 回合的網前拍面。第 18、33 回合下壓都迫使強哥倉促接殺，出拍後維持封網準備。",
+  "強哥": "第 12 回合先接殺再上網，第 28 回合連續下壓。對照兩球的第一步，練習擋回後接續搶點。第 14 回合短發要留過網高度。",
+  "志弘": "第 5、37 回合搶攻失分為暫判，對照第 25 回合成功的搶網，練習移動中先穩住重心。第 36 回合網前低球可提早抬拍。"
  },
  "rows": [
   {
    "start": 229.4667,
    "end": 232.0667,
    "server": "Ethan",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "",
+   "kind": "末拍待核",
    "winner": "B",
-   "note": "志弘跨步挑到右側後場，末段球飛出畫面。",
+   "note": "志弘接發挑深，柏潔退到畫面右側之外。",
    "shots": [
     {
      "time": 229.4667,
@@ -843,18 +843,20 @@
      0.09444
     ]
    ],
-   "headline": "挑向後場",
+   "headline": "後場出鏡",
    "check": true,
-   "cutFrame": 0
+   "cutFrame": 0,
+   "reason": "能看到接發變線，無法看清柏潔是否再觸球及落點，僅依下一回合發球權記分。",
+   "keyShot": null
   },
   {
    "start": 242.7667,
    "end": 246.6667,
    "server": "志弘",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "B",
-   "note": "志弘短發後留在前場，柏潔向前撈球，球在網邊下墜。",
+   "note": "志弘發球後守住前場，柏潔跨步低撈未過網。",
    "shots": [
     {
      "time": 242.7667,
@@ -1937,9 +1939,11 @@
      0.3963
     ]
    ],
-   "headline": "網前轉換",
+   "headline": "前場連壓",
    "check": true,
-   "cutFrame": 78
+   "cutFrame": 78,
+   "reason": "志弘第三拍把球壓回前場，柏潔伸臂追到低點才接觸球，受迫程度仍需複核。",
+   "keyShot": 3
   },
   {
    "start": 259.9667,
@@ -1948,7 +1952,7 @@
    "player": "Ethan",
    "kind": "有效進攻",
    "winner": "A",
-   "note": "強哥退到左側回高球，Ethan 在後場迎球下壓。",
+   "note": "強哥從邊線回高，Ethan 迎球殺向左側。",
    "shots": [
     {
      "time": 259.9667,
@@ -3248,17 +3252,19 @@
     ]
    ],
    "headline": "後場下壓",
-   "check": true,
-   "cutFrame": 195
+   "check": false,
+   "cutFrame": 195,
+   "reason": "強哥回球給了高點，Ethan 上手下壓，球在左半場落下，未見有效回擊。",
+   "keyShot": 4
   },
   {
    "start": 281.2,
    "end": 286.8333,
    "server": "柏潔",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "主動失誤",
    "winner": "B",
-   "note": "柏潔短發，兩隊前後調動，Ethan 最後一拍打在網前。",
+   "note": "強哥挑高後，Ethan 起跳搶攻，球在網邊落下。",
    "shots": [
     {
      "time": 281.2,
@@ -4764,18 +4770,20 @@
      0.36481
     ]
    ],
-   "headline": "連續調動",
+   "headline": "跳殺掛網",
    "check": true,
-   "cutFrame": 316
+   "cutFrame": 316,
+   "reason": "Ethan 有時間準備並選擇加速下壓，球到網帶附近後未形成過網球。",
+   "keyShot": 5
   },
   {
    "start": 297.8667,
    "end": 300.7,
    "server": "強哥",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "主動失誤",
    "winner": "A",
-   "note": "Ethan 接發推向底線，志弘從左側邊線附近快速回抽。",
+   "note": "Ethan 接發推深，志弘移向邊線加速回抽，球在網邊落下。",
    "shots": [
     {
      "time": 297.8667,
@@ -5427,9 +5435,11 @@
      0.38889
     ]
    ],
-   "headline": "平抽搶點",
+   "headline": "邊線搶抽",
    "check": true,
-   "cutFrame": 485
+   "cutFrame": 485,
+   "reason": "志弘側移後仍主動揮拍平抽，球未能穿過網口。來球也有壓力，搶攻與受迫的界線待核。",
+   "keyShot": 3
   },
   {
    "start": 317.4,
@@ -5438,7 +5448,7 @@
    "player": "Ethan",
    "kind": "防守反擊",
    "winner": "A",
-   "note": "志弘後場殺球，Ethan 擋回左側前場，強哥趕向落點。",
+   "note": "志弘後場下壓，Ethan 約半秒後擋到左前場，強哥追趕不及。",
    "shots": [
     {
      "time": 317.4,
@@ -6855,9 +6865,11 @@
      0.37963
     ]
    ],
-   "headline": "接殺卸力",
-   "check": true,
-   "cutFrame": 570
+   "headline": "接殺擋短",
+   "check": false,
+   "cutFrame": 570,
+   "reason": "Ethan 接住第四拍殺球並卸力變短，強哥從中場向前追，未再形成回球。",
+   "keyShot": 5
   },
   {
    "start": 334.5867,
@@ -6866,7 +6878,7 @@
    "player": "強哥",
    "kind": "有效進攻",
    "winner": "B",
-   "note": "Ethan 發向後場，強哥上手把球送往右側前場。",
+   "note": "Ethan 發長，強哥提早上手，回到右側前場。",
    "shots": [
     {
      "time": 334.5867,
@@ -7516,18 +7528,20 @@
      0.56667
     ]
    ],
-   "headline": "發長搶攻",
-   "check": true,
-   "cutFrame": 748
+   "headline": "長發搶點",
+   "check": false,
+   "cutFrame": 748,
+   "reason": "強哥在高點截住長發球，改變球速和深度，右側兩人未及上前回擊。",
+   "keyShot": 2
   },
   {
    "start": 344.8667,
    "end": 348.0,
    "server": "強哥",
-   "player": "志弘",
-   "kind": "有效進攻",
+   "player": "",
+   "kind": "末拍待核",
    "winner": "A",
-   "note": "柏潔把球挑高，志弘移至左後方起拍，向右側下壓。",
+   "note": "志弘殺向柏潔身側，末段受遮擋，下一球由柏潔發球。",
    "shots": [
     {
      "time": 344.8667,
@@ -8218,18 +8232,20 @@
      0.51667
     ]
    ],
-   "headline": "後場重殺",
+   "headline": "殺球落點待核",
    "check": true,
-   "cutFrame": 808
+   "cutFrame": 808,
+   "reason": "右側兩人重疊，無法分辨是否觸拍或出界。下球發球權與殺球直接得分不符，暫不歸責。",
+   "keyShot": null
   },
   {
    "start": 357.7333,
    "end": 361.4333,
    "server": "柏潔",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "強哥低位接發挑向後場，Ethan 上手回球落在網邊。",
+   "note": "強哥挑高，Ethan 到位後上手回短，球在網邊落下。",
    "shots": [
     {
      "time": 357.7333,
@@ -9120,9 +9136,11 @@
      0.37778
     ]
    ],
-   "headline": "挑後守前",
+   "headline": "後場回短",
    "check": true,
-   "cutFrame": 902
+   "cutFrame": 902,
+   "reason": "來球留出約 1.4 秒，Ethan 已站定，未見被迫伸拍或大力搶攻，控制球未過網。",
+   "keyShot": 3
   },
   {
    "start": 368.6,
@@ -9131,7 +9149,7 @@
    "player": "志弘",
    "kind": "發球失誤",
    "winner": "A",
-   "note": "志弘短發後球在網柱附近下墜。",
+   "note": "志弘短發後球在網柱附近下墜，未形成接發。",
    "shots": [
     {
      "time": 368.6,
@@ -9396,18 +9414,20 @@
      0.35556
     ]
    ],
-   "headline": "短發掛網",
-   "check": true,
-   "cutFrame": 1013
+   "headline": "短發下網",
+   "check": false,
+   "cutFrame": 1013,
+   "reason": "球在網口直接下墜，對方沒有擊球，下一回合換 Ethan 發球。",
+   "keyShot": 1
   },
   {
    "start": 376.6033,
    "end": 378.1667,
    "server": "Ethan",
    "player": "Ethan",
-   "kind": "未分類",
+   "kind": "發球失誤",
    "winner": "B",
-   "note": "Ethan 改發長球，球越過強哥往左側底線落下。",
+   "note": "Ethan 發長越過強哥，未見接發，下一球改由強哥發球。",
    "shots": [
     {
      "time": 376.6033,
@@ -9804,9 +9824,11 @@
      0.32407
     ]
    ],
-   "headline": "突發長球",
+   "headline": "長發落點待核",
    "check": true,
-   "cutFrame": 1044
+   "cutFrame": 1044,
+   "reason": "強哥讓球飛向後界，發球方隨後失去球權。疑似長發過深，側拍難辨是否壓線。",
+   "keyShot": 1
   },
   {
    "start": 385.8333,
@@ -9815,7 +9837,7 @@
    "player": "強哥",
    "kind": "防守反擊",
    "winner": "B",
-   "note": "Ethan 連續下壓，志弘和強哥先後接殺，強哥再搶網下壓。",
+   "note": "志弘和強哥先後擋住 Ethan 的殺球，強哥跟進補殺。",
    "shots": [
     {
      "time": 385.8333,
@@ -12146,18 +12168,20 @@
      0.52778
     ]
    ],
-   "headline": "連殺反擊",
-   "check": true,
-   "cutFrame": 1091
+   "headline": "連擋轉攻",
+   "check": false,
+   "cutFrame": 1091,
+   "reason": "第九拍強哥接殺化解壓力，柏潔回短後，強哥直接在前場下壓完成反擊。",
+   "keyShot": 11
   },
   {
    "start": 408.3333,
    "end": 410.0667,
    "server": "強哥",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "柏潔",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "強哥短發，柏潔在前場接發，球碰網後落下。",
+   "note": "強哥短發，柏潔上前接發，回球在網帶附近落下。",
    "shots": [
     {
      "time": 408.3333,
@@ -12549,7 +12573,9 @@
    ],
    "headline": "接發碰網",
    "check": true,
-   "cutFrame": 1342
+   "cutFrame": 1342,
+   "reason": "柏潔已面向來球準備，正常跨步即可接觸，未見明顯被擠壓，接發未過網。",
+   "keyShot": 2
   },
   {
    "start": 420.5,
@@ -12558,7 +12584,7 @@
    "player": "強哥",
    "kind": "發球失誤",
    "winner": "A",
-   "note": "強哥發球後球在網柱附近下墜。",
+   "note": "強哥短發後球落在網邊，接發方未出拍。",
    "shots": [
     {
      "time": 420.5,
@@ -12748,18 +12774,20 @@
      0.36481
     ]
    ],
-   "headline": "短發掛網",
-   "check": true,
-   "cutFrame": 1394
+   "headline": "短發未過",
+   "check": false,
+   "cutFrame": 1394,
+   "reason": "發球直接停在網口，沒有第二拍，下一球由柏潔發球。",
+   "keyShot": 1
   },
   {
    "start": 428.9,
    "end": 431.5,
    "server": "柏潔",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "B",
-   "note": "柏潔短發，志弘把球送到網前，柏潔低位回球。",
+   "note": "志弘接短發後回到網前，柏潔低位追球未過網。",
    "shots": [
     {
      "time": 428.9,
@@ -13620,9 +13648,11 @@
      0.4463
     ]
    ],
-   "headline": "放短逼前",
-   "check": true,
-   "cutFrame": 1423
+   "headline": "接發壓網",
+   "check": false,
+   "cutFrame": 1423,
+   "reason": "志弘把第二拍送到網前低點，柏潔伸拍向下撈球，回球高度不足，屬受迫回球。",
+   "keyShot": 2
   },
   {
    "start": 441.1333,
@@ -13631,7 +13661,7 @@
    "player": "強哥",
    "kind": "有效進攻",
    "winner": "B",
-   "note": "強哥後場下壓，Ethan 低位擋回，球未越過前場。",
+   "note": "強哥後場下壓，Ethan 在身側低擋，未能過網。",
    "shots": [
     {
      "time": 441.1333,
@@ -14610,9 +14640,11 @@
      0.59444
     ]
    ],
-   "headline": "殺球封線",
-   "check": true,
-   "cutFrame": 1501
+   "headline": "殺球逼短",
+   "check": false,
+   "cutFrame": 1501,
+   "reason": "殺球迫使 Ethan 向側面伸拍，球只回到己方前場，主要壓力來自第三拍。",
+   "keyShot": 3
   },
   {
    "start": 453.2333,
@@ -14621,7 +14653,7 @@
    "player": "Ethan",
    "kind": "防守反擊",
    "winner": "A",
-   "note": "強哥後場下壓，Ethan 擋回，志弘跟進搶網。",
+   "note": "強哥下壓，Ethan 擋至前場，志弘趕上前仍未能回過網。",
    "shots": [
     {
      "time": 453.2333,
@@ -15728,18 +15760,20 @@
      0.37222
     ]
    ],
-   "headline": "擋殺再搶",
+   "headline": "擋殺變線",
    "check": true,
-   "cutFrame": 1595
+   "cutFrame": 1595,
+   "reason": "Ethan 接殺後把球留在左側網前，志弘只能低點處理。末拍觸球細節不清，暫記反擊。",
+   "keyShot": 4
   },
   {
    "start": 469.0333,
    "end": 473.1333,
    "server": "Ethan",
    "player": "柏潔",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "A",
-   "note": "柏潔從右側後場殺球，強哥低位接殺，球飛往右側底線。",
+   "note": "柏潔後場殺球，強哥倉促擋向右側底線，落點待核。",
    "shots": [
     {
      "time": 469.0333,
@@ -16899,18 +16933,20 @@
      0.52593
     ]
    ],
-   "headline": "後場攻防",
+   "headline": "重殺逼退",
    "check": true,
-   "cutFrame": 1722
+   "cutFrame": 1722,
+   "reason": "強哥被迫快速伸拍接殺，回球飛向畫面邊緣。下球由 Ethan 發球，暫記柏潔施壓，未能確認界線。",
+   "keyShot": 3
   },
   {
    "start": 481.9667,
    "end": 486.8,
    "server": "Ethan",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "",
+   "kind": "末拍待核",
    "winner": "A",
-   "note": "強哥接發挑高，柏潔回短，志弘再把球挑向右側後場。",
+   "note": "柏潔回短，志弘上前挑往右後場，球飛出畫面。",
    "shots": [
     {
      "time": 481.9667,
@@ -18242,18 +18278,20 @@
      0.0037
     ]
    ],
-   "headline": "拉開角度",
+   "headline": "挑球出鏡",
    "check": true,
-   "cutFrame": 1845
+   "cutFrame": 1845,
+   "reason": "球越出畫面上緣，柏潔也退至右側邊緣，後續觸拍與落點不可見，無法歸責。",
+   "keyShot": null
   },
   {
    "start": 494.8333,
    "end": 495.9667,
    "server": "Ethan",
    "player": "Ethan",
-   "kind": "未分類",
+   "kind": "發球失誤",
    "winner": "B",
-   "note": "Ethan 短發貼網，球在網柱左側落下，落點待核。",
+   "note": "Ethan 短發，球貼網落下，志弘未形成接發。",
    "shots": [
     {
      "time": 494.8333,
@@ -18495,18 +18533,20 @@
      0.33889
     ]
    ],
-   "headline": "短發落點",
+   "headline": "短發落點待核",
    "check": true,
-   "cutFrame": 1990
+   "cutFrame": 1990,
+   "reason": "球在網柱附近被遮住，未見第二拍，下一球改由強哥發球。無法區分觸網與落點過短。",
+   "keyShot": 1
   },
   {
    "start": 503.8,
    "end": 507.8667,
    "server": "強哥",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "非受迫性失誤",
    "winner": "A",
-   "note": "柏潔向前接發挑高，志弘退到後場把球送往右側底線。",
+   "note": "柏潔接發挑高，志弘退後回高，右側兩人讓球落下。",
    "shots": [
     {
      "time": 503.8,
@@ -19527,18 +19567,20 @@
      0.13148
     ]
    ],
-   "headline": "後場拉吊",
+   "headline": "高球深度待核",
    "check": true,
-   "cutFrame": 2024
+   "cutFrame": 2024,
+   "reason": "志弘有時間退到球後，常規高遠球飛向後界，下一球由柏潔發球。暫判深度控制失誤，壓線不明。",
+   "keyShot": 3
   },
   {
    "start": 514.9667,
    "end": 520.3,
    "server": "柏潔",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "有效進攻",
    "winner": "A",
-   "note": "柏潔回短，強哥跨步挑高，Ethan 在後場控制落點。",
+   "note": "強哥上前挑高，Ethan 收力吊向左前場，志弘趕不及。",
    "shots": [
     {
      "time": 514.9667,
@@ -21158,18 +21200,20 @@
      0.52037
     ]
    ],
-   "headline": "前後調動",
-   "check": true,
-   "cutFrame": 2146
+   "headline": "後場吊短",
+   "check": false,
+   "cutFrame": 2146,
+   "reason": "強哥起球後回位，Ethan 從後場改變節奏，球先於志弘的追趕落下。",
+   "keyShot": 5
   },
   {
    "start": 533.8333,
    "end": 536.5333,
    "server": "柏潔",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "有效進攻",
    "winner": "A",
-   "note": "志弘接發後推快，Ethan 回抽到左側，兩人來回速度加快。",
+   "note": "志弘接發推快，Ethan 迎球加速，抽往左側後場。",
    "shots": [
     {
      "time": 533.8333,
@@ -21960,18 +22004,20 @@
      0.3963
     ]
    ],
-   "headline": "平抽變線",
-   "check": true,
-   "cutFrame": 2306
+   "headline": "平抽穿越",
+   "check": false,
+   "cutFrame": 2306,
+   "reason": "Ethan 趁對方前後交接時把球打深，強哥轉身仍未形成有效回擊。",
+   "keyShot": 3
   },
   {
    "start": 547.5,
    "end": 550.5667,
    "server": "柏潔",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "強哥挑到後場，Ethan 上手回短，球在網前下墜。",
+   "note": "強哥挑至後場，Ethan 上手放短，球在網前下墜。",
    "shots": [
     {
      "time": 547.5,
@@ -23077,9 +23123,11 @@
      0.56667
     ]
    ],
-   "headline": "後場回短",
+   "headline": "回短高度不足",
    "check": true,
-   "cutFrame": 2387
+   "cutFrame": 2387,
+   "reason": "Ethan 有時間移動到來球下方，選擇收力回短，球到網口時高度不足，未見連續下壓。",
+   "keyShot": 3
   },
   {
    "start": 558.7,
@@ -23088,7 +23136,7 @@
    "player": "志弘",
    "kind": "有效進攻",
    "winner": "B",
-   "note": "Ethan 接發推快，強哥在左側挑高，志弘再上網攔截。",
+   "note": "Ethan 放慢回球，志弘跟上截在高點，球落右前場。",
    "shots": [
     {
      "time": 558.7,
@@ -24403,18 +24451,20 @@
      0.52222
     ]
    ],
-   "headline": "平抽轉守",
-   "check": true,
-   "cutFrame": 2479
+   "headline": "上網截擊",
+   "check": false,
+   "cutFrame": 2479,
+   "reason": "志弘已守在前方，趁回球減速提前伸拍，右方未及上前再回擊。",
+   "keyShot": 5
   },
   {
    "start": 569.7,
    "end": 575.0333,
    "server": "志弘",
    "player": "柏潔",
-   "kind": "防守反擊",
+   "kind": "有效進攻",
    "winner": "A",
-   "note": "Ethan 在右側下壓，強哥擋回，柏潔在網前放短。",
+   "note": "Ethan 殺球後強哥擋回，柏潔在前場截住放短。",
    "shots": [
     {
      "time": 569.7,
@@ -26203,18 +26253,20 @@
      0.56481
     ]
    ],
-   "headline": "重殺轉守",
-   "check": true,
-   "cutFrame": 2599
+   "headline": "封網跟進",
+   "check": false,
+   "cutFrame": 2599,
+   "reason": "柏潔在隊友下壓後封住網前，順勢回到左側空檔，屬進攻方繼續施壓。",
+   "keyShot": 6
   },
   {
    "start": 591.4667,
    "end": 593.5667,
    "server": "Ethan",
    "player": "強哥",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "B",
-   "note": "Ethan 發球，強哥在前場提早迎球，把球送往右側。",
+   "note": "強哥跨步迎前接發，推過 Ethan，柏潔回身不及。",
    "shots": [
     {
      "time": 591.4667,
@@ -26918,9 +26970,11 @@
      0.53148
     ]
    ],
-   "headline": "搶接短發",
-   "check": true,
-   "cutFrame": 2759
+   "headline": "接發推身後",
+   "check": false,
+   "cutFrame": 2759,
+   "reason": "強哥提早接觸發球，把球從前場推入兩人身後，右側未再回擊。",
+   "keyShot": 2
   },
   {
    "start": 606.3,
@@ -26929,7 +26983,7 @@
    "player": "強哥",
    "kind": "有效進攻",
    "winner": "B",
-   "note": "強哥在中前場下壓，Ethan 擋回，強哥再補一拍。",
+   "note": "強哥中前場殺球，Ethan 擋回，強哥跟進再補一拍。",
    "shots": [
     {
      "time": 606.3,
@@ -28288,18 +28342,20 @@
      0.52407
     ]
    ],
-   "headline": "前場連壓",
-   "check": true,
-   "cutFrame": 2822
+   "headline": "連續下壓",
+   "check": false,
+   "cutFrame": 2822,
+   "reason": "第一次下壓迫出短擋，強哥維持前場位置搶到高點，再次下壓結束回合。",
+   "keyShot": 7
   },
   {
    "start": 622.9,
    "end": 624.2667,
    "server": "強哥",
    "player": "柏潔",
-   "kind": "未分類",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "強哥發短球，柏潔伸拍低接，球落在右側網前。",
+   "note": "強哥短發，柏潔伸拍低接，球落在己方前場。",
    "shots": [
     {
      "time": 622.9,
@@ -28768,18 +28824,20 @@
      0.49259
     ]
    ],
-   "headline": "前場低接",
+   "headline": "接發起球不足",
    "check": true,
-   "cutFrame": 2973
+   "cutFrame": 2973,
+   "reason": "柏潔已舉拍準備，來球沒有明顯變線，但接觸點偏低，未能起球。短發壓力程度待核。",
+   "keyShot": 2
   },
   {
    "start": 636.8333,
    "end": 641.3667,
    "server": "強哥",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "柏潔",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "志弘從後場回高球，柏潔移到右邊線回球。",
+   "note": "志弘回高球，柏潔移至右側，回球在己方前場落地。",
    "shots": [
     {
      "time": 636.8333,
@@ -29613,18 +29671,20 @@
      0.58148
     ]
    ],
-   "headline": "後場落點",
+   "headline": "後場回球過短",
    "check": true,
-   "cutFrame": 3014
+   "cutFrame": 3014,
+   "reason": "來球飛行約 1.7 秒，柏潔已移至擊球位置，沒有連續受壓，回球距離不足。",
+   "keyShot": 4
   },
   {
    "start": 658.1333,
    "end": 661.5333,
    "server": "強哥",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "主動失誤",
    "winner": "B",
-   "note": "志弘退至左側邊線救球，Ethan 在中後場搶高點下壓。",
+   "note": "志弘在邊線救回，Ethan 搶高點殺向左側，落點待核。",
    "shots": [
     {
      "time": 658.1333,
@@ -30523,18 +30583,20 @@
      0.43148
     ]
    ],
-   "headline": "中場截殺",
+   "headline": "後場搶殺",
    "check": true,
-   "cutFrame": 3150
+   "cutFrame": 3150,
+   "reason": "Ethan 主動加速，球飛至左側畫面邊緣，未見回擊且強哥續發。暫判搶攻失分，界線不清。",
+   "keyShot": 4
   },
   {
    "start": 673.8667,
    "end": 679.6667,
    "server": "強哥",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "非受迫性失誤",
    "winner": "B",
-   "note": "柏潔擋住志弘的下壓，強哥再挑後場，Ethan 放回前場。",
+   "note": "柏潔接殺後強哥再挑高，Ethan 後退回短，球落網邊。",
    "shots": [
     {
      "time": 673.8667,
@@ -31812,9 +31874,11 @@
      0.48889
     ]
    ],
-   "headline": "防守轉換",
+   "headline": "挑高後回短",
    "check": true,
-   "cutFrame": 3252
+   "cutFrame": 3252,
+   "reason": "高球給了 Ethan 約 1.7 秒調整，前一輪殺球壓力已解除。回短後未見續拍，球落網哪側待核。",
+   "keyShot": 6
   },
   {
    "start": 687.6333,
@@ -31823,7 +31887,7 @@
    "player": "柏潔",
    "kind": "有效進攻",
    "winner": "A",
-   "note": "柏潔在高點下壓，強哥擋回網前。",
+   "note": "強哥發長，柏潔搶高點下壓，強哥倉促擋回網邊。",
    "shots": [
     {
      "time": 687.6333,
@@ -32450,9 +32514,11 @@
      0.39444
     ]
    ],
-   "headline": "突擊接發",
-   "check": true,
-   "cutFrame": 3426
+   "headline": "接發下壓",
+   "check": false,
+   "cutFrame": 3426,
+   "reason": "柏潔直接把發球轉成進攻，強哥急擋後無法送過網，屬受迫回球。",
+   "keyShot": 2
   },
   {
    "start": 698.2,
@@ -32461,7 +32527,7 @@
    "player": "柏潔",
    "kind": "有效進攻",
    "winner": "A",
-   "note": "強哥伸拍接發，柏潔回到左側前場，球在網前下墜。",
+   "note": "強哥伸拍接發，柏潔跟進，把球放到左側網前。",
    "shots": [
     {
      "time": 698.2,
@@ -33392,18 +33458,20 @@
      0.32407
     ]
    ],
-   "headline": "網前爭奪",
-   "check": true,
-   "cutFrame": 3492
+   "headline": "網前再放",
+   "check": false,
+   "cutFrame": 3492,
+   "reason": "柏潔第三拍縮短落點，強哥仍在追球時球已下墜，未能再次回擊。",
+   "keyShot": 3
   },
   {
    "start": 707.9667,
    "end": 710.5667,
    "server": "柏潔",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "",
+   "kind": "末拍待核",
    "winner": "B",
-   "note": "志弘接發後挑往右側後場，末段球飛出畫面。",
+   "note": "志弘接短發後挑深，Ethan 後退到畫面外。",
    "shots": [
     {
      "time": 707.9667,
@@ -34097,18 +34165,20 @@
      0.00556
     ]
    ],
-   "headline": "接發挑高",
+   "headline": "接發挑深",
    "check": true,
-   "cutFrame": 3567
+   "cutFrame": 3567,
+   "reason": "能看出挑球調動後場，但球和接球人先後出鏡，無法確認是直接落地還是回擊失誤。",
+   "keyShot": null
   },
   {
    "start": 719.7,
    "end": 722.0667,
    "server": "志弘",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "非受迫性失誤",
    "winner": "A",
-   "note": "Ethan 回短，志弘在低點觸球，球留在網邊。",
+   "note": "Ethan 接發回短，志弘上前低點觸球，球停在網邊。",
    "shots": [
     {
      "time": 719.7,
@@ -34777,18 +34847,20 @@
      0.38519
     ]
    ],
-   "headline": "網前輕碰",
+   "headline": "網前起球不足",
    "check": true,
-   "cutFrame": 3645
+   "cutFrame": 3645,
+   "reason": "志弘發球後已守在前方，能跨步到位，未見大幅失衡，低點處理未能把球送過網。",
+   "keyShot": 3
   },
   {
    "start": 733.3,
    "end": 738.2667,
    "server": "Ethan",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "志弘",
+   "kind": "主動失誤",
    "winner": "A",
-   "note": "志弘中場平抽，Ethan 擋高，志弘再向前場下壓。",
+   "note": "Ethan 擋高，志弘中場起跳下壓，Ethan 側身讓球。",
    "shots": [
     {
      "time": 733.3,
@@ -36509,18 +36581,20 @@
      0.52778
     ]
    ],
-   "headline": "平抽轉攻",
+   "headline": "中場搶攻",
    "check": true,
-   "cutFrame": 3716
+   "cutFrame": 3716,
+   "reason": "志弘選擇主動下壓，右側未見回擊，下一球仍由 Ethan 發球。暫記進攻失分，邊線待核。",
+   "keyShot": 6
   },
   {
    "start": 749.4333,
    "end": 752.2667,
    "server": "Ethan",
    "player": "志弘",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "",
-   "note": "Ethan 突然發長，志弘退至左後側回抽，柏潔上手回短。",
+   "note": "志弘退後加速回抽，柏潔倉促擋球，球落在己方前場。",
    "shots": [
     {
      "time": 749.4333,
@@ -37222,18 +37296,20 @@
      0.51111
     ]
    ],
-   "headline": "長發接抽",
+   "headline": "長發遭搶攻",
    "check": true,
-   "cutFrame": 3865
+   "cutFrame": 3865,
+   "reason": "柏潔向右伸拍失去平衡，未能把球送過網。暫記志弘施壓，無法確認是否延續本局計分。",
+   "keyShot": 2
   },
   {
    "start": 768.5,
    "end": 778.9,
    "server": "強哥",
-   "player": "強哥",
-   "kind": "未分類",
+   "player": "Ethan",
+   "kind": "有效進攻",
    "winner": "",
-   "note": "強哥先下壓，Ethan 接殺後雙方交換高球，最後由 Ethan 下壓。",
+   "note": "雙方交換高球後，Ethan 躍起下壓，左方未再回球。",
    "shots": [
     {
      "time": 768.5,
@@ -39712,18 +39788,20 @@
      0.52963
     ]
    ],
-   "headline": "多拍攻防",
+   "headline": "對抽後下壓",
    "check": true,
-   "cutFrame": 3950
+   "cutFrame": 3950,
+   "reason": "Ethan 接殺後已回到相持，最後搶高點打向左側，志弘轉身追球。暫記進攻，比分待核。",
+   "keyShot": 10
   },
   {
    "start": 792.7,
    "end": 795.8333,
    "server": "柏潔",
    "player": "強哥",
-   "kind": "未分類",
+   "kind": "有效進攻",
    "winner": "",
-   "note": "強哥迎前接發，柏潔在前場回球，強哥再把球送到右側。",
+   "note": "柏潔回到網前，強哥提前截住，推向右側兩人之間。",
    "shots": [
     {
      "time": 792.7,
@@ -40946,18 +41024,20 @@
      0.57778
     ]
    ],
-   "headline": "網前搶點",
+   "headline": "搶網推空檔",
    "check": true,
-   "cutFrame": 4262
+   "cutFrame": 4262,
+   "reason": "強哥在高點改變方向，右側未形成下一拍。暫記前場搶攻，無法確認本局比分。",
+   "keyShot": 4
   },
   {
    "start": 804.5333,
    "end": 808.5,
    "server": "志弘",
-   "player": "志弘",
-   "kind": "未分類",
+   "player": "",
+   "kind": "末拍待核",
    "winner": "",
-   "note": "Ethan 接發推向左側，強哥挑高，柏潔回球後志弘下壓。",
+   "note": "志弘下壓，Ethan 追出畫面右側，無下一球可供核對。",
    "shots": [
     {
      "time": 804.5333,
@@ -41973,11 +42053,16 @@
      0.54815
     ]
    ],
-   "headline": "末球下壓",
+   "headline": "末球落點待核",
    "check": true,
-   "cutFrame": 4356
+   "cutFrame": 4356,
+   "reason": "球在畫面邊緣落下，界線與是否觸拍不明。隨後四人離開場地，不據此推定得分或失誤。",
+   "keyShot": null
   }
  ],
- "review": "原片單機位側拍，依下一球發球權推估得分，第 38–41 回合未計分。影格序號從 0 起，依原片時間重採樣至 30 fps。",
- "method": "取離拍後 4–10 格球心，依球場線與站位估算比例，按重力校正後的位移擬合含二次阻力的減速曲線。數值為影像平面離拍初速估計，未校正景深。接殺間隔含球飛行與回拍時間，非生理反應。"
+ "review": "單機位側拍，依可見落點及下一回合發球權推估得分。第 38–41 回合未計分。每回合僅記一項事件，受迫回球歸入造成壓力的進攻或反擊。非受迫性失誤與主動失誤皆為暫判，末拍待核不歸責。影格自 0 起，原片重採樣至 30 fps。",
+ "method": "球場線與擊球深度校正，取離拍後 4–10 格球心，扣除垂直加速度近似項後擬合二次阻力曲線。單機位僅推估影像平面離拍初速，未校正景深。接殺間隔包含球飛行及回拍時間，非生理反應。",
+ "workflow": "RALLY LAB 2.0",
+ "sampleWidth": 960,
+ "sampleHeight": 540
 }

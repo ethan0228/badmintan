@@ -151,7 +151,9 @@ function pointer(){let r=R[cur],f=v.currentTime*30-r.pos+r.lo,x=45+534*Math.min(
 for(const s of r.hits)$('hit'+s.id).classList.toggle('now',f>=s.f&&f<s.f+22);
 let pt=r.ball.flat().find(t=>Math.abs(t[0]-f)<.6);$('spot').innerHTML=pt?circle(...xy(pt[1],pt[2]),6,'#caff52'):''}
 function focusRow(i){if(i==cur)return;cur=i;let r=R[i];$('clipInfo').hidden=true;hitButtons(r);mark();$('tag').textContent=' ／ '+fullLabel(r.g)+' · '+num(r.n);
-$('cue').innerHTML='<div class="between"><h3>'+label(r.g)+'　'+num(r.n)+'　'+r.title+'</h3><div class="tags"><span class="pill">'+(N[r.p]||'')+' · '+K[r.k]+'</span>'+(r.check?'<span class="warn small">待複核</span>':'')+'</div></div><p>'+r.note+'</p><div class="hint">原片 '+clk(r.a/30)+'　·　'+len(r).toFixed(1)+' 秒　·　'+N[r.s]+' 發球　·　<span class="'+(r.w<0?'warn':r.w?'b':'a')+'">'+ (r.w<0?'得分待確認':tn[r.w]+' 得分')+'</span>　'+r.score.join('–')+' → '+score(r)+(!extra&&r.id===58?'　·　暫停後依報分校準':'')+'</div>';plot();pointer()}
+$('cue').innerHTML='<div class="between"><h3>'+label(r.g)+'　'+num(r.n)+'　'+r.title+'</h3><div class="tags"><span class="pill">'+(r.p==='-'?'':N[r.p]+' · ')+K[r.k]+'</span>'+(r.check?'<span class="warn small">待複核</span>':'')+'</div></div><p>'+r.note+'</p>'+
+(r.reason?'<p class="small"><b>判讀依據'+(r.keyShot?' · 第 '+r.keyShot+' 拍':'')+'</b>　'+r.reason+'</p>':'')+
+'<div class="hint">原片 '+clk(r.a/30)+'　·　'+len(r).toFixed(1)+' 秒　·　'+N[r.s]+' 發球　·　<span class="'+(r.w<0?'warn':r.w?'b':'a')+'">'+ (r.w<0?'得分待確認':tn[r.w]+' 得分')+'</span>　'+r.score.join('–')+' → '+score(r)+(!extra&&r.id===58?'　·　暫停後依報分校準':'')+'</div>';plot();pointer()}
 function sync(){if(!seeking&&cur>=0){let t=v.currentTime;watchClip(t);if(loop&&!v.paused&&!v.seeking&&t>=finish(R[cur])-.025&&t<finish(R[cur])+.25){v.currentTime=at(R[cur]);return}
 if(drawFX){
   if(!v.paused&&!v.seeking&&!R.some(r=>t>=at(r)&&t<finish(r))){
@@ -184,7 +186,7 @@ $('stats').innerHTML=players.map(p=>{
 let ser=rows.filter(r=>r.s==p),known=ser.filter(r=>r.w>=0),ok=sum(known,r=>r.w==team(p)),pts=rows.flatMap(r=>r.paths[p]);
 let button=(k,a)=>a.length?'<button data-k="'+k+'" data-p="'+p+'">'+a.length+(k!='serve'&&sum(a,r=>r.check)?' <small class="warn">('+sum(a,r=>r.check)+')</small>':'')+'</button>':'0';
 return '<tr><td>'+dot(p)+'</td><td>'+button('serve',ser)+'</td><td>'+pct(ok,known.length)+' <small>'+ok+'/'+known.length+'</small></td>'+[...'ADS UO'.replace(' ','')].map(k=>'<td>'+button(k,rows.filter(r=>r.k==k&&r.p==p))+'</td>').join('')+'<td>'+pct(pts.filter(Boolean).length,pts.length)+'</td></tr>'}).join('');
-$('statnote').textContent='發球方得分率是該球員發球時，全隊拿下此分的比例，分母不含得分待確認的回合。每球只標一項關鍵事件，含待複核判讀。另有 '+rows.filter(r=>r.k=='R').length+' 球未分類或末拍待核。點表格中的數字，可回看相符回合。'}
+$('statnote').textContent='發球方得分率是該球員發球時，全隊拿下此分的比例，分母不含得分待確認的回合。每球只標一項關鍵事件，括號內為其中待複核的球數。另有 '+rows.filter(r=>r.k=='R'||r.k=='X').length+' 球未分類或末拍待核。點表格中的數字，可回看相符回合。'}
 $('stats').onclick=e=>{let b=e.target.closest('button');if(b){choose(scope,b.dataset.p,b.dataset.k);go(filtered[0]?.id,true,true)}}
 $('scope').onclick=e=>{let b=e.target.closest('button');if(b)setScope(b.dataset.s)}
 const notes=extra?reviewProfiles(D):classicNotes
