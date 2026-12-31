@@ -70,6 +70,62 @@
       "kind": "有效進攻",
       "player": 1,
       "winner": "A"
+    },
+    "IMG_0005:19": {
+      "start": 481.9667,
+      "end": 486.8,
+      "kind": "主動失誤",
+      "player": 3,
+      "winner": "A"
+    },
+    "IMG_0005:20": {
+      "start": 494.8333,
+      "end": 495.9667,
+      "kind": "發球失誤",
+      "player": 0,
+      "winner": "B"
+    },
+    "IMG_0005:21": {
+      "start": 503.8,
+      "end": 507.8667,
+      "kind": "非受迫性失誤",
+      "player": 3,
+      "winner": "A"
+    },
+    "IMG_0005:24": {
+      "start": 547.5,
+      "end": 550.5667,
+      "kind": "非受迫性失誤",
+      "player": 0,
+      "winner": "B"
+    },
+    "IMG_0005:29": {
+      "start": 622.9,
+      "end": 624.2667,
+      "kind": "非受迫性失誤",
+      "player": 1,
+      "winner": "B"
+    },
+    "IMG_0005:30": {
+      "start": 636.8333,
+      "end": 641.3667,
+      "kind": "非受迫性失誤",
+      "player": 1,
+      "winner": "B"
+    },
+    "IMG_0005:31": {
+      "start": 658.1333,
+      "end": 661.5333,
+      "kind": "主動失誤",
+      "player": 0,
+      "winner": "B"
+    },
+    "IMG_0005:32": {
+      "start": 673.8667,
+      "end": 679.6667,
+      "kind": "非受迫性失誤",
+      "player": 0,
+      "winner": "B"
     }
   }
 }
