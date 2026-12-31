@@ -9,20 +9,534 @@
   "強哥",
   "志弘"
  ],
- "complete": false,
+ "complete": true,
  "profiles": {
-  "Ethan": "第 9、24、32 回合都有時間準備，後場回短卻在網邊下墜。對照第 22 回合成功的吊球，先練過網高度再縮短落點。第 4、31 回合搶攻時可多留邊界。",
-  "柏潔": "第 13、29 回合接短發時起球不足，可對照第 34 回合的網前拍面。第 18、33 回合下壓都迫使強哥倉促接殺，出拍後維持封網準備。",
-  "強哥": "第 12 回合先接殺再上網，第 28 回合連續下壓。對照兩球的第一步，練習擋回後接續搶點。第 14 回合短發要留過網高度。",
-  "志弘": "第 5、37 回合搶攻失分為暫判，對照第 25 回合成功的搶網，練習移動中先穩住重心。第 36 回合網前低球可提早抬拍。"
+  "Ethan": "第 10、25、33 回合都有時間準備，後場回短卻在網邊下墜。對照第 23 回合成功的吊球，先練過網高度再縮短落點。第 5、32 回合搶攻時可多留邊界。",
+  "柏潔": "第 14、30 回合接短發時起球不足，可對照第 35 回合的網前拍面。第 19、34 回合下壓都迫使強哥倉促接殺，出拍後維持封網準備。",
+  "強哥": "第 13 回合先接殺再上網，第 29 回合連續下壓。第 1 回合攔截掛網，可先穩住拍面再變線。第 15 回合短發要留過網高度。",
+  "志弘": "第 6、38 回合搶攻失分，對照第 26 回合成功的搶網，練習移動中先穩住重心。第 37 回合網前低球可提早抬拍。"
  },
  "rows": [
+  {
+   "start": 214.0333,
+   "end": 215.3,
+   "server": "強哥",
+   "player": "強哥",
+   "winner": "A",
+   "kind": "主動失誤",
+   "headline": "發球後攔截掛網",
+   "note": "柏潔上前平抽接發，強哥舉拍搶點下壓，球掛在網上。",
+   "keyShot": 3,
+   "check": true,
+   "reason": "強哥主動加速攔截，第三拍未過網。下一球由 Ethan 發球，第 5 球前報分 2 平。",
+   "shots": [
+    {
+     "time": 214.0333,
+     "player": "強哥",
+     "type": "發球",
+     "scale": 81.6,
+     "samples": [
+      [
+       6422,
+       371,
+       205
+      ],
+      [
+       6423,
+       392,
+       196
+      ],
+      [
+       6424,
+       408,
+       190
+      ],
+      [
+       6425,
+       421,
+       183
+      ],
+      [
+       6426,
+       437,
+       179
+      ],
+      [
+       6427,
+       450,
+       177
+      ],
+      [
+       6428,
+       464,
+       175
+      ],
+      [
+       6429,
+       475,
+       174
+      ],
+      [
+       6430,
+       488,
+       173
+      ],
+      [
+       6431,
+       500,
+       174
+      ]
+     ],
+     "speed": 27,
+     "errorPx": 1.34,
+     "drag": 0.2076,
+     "speedMethod": "drag-fit"
+    },
+    {
+     "time": 214.76,
+     "player": "柏潔",
+     "type": "平抽",
+     "scale": 75.9,
+     "samples": [
+      [
+       6443,
+       587,
+       218
+      ],
+      [
+       6444,
+       549,
+       204
+      ],
+      [
+       6445,
+       513,
+       190
+      ],
+      [
+       6446,
+       486,
+       185
+      ],
+      [
+       6447,
+       451,
+       177
+      ],
+      [
+       6448,
+       423,
+       170
+      ],
+      [
+       6449,
+       396,
+       165
+      ],
+      [
+       6450,
+       371,
+       162
+      ],
+      [
+       6451,
+       346,
+       160
+      ]
+     ],
+     "speed": 63,
+     "errorPx": 1.92,
+     "drag": 0.1767,
+     "speedMethod": "drag-fit"
+    },
+    {
+     "time": 215.046,
+     "player": "強哥",
+     "type": "平抽",
+     "scale": 83.1,
+     "samples": [
+      [
+       6452,
+       362,
+       168
+      ],
+      [
+       6453,
+       396,
+       180
+      ],
+      [
+       6454,
+       424,
+       190
+      ],
+      [
+       6455,
+       449,
+       202
+      ],
+      [
+       6456,
+       471,
+       213
+      ]
+     ],
+     "speed": 46,
+     "errorPx": 1.62,
+     "drag": 0.2064,
+     "speedMethod": "drag-fit"
+    }
+   ],
+   "tracks": {
+    "Ethan": [
+     [
+      214.0333,
+      0.88542,
+      0.55556
+     ],
+     [
+      214.2333,
+      0.88542,
+      0.55556
+     ],
+     [
+      214.4333,
+      0.88542,
+      0.55556
+     ],
+     [
+      214.6333,
+      0.88542,
+      0.55556
+     ],
+     [
+      214.8333,
+      0.88542,
+      0.55556
+     ],
+     [
+      215.0333,
+      0.88542,
+      0.55556
+     ],
+     [
+      215.2333,
+      0.88542,
+      0.55556
+     ]
+    ],
+    "柏潔": [
+     [
+      214.0333,
+      0.73854,
+      0.54074
+     ],
+     [
+      214.2333,
+      0.73854,
+      0.54074
+     ],
+     [
+      214.4333,
+      0.73542,
+      0.54074
+     ],
+     [
+      214.6333,
+      0.71354,
+      0.54074
+     ],
+     [
+      214.8333,
+      0.69479,
+      0.54074
+     ],
+     [
+      215.0333,
+      0.68229,
+      0.54074
+     ],
+     [
+      215.2333,
+      0.68229,
+      0.54074
+     ]
+    ],
+    "強哥": [
+     [
+      214.0333,
+      0.31458,
+      0.55926
+     ],
+     [
+      214.2333,
+      0.31562,
+      0.55926
+     ],
+     [
+      214.4333,
+      0.31667,
+      0.55926
+     ],
+     [
+      214.6333,
+      0.31875,
+      0.55926
+     ],
+     [
+      214.8333,
+      0.32083,
+      0.55926
+     ],
+     [
+      215.0333,
+      0.32188,
+      0.55926
+     ],
+     [
+      215.2333,
+      0.32188,
+      0.55926
+     ]
+    ],
+    "志弘": [
+     [
+      214.0333,
+      0.15208,
+      0.55741
+     ],
+     [
+      214.2333,
+      0.15208,
+      0.55741
+     ],
+     [
+      214.4333,
+      0.15208,
+      0.55741
+     ],
+     [
+      214.6333,
+      0.15208,
+      0.55741
+     ],
+     [
+      214.8333,
+      0.15208,
+      0.55741
+     ],
+     [
+      215.0333,
+      0.15104,
+      0.55741
+     ],
+     [
+      215.2333,
+      0.15,
+      0.55741
+     ]
+    ]
+   },
+   "ball": [
+    [
+     214.0333,
+     0.36146,
+     0.40185
+    ],
+    [
+     214.0667,
+     0.38646,
+     0.37963
+    ],
+    [
+     214.1,
+     0.40833,
+     0.36296
+    ],
+    [
+     214.1333,
+     0.425,
+     0.35185
+    ],
+    [
+     214.1667,
+     0.43854,
+     0.33889
+    ],
+    [
+     214.2,
+     0.45521,
+     0.33148
+    ],
+    [
+     214.2333,
+     0.46875,
+     0.32778
+    ],
+    [
+     214.2667,
+     0.48333,
+     0.32407
+    ],
+    [
+     214.3,
+     0.49479,
+     0.32222
+    ],
+    [
+     214.3333,
+     0.50833,
+     0.32037
+    ],
+    [
+     214.3667,
+     0.52083,
+     0.32222
+    ],
+    [
+     214.4,
+     0.53229,
+     0.32407
+    ],
+    [
+     214.4333,
+     0.54271,
+     0.32778
+    ],
+    [
+     214.4667,
+     0.55312,
+     0.33148
+    ],
+    [
+     214.5,
+     0.56354,
+     0.33704
+    ],
+    [
+     214.5333,
+     0.57292,
+     0.34259
+    ],
+    [
+     214.5667,
+     0.58229,
+     0.35
+    ],
+    [
+     214.6,
+     0.59062,
+     0.35926
+    ],
+    [
+     214.6333,
+     0.59896,
+     0.36852
+    ],
+    [
+     214.6667,
+     0.60729,
+     0.37963
+    ],
+    [
+     214.7,
+     0.61562,
+     0.39074
+    ],
+    [
+     214.7333,
+     0.62187,
+     0.40185
+    ],
+    [
+     214.7667,
+     0.61146,
+     0.4037
+    ],
+    [
+     214.8,
+     0.57188,
+     0.37778
+    ],
+    [
+     214.8333,
+     0.53438,
+     0.35185
+    ],
+    [
+     214.8667,
+     0.50625,
+     0.34259
+    ],
+    [
+     214.9,
+     0.46979,
+     0.32778
+    ],
+    [
+     214.9333,
+     0.44062,
+     0.31481
+    ],
+    [
+     214.9667,
+     0.4125,
+     0.30556
+    ],
+    [
+     215.0,
+     0.38646,
+     0.3
+    ],
+    [
+     215.0333,
+     0.36042,
+     0.2963
+    ],
+    [
+     215.0667,
+     0.37708,
+     0.31111
+    ],
+    [
+     215.1,
+     0.4125,
+     0.33333
+    ],
+    [
+     215.1333,
+     0.44167,
+     0.35185
+    ],
+    [
+     215.1667,
+     0.46771,
+     0.37407
+    ],
+    [
+     215.2,
+     0.49062,
+     0.39444
+    ],
+    [
+     215.2333,
+     0.50833,
+     0.40926
+    ],
+    [
+     215.2667,
+     0.51458,
+     0.40926
+    ]
+   ],
+   "cutFrame": 0
+  },
   {
    "start": 229.4667,
    "end": 232.0667,
    "server": "Ethan",
-   "player": "",
-   "kind": "末拍待核",
+   "player": "柏潔",
+   "kind": "主動失誤",
    "winner": "B",
    "note": "志弘接發挑深，柏潔退到畫面右側之外。",
    "shots": [
@@ -30,10 +544,7 @@
      "time": 229.4667,
      "player": "Ethan",
      "type": "發球",
-     "speed": 28,
      "scale": 81.6,
-     "drag": 0.21,
-     "errorPx": 1.98,
      "samples": [
       [
        6885,
@@ -86,16 +597,16 @@
        169
       ]
      ],
+     "speed": 28,
+     "errorPx": 1.98,
+     "drag": 0.21,
      "speedMethod": "drag-fit"
     },
     {
      "time": 230.36,
      "player": "志弘",
      "type": "回球",
-     "speed": 79,
      "scale": 73.6,
-     "drag": 0.1644,
-     "errorPx": 2.14,
      "samples": [
       [
        6911,
@@ -143,6 +654,9 @@
        56
       ]
      ],
+     "speed": 79,
+     "errorPx": 2.14,
+     "drag": 0.1644,
      "speedMethod": "drag-fit"
     }
    ],
@@ -843,18 +1357,19 @@
      0.09444
     ]
    ],
-   "headline": "後場出鏡",
-   "check": true,
-   "cutFrame": 0,
-   "reason": "能看到接發變線，無法看清柏潔是否再觸球及落點，僅依下一回合發球權記分。",
-   "keyShot": null
+   "headline": "後場搶攻",
+   "check": false,
+   "cutFrame": 38,
+   "reason": "人工複核確認柏潔的主動失誤，B 隊得分。末拍在畫面外，未編列拍序或估速。",
+   "keyShot": null,
+   "reviewed": true
   },
   {
    "start": 242.7667,
    "end": 246.6667,
    "server": "志弘",
-   "player": "志弘",
-   "kind": "有效進攻",
+   "player": "柏潔",
+   "kind": "主動失誤",
    "winner": "B",
    "note": "志弘發球後守住前場，柏潔跨步低撈未過網。",
    "shots": [
@@ -862,10 +1377,7 @@
      "time": 242.7667,
      "player": "志弘",
      "type": "發球",
-     "speed": 39,
      "scale": 75.9,
-     "drag": 0.2068,
-     "errorPx": 1.09,
      "samples": [
       [
        7284,
@@ -913,16 +1425,16 @@
        163
       ]
      ],
+     "speed": 39,
+     "errorPx": 1.09,
+     "drag": 0.2068,
      "speedMethod": "drag-fit"
     },
     {
      "time": 243.5667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 45,
      "scale": 80,
-     "drag": 0.2199,
-     "errorPx": 1.23,
      "samples": [
       [
        7308,
@@ -970,16 +1482,16 @@
        181
       ]
      ],
+     "speed": 45,
+     "errorPx": 1.23,
+     "drag": 0.2199,
      "speedMethod": "drag-fit"
     },
     {
      "time": 244.2,
      "player": "志弘",
      "type": "回球",
-     "speed": 33,
      "scale": 77.3,
-     "drag": 0.2247,
-     "errorPx": 2.45,
      "samples": [
       [
        7327,
@@ -1032,16 +1544,16 @@
        151
       ]
      ],
+     "speed": 33,
+     "errorPx": 2.45,
+     "drag": 0.2247,
      "speedMethod": "drag-fit"
     },
     {
      "time": 245.2333,
      "player": "柏潔",
      "type": "回球",
-     "speed": 22,
      "scale": 74.1,
-     "drag": 0.2022,
-     "errorPx": 1.03,
      "samples": [
       [
        7358,
@@ -1094,6 +1606,9 @@
        169
       ]
      ],
+     "speed": 22,
+     "errorPx": 1.03,
+     "drag": 0.2022,
      "speedMethod": "drag-fit"
     }
    ],
@@ -1940,10 +2455,11 @@
     ]
    ],
    "headline": "前場連壓",
-   "check": true,
-   "cutFrame": 78,
-   "reason": "志弘第三拍把球壓回前場，柏潔伸臂追到低點才接觸球，受迫程度仍需複核。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 116,
+   "reason": "人工複核確認柏潔的主動失誤，B 隊得分。",
+   "keyShot": 4,
+   "reviewed": true
   },
   {
    "start": 259.9667,
@@ -1958,10 +2474,7 @@
      "time": 259.9667,
      "player": "志弘",
      "type": "發球",
-     "speed": 33,
      "scale": 85.9,
-     "drag": 0.2168,
-     "errorPx": 1.42,
      "samples": [
       [
        7800,
@@ -2014,16 +2527,16 @@
        161
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.42,
+     "drag": 0.2168,
      "speedMethod": "drag-fit"
     },
     {
      "time": 260.9,
      "player": "柏潔",
      "type": "回球",
-     "speed": 68,
      "scale": 73.2,
-     "drag": 0.1398,
-     "errorPx": 1.03,
      "samples": [
       [
        7828,
@@ -2076,16 +2589,16 @@
        97
       ]
      ],
+     "speed": 68,
+     "errorPx": 1.03,
+     "drag": 0.1398,
      "speedMethod": "drag-fit"
     },
     {
      "time": 261.9133,
      "player": "強哥",
      "type": "回球",
-     "speed": 141,
      "scale": 87.6,
-     "drag": 0.2095,
-     "errorPx": 0.78,
      "samples": [
       [
        7859,
@@ -2113,16 +2626,16 @@
        8
       ]
      ],
+     "speed": 141,
+     "errorPx": 0.78,
+     "drag": 0.2095,
      "speedMethod": "drag-fit"
     },
     {
      "time": 263.1613,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 190,
      "scale": 88.8,
-     "drag": 0.32,
-     "errorPx": 3.96,
      "samples": [
       [
        7896,
@@ -2165,8 +2678,11 @@
        192
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 190,
+     "errorPx": 3.96,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -3253,7 +3769,7 @@
    ],
    "headline": "後場下壓",
    "check": false,
-   "cutFrame": 195,
+   "cutFrame": 233,
    "reason": "強哥回球給了高點，Ethan 上手下壓，球在左半場落下，未見有效回擊。",
    "keyShot": 4
   },
@@ -3270,10 +3786,7 @@
      "time": 281.2,
      "player": "柏潔",
      "type": "發球",
-     "speed": 31,
      "scale": 74.5,
-     "drag": 0.194,
-     "errorPx": 1.31,
      "samples": [
       [
        8438,
@@ -3321,16 +3834,16 @@
        161
       ]
      ],
+     "speed": 31,
+     "errorPx": 1.31,
+     "drag": 0.194,
      "speedMethod": "drag-fit"
     },
     {
      "time": 282.1,
      "player": "志弘",
      "type": "回球",
-     "speed": 78,
      "scale": 88.8,
-     "drag": 0.2219,
-     "errorPx": 2.97,
      "samples": [
       [
        8464,
@@ -3363,16 +3876,16 @@
        121
       ]
      ],
+     "speed": 78,
+     "errorPx": 2.97,
+     "drag": 0.2219,
      "speedMethod": "drag-fit"
     },
     {
      "time": 283.4,
      "player": "Ethan",
      "type": "回球",
-     "speed": 38,
      "scale": 79.5,
-     "drag": 0.2057,
-     "errorPx": 1.07,
      "samples": [
       [
        8506,
@@ -3405,16 +3918,16 @@
        136
       ]
      ],
+     "speed": 38,
+     "errorPx": 1.07,
+     "drag": 0.2057,
      "speedMethod": "drag-fit"
     },
     {
      "time": 284.4667,
      "player": "強哥",
      "type": "回球",
-     "speed": 60,
      "scale": 80,
-     "drag": 0.1925,
-     "errorPx": 1.29,
      "samples": [
       [
        8535,
@@ -3457,16 +3970,16 @@
        86
       ]
      ],
+     "speed": 60,
+     "errorPx": 1.29,
+     "drag": 0.1925,
      "speedMethod": "drag-fit"
     },
     {
      "time": 285.8773,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 196,
      "scale": 74.6,
-     "drag": 0.2672,
-     "errorPx": 1.1,
      "samples": [
       [
        8577,
@@ -3499,8 +4012,11 @@
        197
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 196,
+     "errorPx": 1.1,
+     "drag": 0.2672,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -4771,10 +5287,18 @@
     ]
    ],
    "headline": "跳殺掛網",
-   "check": true,
-   "cutFrame": 316,
-   "reason": "Ethan 有時間準備並選擇加速下壓，球到網帶附近後未形成過網球。",
-   "keyShot": 5
+   "check": false,
+   "cutFrame": 354,
+   "reason": "人工複核確認Ethan的主動失誤，B 隊得分。",
+   "keyShot": 5,
+   "reviewed": true,
+   "scoreCall": {
+    "time": 276,
+    "before": [
+     2,
+     2
+    ]
+   }
   },
   {
    "start": 297.8667,
@@ -4789,10 +5313,7 @@
      "time": 297.8667,
      "player": "強哥",
      "type": "發球",
-     "speed": 32,
      "scale": 81.6,
-     "drag": 0.1811,
-     "errorPx": 2.39,
      "samples": [
       [
        8937,
@@ -4840,16 +5361,16 @@
        168
       ]
      ],
+     "speed": 32,
+     "errorPx": 2.39,
+     "drag": 0.1811,
      "speedMethod": "drag-fit"
     },
     {
      "time": 298.7333,
      "player": "Ethan",
      "type": "平抽",
-     "speed": 58,
      "scale": 83.8,
-     "drag": 0.1773,
-     "errorPx": 0.99,
      "samples": [
       [
        8963,
@@ -4902,16 +5423,16 @@
        135
       ]
      ],
+     "speed": 58,
+     "errorPx": 0.99,
+     "drag": 0.1773,
      "speedMethod": "drag-fit"
     },
     {
      "time": 299.675,
      "player": "志弘",
      "type": "平抽",
-     "speed": 197,
      "scale": 82.0,
-     "drag": 0.2657,
-     "errorPx": 2.0,
      "samples": [
       [
        8991,
@@ -4939,8 +5460,11 @@
        210
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 197,
+     "errorPx": 2.0,
+     "drag": 0.2657,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -5436,10 +5960,11 @@
     ]
    ],
    "headline": "邊線搶抽",
-   "check": true,
-   "cutFrame": 485,
-   "reason": "志弘側移後仍主動揮拍平抽，球未能穿過網口。來球也有壓力，搶攻與受迫的界線待核。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 523,
+   "reason": "人工複核確認志弘的主動失誤，A 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 317.4,
@@ -5454,10 +5979,7 @@
      "time": 317.4,
      "player": "Ethan",
      "type": "發球",
-     "speed": 39,
      "scale": 78.3,
-     "drag": 0.2051,
-     "errorPx": 1.55,
      "samples": [
       [
        9524,
@@ -5500,16 +6022,16 @@
        159
       ]
      ],
+     "speed": 39,
+     "errorPx": 1.55,
+     "drag": 0.2051,
      "speedMethod": "drag-fit"
     },
     {
      "time": 318.4283,
      "player": "志弘",
      "type": "回球",
-     "speed": 143,
      "scale": 90.2,
-     "drag": 0.307,
-     "errorPx": 1.73,
      "samples": [
       [
        9553,
@@ -5552,16 +6074,16 @@
        46
       ]
      ],
+     "speed": 143,
+     "errorPx": 1.73,
+     "drag": 0.307,
      "speedMethod": "drag-fit"
     },
     {
      "time": 319.7667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 102,
      "scale": 77.3,
-     "drag": 0.2135,
-     "errorPx": 1.45,
      "samples": [
       [
        9594,
@@ -5594,16 +6116,16 @@
        9
       ]
      ],
+     "speed": 102,
+     "errorPx": 1.45,
+     "drag": 0.2135,
      "speedMethod": "drag-fit"
     },
     {
      "time": 321.23,
      "player": "志弘",
      "type": "殺球",
-     "speed": 146,
      "scale": 90.2,
-     "drag": 0.32,
-     "errorPx": 2.71,
      "samples": [
       [
        9638,
@@ -5646,18 +6168,17 @@
        181
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 146,
+     "errorPx": 2.71,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 321.7333,
      "player": "Ethan",
      "type": "接殺",
-     "ms": 500,
-     "speed": 51,
      "scale": 83.1,
-     "drag": 0.2059,
-     "errorPx": 0.76,
      "samples": [
       [
        9653,
@@ -5705,6 +6226,10 @@
        126
       ]
      ],
+     "ms": 500,
+     "speed": 51,
+     "errorPx": 0.76,
+     "drag": 0.2059,
      "speedMethod": "drag-fit"
     }
    ],
@@ -6867,9 +7392,17 @@
    ],
    "headline": "接殺擋短",
    "check": false,
-   "cutFrame": 570,
+   "cutFrame": 608,
    "reason": "Ethan 接住第四拍殺球並卸力變短，強哥從中場向前追，未再形成回球。",
-   "keyShot": 5
+   "keyShot": 5,
+   "scoreCorrection": 1,
+   "scoreCall": {
+    "time": 317,
+    "before": [
+     4,
+     2
+    ]
+   }
   },
   {
    "start": 334.5867,
@@ -6884,10 +7417,7 @@
      "time": 334.5867,
      "player": "Ethan",
      "type": "發球",
-     "speed": 70,
      "scale": 82.4,
-     "drag": 0.2352,
-     "errorPx": 4.46,
      "samples": [
       [
        10039,
@@ -6935,17 +7465,17 @@
        96
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 70,
+     "errorPx": 4.46,
+     "drag": 0.2352,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 335.5333,
      "player": "強哥",
      "type": "回球",
-     "speed": 50,
      "scale": 72.4,
-     "drag": 0.212,
-     "errorPx": 0.55,
      "samples": [
       [
        10067,
@@ -6998,6 +7528,9 @@
        140
       ]
      ],
+     "speed": 50,
+     "errorPx": 0.55,
+     "drag": 0.212,
      "speedMethod": "drag-fit"
     }
    ],
@@ -7530,7 +8063,7 @@
    ],
    "headline": "長發搶點",
    "check": false,
-   "cutFrame": 748,
+   "cutFrame": 786,
    "reason": "強哥在高點截住長發球，改變球速和深度，右側兩人未及上前回擊。",
    "keyShot": 2
   },
@@ -7538,8 +8071,8 @@
    "start": 344.8667,
    "end": 348.0,
    "server": "強哥",
-   "player": "",
-   "kind": "末拍待核",
+   "player": "志弘",
+   "kind": "主動失誤",
    "winner": "A",
    "note": "志弘殺向柏潔身側，末段受遮擋，下一球由柏潔發球。",
    "shots": [
@@ -7547,10 +8080,7 @@
      "time": 344.8667,
      "player": "強哥",
      "type": "發球",
-     "speed": 28,
      "scale": 81.6,
-     "drag": 0.1964,
-     "errorPx": 0.91,
      "samples": [
       [
        10347,
@@ -7598,16 +8128,16 @@
        182
       ]
      ],
+     "speed": 28,
+     "errorPx": 0.91,
+     "drag": 0.1964,
      "speedMethod": "drag-fit"
     },
     {
      "time": 345.7667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 81,
      "scale": 80,
-     "drag": 0.1986,
-     "errorPx": 1.05,
      "samples": [
       [
        10375,
@@ -7650,16 +8180,16 @@
        29
       ]
      ],
+     "speed": 81,
+     "errorPx": 1.05,
+     "drag": 0.1986,
      "speedMethod": "drag-fit"
     },
     {
      "time": 347.231,
      "player": "志弘",
      "type": "殺球",
-     "speed": 228,
      "scale": 77.3,
-     "drag": 0.32,
-     "errorPx": 2.58,
      "samples": [
       [
        10418,
@@ -7702,8 +8232,11 @@
        197
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 228,
+     "errorPx": 2.58,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -8232,11 +8765,12 @@
      0.51667
     ]
    ],
-   "headline": "殺球落點待核",
-   "check": true,
-   "cutFrame": 808,
-   "reason": "右側兩人重疊，無法分辨是否觸拍或出界。下球發球權與殺球直接得分不符，暫不歸責。",
-   "keyShot": null
+   "headline": "殺球失分",
+   "check": false,
+   "cutFrame": 846,
+   "reason": "人工複核確認志弘的主動失誤，A 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 357.7333,
@@ -8251,10 +8785,7 @@
      "time": 357.7333,
      "player": "柏潔",
      "type": "發球",
-     "speed": 34,
      "scale": 73.8,
-     "drag": 0.2115,
-     "errorPx": 2.22,
      "samples": [
       [
        10734,
@@ -8297,16 +8828,16 @@
        172
       ]
      ],
+     "speed": 34,
+     "errorPx": 2.22,
+     "drag": 0.2115,
      "speedMethod": "drag-fit"
     },
     {
      "time": 358.6333,
      "player": "強哥",
      "type": "回球",
-     "speed": 121,
      "scale": 77.3,
-     "drag": 0.2674,
-     "errorPx": 1.54,
      "samples": [
       [
        10760,
@@ -8349,16 +8880,16 @@
        44
       ]
      ],
+     "speed": 121,
+     "errorPx": 1.54,
+     "drag": 0.2674,
      "speedMethod": "drag-fit"
     },
     {
      "time": 360.0333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 47,
      "scale": 78.8,
-     "drag": 0.2109,
-     "errorPx": 0.97,
      "samples": [
       [
        10803,
@@ -8406,6 +8937,9 @@
        153
       ]
      ],
+     "speed": 47,
+     "errorPx": 0.97,
+     "drag": 0.2109,
      "speedMethod": "drag-fit"
     }
    ],
@@ -9137,10 +9671,11 @@
     ]
    ],
    "headline": "後場回短",
-   "check": true,
-   "cutFrame": 902,
-   "reason": "來球留出約 1.4 秒，Ethan 已站定，未見被迫伸拍或大力搶攻，控制球未過網。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 940,
+   "reason": "人工複核確認Ethan的非受迫性失誤，B 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 368.6,
@@ -9155,10 +9690,7 @@
      "time": 368.6,
      "player": "志弘",
      "type": "發球",
-     "speed": 32,
      "scale": 84.5,
-     "drag": 0.217,
-     "errorPx": 1.57,
      "samples": [
       [
        11059,
@@ -9211,6 +9743,9 @@
        192
       ]
      ],
+     "speed": 32,
+     "errorPx": 1.57,
+     "drag": 0.217,
      "speedMethod": "drag-fit"
     }
    ],
@@ -9416,7 +9951,7 @@
    ],
    "headline": "短發下網",
    "check": false,
-   "cutFrame": 1013,
+   "cutFrame": 1051,
    "reason": "球在網口直接下墜，對方沒有擊球，下一回合換 Ethan 發球。",
    "keyShot": 1
   },
@@ -9433,10 +9968,7 @@
      "time": 376.6033,
      "player": "Ethan",
      "type": "發球",
-     "speed": 76,
      "scale": 83.1,
-     "drag": 0.2294,
-     "errorPx": 1.68,
      "samples": [
       [
        11299,
@@ -9489,6 +10021,9 @@
        66
       ]
      ],
+     "speed": 76,
+     "errorPx": 1.68,
+     "drag": 0.2294,
      "speedMethod": "drag-fit"
     }
    ],
@@ -9824,11 +10359,12 @@
      0.32407
     ]
    ],
-   "headline": "長發落點待核",
-   "check": true,
-   "cutFrame": 1044,
-   "reason": "強哥讓球飛向後界，發球方隨後失去球權。疑似長發過深，側拍難辨是否壓線。",
-   "keyShot": 1
+   "headline": "長發失誤",
+   "check": false,
+   "cutFrame": 1082,
+   "reason": "人工複核確認Ethan的發球失誤，B 隊得分。",
+   "keyShot": 1,
+   "reviewed": true
   },
   {
    "start": 385.8333,
@@ -9843,10 +10379,7 @@
      "time": 385.8333,
      "player": "強哥",
      "type": "發球",
-     "speed": 34,
      "scale": 82.4,
-     "drag": 0.1799,
-     "errorPx": 2.41,
      "samples": [
       [
        11576,
@@ -9894,16 +10427,16 @@
        164
       ]
      ],
+     "speed": 34,
+     "errorPx": 2.41,
+     "drag": 0.1799,
      "speedMethod": "drag-fit"
     },
     {
      "time": 386.7667,
      "player": "Ethan",
      "type": "回球",
-     "speed": 87,
      "scale": 83.1,
-     "drag": 0.2732,
-     "errorPx": 0.95,
      "samples": [
       [
        11604,
@@ -9956,16 +10489,16 @@
        137
       ]
      ],
+     "speed": 87,
+     "errorPx": 0.95,
+     "drag": 0.2732,
      "speedMethod": "drag-fit"
     },
     {
      "time": 387.5367,
      "player": "志弘",
      "type": "平抽",
-     "speed": 109,
      "scale": 84.5,
-     "drag": 0.2707,
-     "errorPx": 1.48,
      "samples": [
       [
        11627,
@@ -10013,16 +10546,16 @@
        139
       ]
      ],
+     "speed": 109,
+     "errorPx": 1.48,
+     "drag": 0.2707,
      "speedMethod": "drag-fit"
     },
     {
      "time": 388.0,
      "player": "柏潔",
      "type": "回球",
-     "speed": 37,
      "scale": 80,
-     "drag": 0.2195,
-     "errorPx": 1.57,
      "samples": [
       [
        11641,
@@ -10075,16 +10608,16 @@
        145
       ]
      ],
+     "speed": 37,
+     "errorPx": 1.57,
+     "drag": 0.2195,
      "speedMethod": "drag-fit"
     },
     {
      "time": 388.9,
      "player": "強哥",
      "type": "回球",
-     "speed": 64,
      "scale": 81.6,
-     "drag": 0.2165,
-     "errorPx": 1.8,
      "samples": [
       [
        11669,
@@ -10122,16 +10655,16 @@
        111
       ]
      ],
+     "speed": 64,
+     "errorPx": 1.8,
+     "drag": 0.2165,
      "speedMethod": "drag-fit"
     },
     {
      "time": 390.1217,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 153,
      "scale": 82.1,
-     "drag": 0.2623,
-     "errorPx": 1.09,
      "samples": [
       [
        11705,
@@ -10179,17 +10712,16 @@
        179
       ]
      ],
+     "speed": 153,
+     "errorPx": 1.09,
+     "drag": 0.2623,
      "speedMethod": "drag-fit"
     },
     {
      "time": 390.7,
      "player": "志弘",
      "type": "接殺",
-     "ms": 580,
-     "speed": 87,
      "scale": 80,
-     "drag": 0.2265,
-     "errorPx": 1.58,
      "samples": [
       [
        11723,
@@ -10227,16 +10759,17 @@
        112
       ]
      ],
+     "ms": 580,
+     "speed": 87,
+     "errorPx": 1.58,
+     "drag": 0.2265,
      "speedMethod": "drag-fit"
     },
     {
      "time": 391.7043,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 155,
      "scale": 74.5,
-     "drag": 0.2067,
-     "errorPx": 0.89,
      "samples": [
       [
        11752,
@@ -10289,17 +10822,16 @@
        208
       ]
      ],
+     "speed": 155,
+     "errorPx": 0.89,
+     "drag": 0.2067,
      "speedMethod": "drag-fit"
     },
     {
      "time": 392.1553,
      "player": "強哥",
      "type": "接殺",
-     "ms": 450,
-     "speed": 141,
      "scale": 85.9,
-     "drag": 0.3186,
-     "errorPx": 4.43,
      "samples": [
       [
        11765,
@@ -10327,17 +10859,18 @@
        117
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "ms": 450,
+     "speed": 141,
+     "errorPx": 4.43,
+     "drag": 0.3186,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 393.1,
      "player": "柏潔",
      "type": "回球",
-     "speed": 44,
      "scale": 80,
-     "drag": 0.2027,
-     "errorPx": 0.79,
      "samples": [
       [
        11794,
@@ -10390,16 +10923,16 @@
        43
       ]
      ],
+     "speed": 44,
+     "errorPx": 0.79,
+     "drag": 0.2027,
      "speedMethod": "drag-fit"
     },
     {
      "time": 393.9333,
      "player": "強哥",
      "type": "殺球",
-     "speed": 177,
      "scale": 81.6,
-     "drag": 0.32,
-     "errorPx": 3.27,
      "samples": [
       [
        11819,
@@ -10432,8 +10965,11 @@
        285
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 177,
+     "errorPx": 3.27,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -12170,7 +12706,7 @@
    ],
    "headline": "連擋轉攻",
    "check": false,
-   "cutFrame": 1091,
+   "cutFrame": 1129,
    "reason": "第九拍強哥接殺化解壓力，柏潔回短後，強哥直接在前場下壓完成反擊。",
    "keyShot": 11
   },
@@ -12187,10 +12723,7 @@
      "time": 408.3333,
      "player": "強哥",
      "type": "發球",
-     "speed": 33,
      "scale": 83.6,
-     "drag": 0.2063,
-     "errorPx": 1.22,
      "samples": [
       [
        12251,
@@ -12238,16 +12771,16 @@
        165
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.22,
+     "drag": 0.2063,
      "speedMethod": "drag-fit"
     },
     {
      "time": 409.1733,
      "player": "柏潔",
      "type": "回球",
-     "speed": 42,
      "scale": 75.2,
-     "drag": 0.2037,
-     "errorPx": 1.9,
      "samples": [
       [
        12277,
@@ -12270,8 +12803,11 @@
        199
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 42,
+     "errorPx": 1.9,
+     "drag": 0.2037,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -12572,10 +13108,11 @@
     ]
    ],
    "headline": "接發碰網",
-   "check": true,
-   "cutFrame": 1342,
-   "reason": "柏潔已面向來球準備，正常跨步即可接觸，未見明顯被擠壓，接發未過網。",
-   "keyShot": 2
+   "check": false,
+   "cutFrame": 1380,
+   "reason": "人工複核確認柏潔的非受迫性失誤，B 隊得分。",
+   "keyShot": 2,
+   "reviewed": true
   },
   {
    "start": 420.5,
@@ -12590,10 +13127,7 @@
      "time": 420.5,
      "player": "強哥",
      "type": "發球",
-     "speed": 27,
      "scale": 79.4,
-     "drag": 0.2155,
-     "errorPx": 3.84,
      "samples": [
       [
        12616,
@@ -12641,8 +13175,11 @@
        198
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 27,
+     "errorPx": 3.84,
+     "drag": 0.2155,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -12776,7 +13313,7 @@
    ],
    "headline": "短發未過",
    "check": false,
-   "cutFrame": 1394,
+   "cutFrame": 1432,
    "reason": "發球直接停在網口，沒有第二拍，下一球由柏潔發球。",
    "keyShot": 1
   },
@@ -12793,10 +13330,7 @@
      "time": 428.9,
      "player": "柏潔",
      "type": "發球",
-     "speed": 29,
      "scale": 74.5,
-     "drag": 0.1974,
-     "errorPx": 0.86,
      "samples": [
       [
        12869,
@@ -12844,16 +13378,16 @@
        147
       ]
      ],
+     "speed": 29,
+     "errorPx": 0.86,
+     "drag": 0.1974,
      "speedMethod": "drag-fit"
     },
     {
      "time": 429.8,
      "player": "志弘",
      "type": "回球",
-     "speed": 25,
      "scale": 83.1,
-     "drag": 0.2067,
-     "errorPx": 0.98,
      "samples": [
       [
        12896,
@@ -12901,16 +13435,16 @@
        151
       ]
      ],
+     "speed": 25,
+     "errorPx": 0.98,
+     "drag": 0.2067,
      "speedMethod": "drag-fit"
     },
     {
      "time": 430.7667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 15,
      "scale": 75.9,
-     "drag": 0.2061,
-     "errorPx": 2.14,
      "samples": [
       [
        12924,
@@ -12963,6 +13497,9 @@
        239
       ]
      ],
+     "speed": 15,
+     "errorPx": 2.14,
+     "drag": 0.2061,
      "speedMethod": "drag-fit"
     }
    ],
@@ -13650,7 +14187,7 @@
    ],
    "headline": "接發壓網",
    "check": false,
-   "cutFrame": 1423,
+   "cutFrame": 1461,
    "reason": "志弘把第二拍送到網前低點，柏潔伸拍向下撈球，回球高度不足，屬受迫回球。",
    "keyShot": 2
   },
@@ -13667,10 +14204,7 @@
      "time": 441.1333,
      "player": "志弘",
      "type": "發球",
-     "speed": 36,
      "scale": 81.6,
-     "drag": 0.1958,
-     "errorPx": 1.17,
      "samples": [
       [
        13235,
@@ -13718,16 +14252,16 @@
        157
       ]
      ],
+     "speed": 36,
+     "errorPx": 1.17,
+     "drag": 0.1958,
      "speedMethod": "drag-fit"
     },
     {
      "time": 442.0333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 69,
      "scale": 82.4,
-     "drag": 0.1886,
-     "errorPx": 1.08,
      "samples": [
       [
        13263,
@@ -13775,16 +14309,16 @@
        119
       ]
      ],
+     "speed": 69,
+     "errorPx": 1.08,
+     "drag": 0.1886,
      "speedMethod": "drag-fit"
     },
     {
      "time": 442.5883,
      "player": "強哥",
      "type": "殺球",
-     "speed": 146,
      "scale": 85.9,
-     "drag": 0.2375,
-     "errorPx": 1.13,
      "samples": [
       [
        13279,
@@ -13832,17 +14366,16 @@
        190
       ]
      ],
+     "speed": 146,
+     "errorPx": 1.13,
+     "drag": 0.2375,
      "speedMethod": "drag-fit"
     },
     {
      "time": 443.2,
      "player": "Ethan",
      "type": "接殺",
-     "ms": 610,
-     "speed": 27,
      "scale": 80.8,
-     "drag": 0.206,
-     "errorPx": 1.08,
      "samples": [
       [
        13298,
@@ -13890,6 +14423,10 @@
        181
       ]
      ],
+     "ms": 610,
+     "speed": 27,
+     "errorPx": 1.08,
+     "drag": 0.206,
      "speedMethod": "drag-fit"
     }
    ],
@@ -14642,16 +15179,23 @@
    ],
    "headline": "殺球逼短",
    "check": false,
-   "cutFrame": 1501,
+   "cutFrame": 1539,
    "reason": "殺球迫使 Ethan 向側面伸拍，球只回到己方前場，主要壓力來自第三拍。",
-   "keyShot": 3
+   "keyShot": 3,
+   "scoreCall": {
+    "time": 438,
+    "before": [
+     8,
+     8
+    ]
+   }
   },
   {
    "start": 453.2333,
    "end": 457.4667,
    "server": "志弘",
-   "player": "Ethan",
-   "kind": "防守反擊",
+   "player": "志弘",
+   "kind": "非受迫性失誤",
    "winner": "A",
    "note": "強哥下壓，Ethan 擋至前場，志弘趕上前仍未能回過網。",
    "shots": [
@@ -14659,10 +15203,7 @@
      "time": 453.2333,
      "player": "志弘",
      "type": "發球",
-     "speed": 35,
      "scale": 75.9,
-     "drag": 0.2074,
-     "errorPx": 0.94,
      "samples": [
       [
        13598,
@@ -14715,16 +15256,16 @@
        153
       ]
      ],
+     "speed": 35,
+     "errorPx": 0.94,
+     "drag": 0.2074,
      "speedMethod": "drag-fit"
     },
     {
      "time": 454.2667,
      "player": "Ethan",
      "type": "回球",
-     "speed": 121,
      "scale": 84.5,
-     "drag": 0.2389,
-     "errorPx": 1.32,
      "samples": [
       [
        13630,
@@ -14767,16 +15308,16 @@
        106
       ]
      ],
+     "speed": 121,
+     "errorPx": 1.32,
+     "drag": 0.2389,
      "speedMethod": "drag-fit"
     },
     {
      "time": 455.2647,
      "player": "強哥",
      "type": "殺球",
-     "speed": 175,
      "scale": 78.8,
-     "drag": 0.259,
-     "errorPx": 0.77,
      "samples": [
       [
        13659,
@@ -14824,17 +15365,16 @@
        159
       ]
      ],
+     "speed": 175,
+     "errorPx": 0.77,
+     "drag": 0.259,
      "speedMethod": "drag-fit"
     },
     {
      "time": 455.7333,
      "player": "Ethan",
      "type": "接殺",
-     "ms": 470,
-     "speed": 29,
      "scale": 85.9,
-     "drag": 0.2104,
-     "errorPx": 0.97,
      "samples": [
       [
        13673,
@@ -14887,16 +15427,17 @@
        161
       ]
      ],
+     "ms": 470,
+     "speed": 29,
+     "errorPx": 0.97,
+     "drag": 0.2104,
      "speedMethod": "drag-fit"
     },
     {
      "time": 456.6,
      "player": "志弘",
      "type": "回球",
-     "speed": 16,
      "scale": 75.9,
-     "drag": 0.2024,
-     "errorPx": 3.12,
      "samples": [
       [
        13700,
@@ -14919,8 +15460,11 @@
        201
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 16,
+     "errorPx": 3.12,
+     "drag": 0.2024,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -15761,10 +16305,11 @@
     ]
    ],
    "headline": "擋殺變線",
-   "check": true,
-   "cutFrame": 1595,
-   "reason": "Ethan 接殺後把球留在左側網前，志弘只能低點處理。末拍觸球細節不清，暫記反擊。",
-   "keyShot": 4
+   "check": false,
+   "cutFrame": 1633,
+   "reason": "人工複核確認志弘的非受迫性失誤，A 隊得分。",
+   "keyShot": 5,
+   "reviewed": true
   },
   {
    "start": 469.0333,
@@ -15773,16 +16318,13 @@
    "player": "柏潔",
    "kind": "有效進攻",
    "winner": "A",
-   "note": "柏潔後場殺球，強哥倉促擋向右側底線，落點待核。",
+   "note": "柏潔後場下壓，強哥倉促擋向右側底線，柏潔取得這一分。",
    "shots": [
     {
      "time": 469.0333,
      "player": "Ethan",
      "type": "發球",
-     "speed": 31,
      "scale": 81.6,
-     "drag": 0.202,
-     "errorPx": 0.53,
      "samples": [
       [
        14074,
@@ -15825,16 +16367,16 @@
        177
       ]
      ],
+     "speed": 31,
+     "errorPx": 0.53,
+     "drag": 0.202,
      "speedMethod": "drag-fit"
     },
     {
      "time": 469.9,
      "player": "志弘",
      "type": "回球",
-     "speed": 86,
      "scale": 71.6,
-     "drag": 0.1759,
-     "errorPx": 2.19,
      "samples": [
       [
        14098,
@@ -15877,16 +16419,16 @@
        53
       ]
      ],
+     "speed": 86,
+     "errorPx": 2.19,
+     "drag": 0.1759,
      "speedMethod": "drag-fit"
     },
     {
      "time": 471.1783,
      "player": "柏潔",
      "type": "殺球",
-     "speed": 212,
      "scale": 79.6,
-     "drag": 0.2731,
-     "errorPx": 1.52,
      "samples": [
       [
        14136,
@@ -15939,18 +16481,17 @@
        163
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 212,
+     "errorPx": 1.52,
+     "drag": 0.2731,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 471.784,
      "player": "強哥",
      "type": "接殺",
-     "ms": 610,
-     "speed": 158,
      "scale": 84.5,
-     "drag": 0.2991,
-     "errorPx": 2.82,
      "samples": [
       [
        14154,
@@ -15998,6 +16539,10 @@
        121
       ]
      ],
+     "ms": 610,
+     "speed": 158,
+     "errorPx": 2.82,
+     "drag": 0.2991,
      "speedMethod": "drag-fit"
     }
    ],
@@ -16934,17 +17479,25 @@
     ]
    ],
    "headline": "重殺逼退",
-   "check": true,
-   "cutFrame": 1722,
-   "reason": "強哥被迫快速伸拍接殺，回球飛向畫面邊緣。下球由 Ethan 發球，暫記柏潔施壓，未能確認界線。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 1760,
+   "reason": "人工複核確認柏潔的有效進攻，A 隊得分。",
+   "keyShot": 3,
+   "reviewed": true,
+   "scoreCall": {
+    "time": 462.5,
+    "before": [
+     9,
+     9
+    ]
+   }
   },
   {
    "start": 481.9667,
    "end": 486.8,
    "server": "Ethan",
-   "player": "",
-   "kind": "末拍待核",
+   "player": "志弘",
+   "kind": "主動失誤",
    "winner": "A",
    "note": "柏潔回短，志弘上前挑往右後場，球飛出畫面。",
    "shots": [
@@ -16952,10 +17505,7 @@
      "time": 481.9667,
      "player": "Ethan",
      "type": "發球",
-     "speed": 34,
      "scale": 78.8,
-     "drag": 0.2046,
-     "errorPx": 1.9,
      "samples": [
       [
        14460,
@@ -17008,17 +17558,17 @@
        160
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 34,
+     "errorPx": 1.9,
+     "drag": 0.2046,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 482.8667,
      "player": "強哥",
      "type": "回球",
-     "speed": 95,
      "scale": 88.8,
-     "drag": 0.32,
-     "errorPx": 4.12,
      "samples": [
       [
        14487,
@@ -17051,17 +17601,17 @@
        112
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 95,
+     "errorPx": 4.12,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 483.9667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 73,
      "scale": 78.8,
-     "drag": 0.2292,
-     "errorPx": 1.16,
      "samples": [
       [
        14521,
@@ -17109,17 +17659,17 @@
        152
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 73,
+     "errorPx": 1.16,
+     "drag": 0.2292,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 485.1,
      "player": "志弘",
      "type": "回球",
-     "speed": 81,
      "scale": 73.0,
-     "drag": 0.1558,
-     "errorPx": 1.01,
      "samples": [
       [
        14555,
@@ -17162,8 +17712,11 @@
        22
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 81,
+     "errorPx": 1.01,
+     "drag": 0.1558,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -18279,10 +18832,11 @@
     ]
    ],
    "headline": "挑球出鏡",
-   "check": true,
-   "cutFrame": 1845,
-   "reason": "球越出畫面上緣，柏潔也退至右側邊緣，後續觸拍與落點不可見，無法歸責。",
-   "keyShot": null
+   "check": false,
+   "cutFrame": 1883,
+   "reason": "人工複核確認志弘的主動失誤，A 隊得分。",
+   "keyShot": 4,
+   "reviewed": true
   },
   {
    "start": 494.8333,
@@ -18297,10 +18851,7 @@
      "time": 494.8333,
      "player": "Ethan",
      "type": "發球",
-     "speed": 30,
      "scale": 81.6,
-     "drag": 0.2103,
-     "errorPx": 1.14,
      "samples": [
       [
        14846,
@@ -18353,6 +18904,9 @@
        188
       ]
      ],
+     "speed": 30,
+     "errorPx": 1.14,
+     "drag": 0.2103,
      "speedMethod": "drag-fit"
     }
    ],
@@ -18533,11 +19087,12 @@
      0.33889
     ]
    ],
-   "headline": "短發落點待核",
-   "check": true,
-   "cutFrame": 1990,
-   "reason": "球在網柱附近被遮住，未見第二拍，下一球改由強哥發球。無法區分觸網與落點過短。",
-   "keyShot": 1
+   "headline": "短發失誤",
+   "check": false,
+   "cutFrame": 2028,
+   "reason": "人工複核確認Ethan的發球失誤，B 隊得分。",
+   "keyShot": 1,
+   "reviewed": true
   },
   {
    "start": 503.8,
@@ -18552,10 +19107,7 @@
      "time": 503.8,
      "player": "強哥",
      "type": "發球",
-     "speed": 33,
      "scale": 81.6,
-     "drag": 0.2071,
-     "errorPx": 1.01,
      "samples": [
       [
        15115,
@@ -18608,16 +19160,16 @@
        184
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.01,
+     "drag": 0.2071,
      "speedMethod": "drag-fit"
     },
     {
      "time": 504.6667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 106,
      "scale": 72.3,
-     "drag": 0.2171,
-     "errorPx": 1.35,
      "samples": [
       [
        15141,
@@ -18660,16 +19212,16 @@
        76
       ]
      ],
+     "speed": 106,
+     "errorPx": 1.35,
+     "drag": 0.2171,
      "speedMethod": "drag-fit"
     },
     {
      "time": 505.9893,
      "player": "志弘",
      "type": "回球",
-     "speed": 183,
      "scale": 73.0,
-     "drag": 0.2234,
-     "errorPx": 0.88,
      "samples": [
       [
        15181,
@@ -18702,6 +19254,9 @@
        5
       ]
      ],
+     "speed": 183,
+     "errorPx": 0.88,
+     "drag": 0.2234,
      "speedMethod": "drag-fit"
     }
    ],
@@ -19567,11 +20122,12 @@
      0.13148
     ]
    ],
-   "headline": "高球深度待核",
-   "check": true,
-   "cutFrame": 2024,
-   "reason": "志弘有時間退到球後，常規高遠球飛向後界，下一球由柏潔發球。暫判深度控制失誤，壓線不明。",
-   "keyShot": 3
+   "headline": "回高出界",
+   "check": false,
+   "cutFrame": 2062,
+   "reason": "人工複核確認志弘的非受迫性失誤，A 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 514.9667,
@@ -19586,10 +20142,7 @@
      "time": 514.9667,
      "player": "柏潔",
      "type": "發球",
-     "speed": 30,
      "scale": 77.3,
-     "drag": 0.1966,
-     "errorPx": 1.01,
      "samples": [
       [
        15451,
@@ -19637,16 +20190,16 @@
        164
       ]
      ],
+     "speed": 30,
+     "errorPx": 1.01,
+     "drag": 0.1966,
      "speedMethod": "drag-fit"
     },
     {
      "time": 515.8,
      "player": "志弘",
      "type": "回球",
-     "speed": 49,
      "scale": 83.1,
-     "drag": 0.1956,
-     "errorPx": 0.74,
      "samples": [
       [
        15475,
@@ -19699,16 +20252,16 @@
        146
       ]
      ],
+     "speed": 49,
+     "errorPx": 0.74,
+     "drag": 0.1956,
      "speedMethod": "drag-fit"
     },
     {
      "time": 516.4333,
      "player": "柏潔",
      "type": "回球",
-     "speed": 25,
      "scale": 80.2,
-     "drag": 0.2067,
-     "errorPx": 2.8,
      "samples": [
       [
        15494,
@@ -19756,16 +20309,16 @@
        98
       ]
      ],
+     "speed": 25,
+     "errorPx": 2.8,
+     "drag": 0.2067,
      "speedMethod": "drag-fit"
     },
     {
      "time": 517.4667,
      "player": "強哥",
      "type": "回球",
-     "speed": 79,
      "scale": 83.3,
-     "drag": 0.2271,
-     "errorPx": 1.28,
      "samples": [
       [
        15526,
@@ -19808,16 +20361,16 @@
        7
       ]
      ],
+     "speed": 79,
+     "errorPx": 1.28,
+     "drag": 0.2271,
      "speedMethod": "drag-fit"
     },
     {
      "time": 519.0667,
      "player": "Ethan",
      "type": "回球",
-     "speed": 45,
      "scale": 74.0,
-     "drag": 0.2026,
-     "errorPx": 0.39,
      "samples": [
       [
        15576,
@@ -19850,6 +20403,9 @@
        138
       ]
      ],
+     "speed": 45,
+     "errorPx": 0.39,
+     "drag": 0.2026,
      "speedMethod": "drag-fit"
     }
    ],
@@ -21202,7 +21758,7 @@
    ],
    "headline": "後場吊短",
    "check": false,
-   "cutFrame": 2146,
+   "cutFrame": 2184,
    "reason": "強哥起球後回位，Ethan 從後場改變節奏，球先於志弘的追趕落下。",
    "keyShot": 5
   },
@@ -21219,10 +21775,7 @@
      "time": 533.8333,
      "player": "柏潔",
      "type": "發球",
-     "speed": 28,
      "scale": 77.3,
-     "drag": 0.2049,
-     "errorPx": 0.54,
      "samples": [
       [
        16017,
@@ -21270,16 +21823,16 @@
        164
       ]
      ],
+     "speed": 28,
+     "errorPx": 0.54,
+     "drag": 0.2049,
      "speedMethod": "drag-fit"
     },
     {
      "time": 534.5333,
      "player": "志弘",
      "type": "平抽",
-     "speed": 52,
      "scale": 80,
-     "drag": 0.2018,
-     "errorPx": 0.75,
      "samples": [
       [
        16037,
@@ -21332,16 +21885,16 @@
        133
       ]
      ],
+     "speed": 52,
+     "errorPx": 0.75,
+     "drag": 0.2018,
      "speedMethod": "drag-fit"
     },
     {
      "time": 535.326,
      "player": "Ethan",
      "type": "平抽",
-     "speed": 157,
      "scale": 80.2,
-     "drag": 0.272,
-     "errorPx": 2.56,
      "samples": [
       [
        16060,
@@ -21384,6 +21937,9 @@
        176
       ]
      ],
+     "speed": 157,
+     "errorPx": 2.56,
+     "drag": 0.272,
      "speedMethod": "drag-fit"
     }
    ],
@@ -22006,7 +22562,7 @@
    ],
    "headline": "平抽穿越",
    "check": false,
-   "cutFrame": 2306,
+   "cutFrame": 2344,
    "reason": "Ethan 趁對方前後交接時把球打深，強哥轉身仍未形成有效回擊。",
    "keyShot": 3
   },
@@ -22023,10 +22579,7 @@
      "time": 547.5,
      "player": "柏潔",
      "type": "發球",
-     "speed": 26,
      "scale": 75.9,
-     "drag": 0.1958,
-     "errorPx": 1.42,
      "samples": [
       [
        16427,
@@ -22074,16 +22627,16 @@
        164
       ]
      ],
+     "speed": 26,
+     "errorPx": 1.42,
+     "drag": 0.1958,
      "speedMethod": "drag-fit"
     },
     {
      "time": 548.3667,
      "player": "強哥",
      "type": "回球",
-     "speed": 107,
      "scale": 88.1,
-     "drag": 0.2185,
-     "errorPx": 2.23,
      "samples": [
       [
        16452,
@@ -22126,16 +22679,16 @@
        65
       ]
      ],
+     "speed": 107,
+     "errorPx": 2.23,
+     "drag": 0.2185,
      "speedMethod": "drag-fit"
     },
     {
      "time": 549.5,
      "player": "Ethan",
      "type": "回球",
-     "speed": 37,
      "scale": 83.1,
-     "drag": 0.2027,
-     "errorPx": 1.0,
      "samples": [
       [
        16486,
@@ -22183,6 +22736,9 @@
        87
       ]
      ],
+     "speed": 37,
+     "errorPx": 1.0,
+     "drag": 0.2027,
      "speedMethod": "drag-fit"
     }
    ],
@@ -23124,10 +23680,11 @@
     ]
    ],
    "headline": "回短高度不足",
-   "check": true,
-   "cutFrame": 2387,
-   "reason": "Ethan 有時間移動到來球下方，選擇收力回短，球到網口時高度不足，未見連續下壓。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 2425,
+   "reason": "人工複核確認Ethan的非受迫性失誤，B 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 558.7,
@@ -23142,10 +23699,7 @@
      "time": 558.7,
      "player": "志弘",
      "type": "發球",
-     "speed": 38,
      "scale": 73.0,
-     "drag": 0.2049,
-     "errorPx": 0.86,
      "samples": [
       [
        16762,
@@ -23198,16 +23752,16 @@
        146
       ]
      ],
+     "speed": 38,
+     "errorPx": 0.86,
+     "drag": 0.2049,
      "speedMethod": "drag-fit"
     },
     {
      "time": 559.5,
      "player": "Ethan",
      "type": "平抽",
-     "speed": 153,
      "scale": 80,
-     "drag": 0.2112,
-     "errorPx": 0.99,
      "samples": [
       [
        16787,
@@ -23255,16 +23809,16 @@
        209
       ]
      ],
+     "speed": 153,
+     "errorPx": 0.99,
+     "drag": 0.2112,
      "speedMethod": "drag-fit"
     },
     {
      "time": 559.8667,
      "player": "強哥",
      "type": "回球",
-     "speed": 104,
      "scale": 85.7,
-     "drag": 0.2128,
-     "errorPx": 0.68,
      "samples": [
       [
        16797,
@@ -23317,16 +23871,16 @@
        38
       ]
      ],
+     "speed": 104,
+     "errorPx": 0.68,
+     "drag": 0.2128,
      "speedMethod": "drag-fit"
     },
     {
      "time": 560.9333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 46,
      "scale": 90.2,
-     "drag": 0.208,
-     "errorPx": 0.75,
      "samples": [
       [
        16831,
@@ -23369,16 +23923,16 @@
        88
       ]
      ],
+     "speed": 46,
+     "errorPx": 0.75,
+     "drag": 0.208,
      "speedMethod": "drag-fit"
     },
     {
      "time": 561.7,
      "player": "志弘",
      "type": "回球",
-     "speed": 20,
      "scale": 80.2,
-     "drag": 0.207,
-     "errorPx": 1.4,
      "samples": [
       [
        16852,
@@ -23431,6 +23985,9 @@
        175
       ]
      ],
+     "speed": 20,
+     "errorPx": 1.4,
+     "drag": 0.207,
      "speedMethod": "drag-fit"
     }
    ],
@@ -24453,7 +25010,7 @@
    ],
    "headline": "上網截擊",
    "check": false,
-   "cutFrame": 2479,
+   "cutFrame": 2517,
    "reason": "志弘已守在前方，趁回球減速提前伸拍，右方未及上前再回擊。",
    "keyShot": 5
   },
@@ -24470,10 +25027,7 @@
      "time": 569.7,
      "player": "志弘",
      "type": "發球",
-     "speed": 31,
      "scale": 84.5,
-     "drag": 0.1962,
-     "errorPx": 0.88,
      "samples": [
       [
        17092,
@@ -24521,16 +25075,16 @@
        176
       ]
      ],
+     "speed": 31,
+     "errorPx": 0.88,
+     "drag": 0.1962,
      "speedMethod": "drag-fit"
     },
     {
      "time": 570.5667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 23,
      "scale": 75.9,
-     "drag": 0.2,
-     "errorPx": 1.04,
      "samples": [
       [
        17118,
@@ -24578,16 +25132,16 @@
        168
       ]
      ],
+     "speed": 23,
+     "errorPx": 1.04,
+     "drag": 0.2,
      "speedMethod": "drag-fit"
     },
     {
      "time": 571.3667,
      "player": "志弘",
      "type": "回球",
-     "speed": 71,
      "scale": 74.5,
-     "drag": 0.1404,
-     "errorPx": 1.22,
      "samples": [
       [
        17142,
@@ -24635,16 +25189,16 @@
        115
       ]
      ],
+     "speed": 71,
+     "errorPx": 1.22,
+     "drag": 0.1404,
      "speedMethod": "drag-fit"
     },
     {
      "time": 572.6383,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 213,
      "scale": 84.5,
-     "drag": 0.32,
-     "errorPx": 3.98,
      "samples": [
       [
        17180,
@@ -24697,18 +25251,17 @@
        162
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 213,
+     "errorPx": 3.98,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 573.2,
      "player": "強哥",
      "type": "接殺",
-     "ms": 560,
-     "speed": 43,
      "scale": 79.5,
-     "drag": 0.2189,
-     "errorPx": 2.29,
      "samples": [
       [
        17197,
@@ -24761,16 +25314,17 @@
        152
       ]
      ],
+     "ms": 560,
+     "speed": 43,
+     "errorPx": 2.29,
+     "drag": 0.2189,
      "speedMethod": "drag-fit"
     },
     {
      "time": 573.8667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 27,
      "scale": 73.0,
-     "drag": 0.2117,
-     "errorPx": 1.64,
      "samples": [
       [
        17217,
@@ -24823,6 +25377,9 @@
        139
       ]
      ],
+     "speed": 27,
+     "errorPx": 1.64,
+     "drag": 0.2117,
      "speedMethod": "drag-fit"
     }
    ],
@@ -26255,7 +26812,7 @@
    ],
    "headline": "封網跟進",
    "check": false,
-   "cutFrame": 2599,
+   "cutFrame": 2637,
    "reason": "柏潔在隊友下壓後封住網前，順勢回到左側空檔，屬進攻方繼續施壓。",
    "keyShot": 6
   },
@@ -26272,10 +26829,7 @@
      "time": 591.4667,
      "player": "Ethan",
      "type": "發球",
-     "speed": 33,
      "scale": 80.8,
-     "drag": 0.2191,
-     "errorPx": 1.8,
      "samples": [
       [
        17745,
@@ -26328,16 +26882,16 @@
        180
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.8,
+     "drag": 0.2191,
      "speedMethod": "drag-fit"
     },
     {
      "time": 592.3,
      "player": "強哥",
      "type": "回球",
-     "speed": 47,
      "scale": 73.0,
-     "drag": 0.2112,
-     "errorPx": 1.44,
      "samples": [
       [
        17771,
@@ -26385,6 +26939,9 @@
        159
       ]
      ],
+     "speed": 47,
+     "errorPx": 1.44,
+     "drag": 0.2112,
      "speedMethod": "drag-fit"
     }
    ],
@@ -26972,7 +27529,7 @@
    ],
    "headline": "接發推身後",
    "check": false,
-   "cutFrame": 2759,
+   "cutFrame": 2797,
    "reason": "強哥提早接觸發球，把球從前場推入兩人身後，右側未再回擊。",
    "keyShot": 2
   },
@@ -26989,10 +27546,7 @@
      "time": 606.3,
      "player": "強哥",
      "type": "發球",
-     "speed": 33,
      "scale": 81.6,
-     "drag": 0.1806,
-     "errorPx": 1.88,
      "samples": [
       [
        18190,
@@ -27045,16 +27599,16 @@
        164
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.88,
+     "drag": 0.1806,
      "speedMethod": "drag-fit"
     },
     {
      "time": 607.1,
      "player": "Ethan",
      "type": "回球",
-     "speed": 79,
      "scale": 83.8,
-     "drag": 0.2068,
-     "errorPx": 2.06,
      "samples": [
       [
        18215,
@@ -27097,16 +27651,16 @@
        161
       ]
      ],
+     "speed": 79,
+     "errorPx": 2.06,
+     "drag": 0.2068,
      "speedMethod": "drag-fit"
     },
     {
      "time": 607.838,
      "player": "志弘",
      "type": "回球",
-     "speed": 181,
      "scale": 85.8,
-     "drag": 0.2612,
-     "errorPx": 1.73,
      "samples": [
       [
        18236,
@@ -27134,16 +27688,16 @@
        105
       ]
      ],
+     "speed": 181,
+     "errorPx": 1.73,
+     "drag": 0.2612,
      "speedMethod": "drag-fit"
     },
     {
      "time": 608.8667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 54,
      "scale": 80,
-     "drag": 0.1976,
-     "errorPx": 1.2,
      "samples": [
       [
        18268,
@@ -27186,16 +27740,16 @@
        30
       ]
      ],
+     "speed": 54,
+     "errorPx": 1.2,
+     "drag": 0.1976,
      "speedMethod": "drag-fit"
     },
     {
      "time": 609.961,
      "player": "強哥",
      "type": "殺球",
-     "speed": 116,
      "scale": 71.6,
-     "drag": 0.209,
-     "errorPx": 1.44,
      "samples": [
       [
        18301,
@@ -27228,17 +27782,16 @@
        225
       ]
      ],
+     "speed": 116,
+     "errorPx": 1.44,
+     "drag": 0.209,
      "speedMethod": "drag-fit"
     },
     {
      "time": 610.2573,
      "player": "Ethan",
      "type": "接殺",
-     "ms": 300,
-     "speed": 60,
      "scale": 87.3,
-     "drag": 0.2119,
-     "errorPx": 0.9,
      "samples": [
       [
        18309,
@@ -27286,16 +27839,17 @@
        159
       ]
      ],
+     "ms": 300,
+     "speed": 60,
+     "errorPx": 0.9,
+     "drag": 0.2119,
      "speedMethod": "drag-fit"
     },
     {
      "time": 611.0,
      "player": "強哥",
      "type": "殺球",
-     "speed": 141,
      "scale": 75.5,
-     "drag": 0.237,
-     "errorPx": 1.1,
      "samples": [
       [
        18332,
@@ -27338,6 +27892,9 @@
        283
       ]
      ],
+     "speed": 141,
+     "errorPx": 1.1,
+     "drag": 0.237,
      "speedMethod": "drag-fit"
     }
    ],
@@ -28344,9 +28901,16 @@
    ],
    "headline": "連續下壓",
    "check": false,
-   "cutFrame": 2822,
+   "cutFrame": 2860,
    "reason": "第一次下壓迫出短擋，強哥維持前場位置搶到高點，再次下壓結束回合。",
-   "keyShot": 7
+   "keyShot": 7,
+   "scoreCall": {
+    "time": 602,
+    "before": [
+     15,
+     13
+    ]
+   }
   },
   {
    "start": 622.9,
@@ -28361,10 +28925,7 @@
      "time": 622.9,
      "player": "強哥",
      "type": "發球",
-     "speed": 28,
      "scale": 83.1,
-     "drag": 0.2107,
-     "errorPx": 1.3,
      "samples": [
       [
        18688,
@@ -28417,16 +28978,16 @@
        188
       ]
      ],
+     "speed": 28,
+     "errorPx": 1.3,
+     "drag": 0.2107,
      "speedMethod": "drag-fit"
     },
     {
      "time": 623.7667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 7,
      "scale": 75.9,
-     "drag": 0.2018,
-     "errorPx": 0.46,
      "samples": [
       [
        18714,
@@ -28474,6 +29035,9 @@
        266
       ]
      ],
+     "speed": 7,
+     "errorPx": 0.46,
+     "drag": 0.2018,
      "speedMethod": "drag-fit"
     }
    ],
@@ -28825,10 +29389,11 @@
     ]
    ],
    "headline": "接發起球不足",
-   "check": true,
-   "cutFrame": 2973,
-   "reason": "柏潔已舉拍準備，來球沒有明顯變線，但接觸點偏低，未能起球。短發壓力程度待核。",
-   "keyShot": 2
+   "check": false,
+   "cutFrame": 3011,
+   "reason": "人工複核確認柏潔的非受迫性失誤，B 隊得分。",
+   "keyShot": 2,
+   "reviewed": true
   },
   {
    "start": 636.8333,
@@ -28843,10 +29408,7 @@
      "time": 636.8333,
      "player": "強哥",
      "type": "發球",
-     "speed": 32,
      "scale": 81.6,
-     "drag": 0.1996,
-     "errorPx": 1.01,
      "samples": [
       [
        19106,
@@ -28894,16 +29456,16 @@
        178
       ]
      ],
+     "speed": 32,
+     "errorPx": 1.01,
+     "drag": 0.1996,
      "speedMethod": "drag-fit"
     },
     {
      "time": 637.7,
      "player": "Ethan",
      "type": "回球",
-     "speed": 110,
      "scale": 86.1,
-     "drag": 0.255,
-     "errorPx": 1.42,
      "samples": [
       [
        19133,
@@ -28951,16 +29513,16 @@
        59
       ]
      ],
+     "speed": 110,
+     "errorPx": 1.42,
+     "drag": 0.255,
      "speedMethod": "drag-fit"
     },
     {
      "time": 639.0,
      "player": "志弘",
      "type": "回球",
-     "speed": 127,
      "scale": 71.6,
-     "drag": 0.2012,
-     "errorPx": 1.05,
      "samples": [
       [
        19171,
@@ -28983,17 +29545,17 @@
        5
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 127,
+     "errorPx": 1.05,
+     "drag": 0.2012,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 640.7333,
      "player": "柏潔",
      "type": "回球",
-     "speed": 34,
      "scale": 80,
-     "drag": 0.1821,
-     "errorPx": 2.1,
      "samples": [
       [
        19223,
@@ -29041,6 +29603,9 @@
        231
       ]
      ],
+     "speed": 34,
+     "errorPx": 2.1,
+     "drag": 0.1821,
      "speedMethod": "drag-fit"
     }
    ],
@@ -29672,10 +30237,18 @@
     ]
    ],
    "headline": "後場回球過短",
-   "check": true,
-   "cutFrame": 3014,
-   "reason": "來球飛行約 1.7 秒，柏潔已移至擊球位置，沒有連續受壓，回球距離不足。",
-   "keyShot": 4
+   "check": false,
+   "cutFrame": 3052,
+   "reason": "人工複核確認柏潔的非受迫性失誤，B 隊得分。",
+   "keyShot": 4,
+   "reviewed": true,
+   "scoreCall": {
+    "time": 628,
+    "before": [
+     15,
+     15
+    ]
+   }
   },
   {
    "start": 658.1333,
@@ -29684,16 +30257,13 @@
    "player": "Ethan",
    "kind": "主動失誤",
    "winner": "B",
-   "note": "志弘在邊線救回，Ethan 搶高點殺向左側，落點待核。",
+   "note": "志弘在邊線救回，Ethan 搶高點殺向左側，這次搶攻失分。",
    "shots": [
     {
      "time": 658.1333,
      "player": "強哥",
      "type": "發球",
-     "speed": 56,
      "scale": 85.9,
-     "drag": 0.205,
-     "errorPx": 0.52,
      "samples": [
       [
        19747,
@@ -29731,16 +30301,16 @@
        113
       ]
      ],
+     "speed": 56,
+     "errorPx": 0.52,
+     "drag": 0.205,
      "speedMethod": "drag-fit"
     },
     {
      "time": 658.8667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 110,
      "scale": 74.5,
-     "drag": 0.1795,
-     "errorPx": 0.62,
      "samples": [
       [
        19768,
@@ -29788,16 +30358,16 @@
        24
       ]
      ],
+     "speed": 110,
+     "errorPx": 0.62,
+     "drag": 0.1795,
      "speedMethod": "drag-fit"
     },
     {
      "time": 660.12,
      "player": "志弘",
      "type": "回球",
-     "speed": 150,
      "scale": 76.6,
-     "drag": 0.1939,
-     "errorPx": 0.41,
      "samples": [
       [
        19805,
@@ -29845,16 +30415,16 @@
        85
       ]
      ],
+     "speed": 150,
+     "errorPx": 0.41,
+     "drag": 0.1939,
      "speedMethod": "drag-fit"
     },
     {
      "time": 660.9613,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 224,
      "scale": 80,
-     "drag": 0.2542,
-     "errorPx": 3.86,
      "samples": [
       [
        19829,
@@ -29907,8 +30477,11 @@
        200
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 224,
+     "errorPx": 3.86,
+     "drag": 0.2542,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -30584,10 +31157,11 @@
     ]
    ],
    "headline": "後場搶殺",
-   "check": true,
-   "cutFrame": 3150,
-   "reason": "Ethan 主動加速，球飛至左側畫面邊緣，未見回擊且強哥續發。暫判搶攻失分，界線不清。",
-   "keyShot": 4
+   "check": false,
+   "cutFrame": 3188,
+   "reason": "人工複核確認Ethan的主動失誤，B 隊得分。",
+   "keyShot": 4,
+   "reviewed": true
   },
   {
    "start": 673.8667,
@@ -30602,10 +31176,7 @@
      "time": 673.8667,
      "player": "強哥",
      "type": "發球",
-     "speed": 33,
      "scale": 81.9,
-     "drag": 0.1914,
-     "errorPx": 1.15,
      "samples": [
       [
        20217,
@@ -30658,16 +31229,16 @@
        170
       ]
      ],
+     "speed": 33,
+     "errorPx": 1.15,
+     "drag": 0.1914,
      "speedMethod": "drag-fit"
     },
     {
      "time": 674.8333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 86,
      "scale": 87.6,
-     "drag": 0.2787,
-     "errorPx": 1.16,
      "samples": [
       [
        20246,
@@ -30715,16 +31286,16 @@
        118
       ]
      ],
+     "speed": 86,
+     "errorPx": 1.16,
+     "drag": 0.2787,
      "speedMethod": "drag-fit"
     },
     {
      "time": 675.7053,
      "player": "志弘",
      "type": "殺球",
-     "speed": 146,
      "scale": 74.5,
-     "drag": 0.2844,
-     "errorPx": 1.82,
      "samples": [
       [
        20272,
@@ -30772,17 +31343,16 @@
        143
       ]
      ],
+     "speed": 146,
+     "errorPx": 1.82,
+     "drag": 0.2844,
      "speedMethod": "drag-fit"
     },
     {
      "time": 676.2,
      "player": "柏潔",
      "type": "接殺",
-     "ms": 500,
-     "speed": 27,
      "scale": 80,
-     "drag": 0.2088,
-     "errorPx": 1.01,
      "samples": [
       [
        20287,
@@ -30835,16 +31405,17 @@
        155
       ]
      ],
+     "ms": 500,
+     "speed": 27,
+     "errorPx": 1.01,
+     "drag": 0.2088,
      "speedMethod": "drag-fit"
     },
     {
      "time": 677.0667,
      "player": "強哥",
      "type": "回球",
-     "speed": 81,
      "scale": 80,
-     "drag": 0.2012,
-     "errorPx": 1.11,
      "samples": [
       [
        20315,
@@ -30882,16 +31453,16 @@
        64
       ]
      ],
+     "speed": 81,
+     "errorPx": 1.11,
+     "drag": 0.2012,
      "speedMethod": "drag-fit"
     },
     {
      "time": 678.7333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 59,
      "scale": 80,
-     "drag": 0.2171,
-     "errorPx": 1.41,
      "samples": [
       [
        20365,
@@ -30934,6 +31505,9 @@
        186
       ]
      ],
+     "speed": 59,
+     "errorPx": 1.41,
+     "drag": 0.2171,
      "speedMethod": "drag-fit"
     }
    ],
@@ -31875,10 +32449,11 @@
     ]
    ],
    "headline": "挑高後回短",
-   "check": true,
-   "cutFrame": 3252,
-   "reason": "高球給了 Ethan 約 1.7 秒調整，前一輪殺球壓力已解除。回短後未見續拍，球落網哪側待核。",
-   "keyShot": 6
+   "check": false,
+   "cutFrame": 3290,
+   "reason": "人工複核確認Ethan的非受迫性失誤，B 隊得分。",
+   "keyShot": 6,
+   "reviewed": true
   },
   {
    "start": 687.6333,
@@ -31893,10 +32468,7 @@
      "time": 687.6333,
      "player": "強哥",
      "type": "發球",
-     "speed": 47,
      "scale": 85.9,
-     "drag": 0.2105,
-     "errorPx": 0.96,
      "samples": [
       [
        20631,
@@ -31939,16 +32511,16 @@
        111
       ]
      ],
+     "speed": 47,
+     "errorPx": 0.96,
+     "drag": 0.2105,
      "speedMethod": "drag-fit"
     },
     {
      "time": 688.4,
      "player": "柏潔",
      "type": "殺球",
-     "speed": 135,
      "scale": 75.9,
-     "drag": 0.2398,
-     "errorPx": 0.86,
      "samples": [
       [
        20653,
@@ -32001,17 +32573,16 @@
        156
       ]
      ],
+     "speed": 135,
+     "errorPx": 0.86,
+     "drag": 0.2398,
      "speedMethod": "drag-fit"
     },
     {
      "time": 688.8,
      "player": "強哥",
      "type": "接殺",
-     "ms": 400,
-     "speed": 19,
      "scale": 83.1,
-     "drag": 0.206,
-     "errorPx": 1.19,
      "samples": [
       [
        20665,
@@ -32064,6 +32635,10 @@
        128
       ]
      ],
+     "ms": 400,
+     "speed": 19,
+     "errorPx": 1.19,
+     "drag": 0.206,
      "speedMethod": "drag-fit"
     }
    ],
@@ -32516,7 +33091,7 @@
    ],
    "headline": "接發下壓",
    "check": false,
-   "cutFrame": 3426,
+   "cutFrame": 3464,
    "reason": "柏潔直接把發球轉成進攻，強哥急擋後無法送過網，屬受迫回球。",
    "keyShot": 2
   },
@@ -32533,10 +33108,7 @@
      "time": 698.2,
      "player": "柏潔",
      "type": "發球",
-     "speed": 29,
      "scale": 74.6,
-     "drag": 0.1989,
-     "errorPx": 0.64,
      "samples": [
       [
        20948,
@@ -32584,16 +33156,16 @@
        160
       ]
      ],
+     "speed": 29,
+     "errorPx": 0.64,
+     "drag": 0.1989,
      "speedMethod": "drag-fit"
     },
     {
      "time": 698.9333,
      "player": "強哥",
      "type": "回球",
-     "speed": 33,
      "scale": 85.9,
-     "drag": 0.2031,
-     "errorPx": 0.78,
      "samples": [
       [
        20969,
@@ -32646,16 +33218,16 @@
        158
       ]
      ],
+     "speed": 33,
+     "errorPx": 0.78,
+     "drag": 0.2031,
      "speedMethod": "drag-fit"
     },
     {
      "time": 699.6333,
      "player": "柏潔",
      "type": "回球",
-     "speed": 19,
      "scale": 87.0,
-     "drag": 0.2019,
-     "errorPx": 1.02,
      "samples": [
       [
        20990,
@@ -32708,6 +33280,9 @@
        137
       ]
      ],
+     "speed": 19,
+     "errorPx": 1.02,
+     "drag": 0.2019,
      "speedMethod": "drag-fit"
     }
    ],
@@ -33460,7 +34035,7 @@
    ],
    "headline": "網前再放",
    "check": false,
-   "cutFrame": 3492,
+   "cutFrame": 3530,
    "reason": "柏潔第三拍縮短落點，強哥仍在追球時球已下墜，未能再次回擊。",
    "keyShot": 3
   },
@@ -33468,8 +34043,8 @@
    "start": 707.9667,
    "end": 710.5667,
    "server": "柏潔",
-   "player": "",
-   "kind": "末拍待核",
+   "player": "Ethan",
+   "kind": "非受迫性失誤",
    "winner": "B",
    "note": "志弘接短發後挑深，Ethan 後退到畫面外。",
    "shots": [
@@ -33477,10 +34052,7 @@
      "time": 707.9667,
      "player": "柏潔",
      "type": "發球",
-     "speed": 26,
      "scale": 80.2,
-     "drag": 0.2043,
-     "errorPx": 0.62,
      "samples": [
       [
        21241,
@@ -33528,16 +34100,16 @@
        174
       ]
      ],
+     "speed": 26,
+     "errorPx": 0.62,
+     "drag": 0.2043,
      "speedMethod": "drag-fit"
     },
     {
      "time": 708.8333,
      "player": "志弘",
      "type": "回球",
-     "speed": 129,
      "scale": 71.6,
-     "drag": 0.2271,
-     "errorPx": 2.69,
      "samples": [
       [
        21266,
@@ -33585,6 +34157,9 @@
        23
       ]
      ],
+     "speed": 129,
+     "errorPx": 2.69,
+     "drag": 0.2271,
      "speedMethod": "drag-fit"
     }
    ],
@@ -34166,10 +34741,11 @@
     ]
    ],
    "headline": "接發挑深",
-   "check": true,
-   "cutFrame": 3567,
-   "reason": "能看出挑球調動後場，但球和接球人先後出鏡，無法確認是直接落地還是回擊失誤。",
-   "keyShot": null
+   "check": false,
+   "cutFrame": 3605,
+   "reason": "人工複核確認Ethan的非受迫性失誤，B 隊得分。末拍在畫面外，未編列拍序或估速。",
+   "keyShot": null,
+   "reviewed": true
   },
   {
    "start": 719.7,
@@ -34184,10 +34760,7 @@
      "time": 719.7,
      "player": "志弘",
      "type": "發球",
-     "speed": 32,
      "scale": 75.8,
-     "drag": 0.2056,
-     "errorPx": 1.17,
      "samples": [
       [
        21592,
@@ -34240,17 +34813,17 @@
        157
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 32,
+     "errorPx": 1.17,
+     "drag": 0.2056,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 720.5333,
      "player": "Ethan",
      "type": "回球",
-     "speed": 25,
      "scale": 78.6,
-     "drag": 0.2037,
-     "errorPx": 1.07,
      "samples": [
       [
        21617,
@@ -34303,17 +34876,17 @@
        150
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 25,
+     "errorPx": 1.07,
+     "drag": 0.2037,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 721.3667,
      "player": "志弘",
      "type": "回球",
-     "speed": 6,
      "scale": 83.1,
-     "drag": 0.2019,
-     "errorPx": 1.17,
      "samples": [
       [
        21642,
@@ -34341,8 +34914,11 @@
        208
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 6,
+     "errorPx": 1.17,
+     "drag": 0.2019,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -34848,10 +35424,11 @@
     ]
    ],
    "headline": "網前起球不足",
-   "check": true,
-   "cutFrame": 3645,
-   "reason": "志弘發球後已守在前方，能跨步到位，未見大幅失衡，低點處理未能把球送過網。",
-   "keyShot": 3
+   "check": false,
+   "cutFrame": 3683,
+   "reason": "人工複核確認志弘的非受迫性失誤，A 隊得分。",
+   "keyShot": 3,
+   "reviewed": true
   },
   {
    "start": 733.3,
@@ -34866,10 +35443,7 @@
      "time": 733.3,
      "player": "Ethan",
      "type": "發球",
-     "speed": 34,
      "scale": 78.8,
-     "drag": 0.2025,
-     "errorPx": 0.99,
      "samples": [
       [
        22000,
@@ -34917,16 +35491,16 @@
        162
       ]
      ],
+     "speed": 34,
+     "errorPx": 0.99,
+     "drag": 0.2025,
      "speedMethod": "drag-fit"
     },
     {
      "time": 734.2,
      "player": "強哥",
      "type": "回球",
-     "speed": 95,
      "scale": 88.8,
-     "drag": 0.2091,
-     "errorPx": 2.79,
      "samples": [
       [
        22027,
@@ -34974,16 +35548,16 @@
        113
       ]
      ],
+     "speed": 95,
+     "errorPx": 2.79,
+     "drag": 0.2091,
      "speedMethod": "drag-fit"
     },
     {
      "time": 735.1617,
      "player": "柏潔",
      "type": "回球",
-     "speed": 130,
      "scale": 89.4,
-     "drag": 0.2956,
-     "errorPx": 4.77,
      "samples": [
       [
        22055,
@@ -35026,17 +35600,17 @@
        27
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 130,
+     "errorPx": 4.77,
+     "drag": 0.2956,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 736.3887,
      "player": "志弘",
      "type": "平抽",
-     "speed": 125,
      "scale": 80.9,
-     "drag": 0.32,
-     "errorPx": 1.67,
      "samples": [
       [
        22092,
@@ -35089,17 +35663,17 @@
        175
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 125,
+     "errorPx": 1.67,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 736.7667,
      "player": "Ethan",
      "type": "回球",
-     "speed": 84,
      "scale": 71.6,
-     "drag": 0.2089,
-     "errorPx": 3.32,
      "samples": [
       [
        22105,
@@ -35127,17 +35701,17 @@
        115
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 84,
+     "errorPx": 3.32,
+     "drag": 0.2089,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 737.5333,
      "player": "志弘",
      "type": "殺球",
-     "speed": 87,
      "scale": 78.8,
-     "drag": 0.32,
-     "errorPx": 3.88,
      "samples": [
       [
        22127,
@@ -35185,8 +35759,11 @@
        208
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 87,
+     "errorPx": 3.88,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -36582,10 +37159,18 @@
     ]
    ],
    "headline": "中場搶攻",
-   "check": true,
-   "cutFrame": 3716,
-   "reason": "志弘選擇主動下壓，右側未見回擊，下一球仍由 Ethan 發球。暫記進攻失分，邊線待核。",
-   "keyShot": 6
+   "check": false,
+   "cutFrame": 3754,
+   "reason": "人工複核確認志弘的主動失誤，A 隊得分。",
+   "keyShot": 6,
+   "reviewed": true,
+   "scoreCall": {
+    "time": 724.2,
+    "before": [
+     18,
+     19
+    ]
+   }
   },
   {
    "start": 749.4333,
@@ -36593,17 +37178,14 @@
    "server": "Ethan",
    "player": "志弘",
    "kind": "有效進攻",
-   "winner": "",
+   "winner": "B",
    "note": "志弘退後加速回抽，柏潔倉促擋球，球落在己方前場。",
    "shots": [
     {
      "time": 749.4333,
      "player": "Ethan",
      "type": "發球",
-     "speed": 75,
      "scale": 80.2,
-     "drag": 0.1934,
-     "errorPx": 1.28,
      "samples": [
       [
        22486,
@@ -36641,16 +37223,16 @@
        61
       ]
      ],
+     "speed": 75,
+     "errorPx": 1.28,
+     "drag": 0.1934,
      "speedMethod": "drag-fit"
     },
     {
      "time": 750.766,
      "player": "志弘",
      "type": "平抽",
-     "speed": 194,
      "scale": 73.8,
-     "drag": 0.1826,
-     "errorPx": 1.26,
      "samples": [
       [
        22523,
@@ -36673,17 +37255,17 @@
        123
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 194,
+     "errorPx": 1.26,
+     "drag": 0.1826,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 751.3333,
      "player": "柏潔",
      "type": "回球",
-     "speed": 17,
      "scale": 75.9,
-     "drag": 0.2027,
-     "errorPx": 1.43,
      "samples": [
       [
        22542,
@@ -36731,6 +37313,9 @@
        128
       ]
      ],
+     "speed": 17,
+     "errorPx": 1.43,
+     "drag": 0.2027,
      "speedMethod": "drag-fit"
     }
    ],
@@ -37297,10 +37882,18 @@
     ]
    ],
    "headline": "長發遭搶攻",
-   "check": true,
-   "cutFrame": 3865,
-   "reason": "柏潔向右伸拍失去平衡，未能把球送過網。暫記志弘施壓，無法確認是否延續本局計分。",
-   "keyShot": 2
+   "check": false,
+   "cutFrame": 3903,
+   "reason": "人工複核確認志弘的有效進攻，B 隊得分。",
+   "keyShot": 2,
+   "reviewed": true,
+   "scoreCall": {
+    "time": 744,
+    "before": [
+     19,
+     19
+    ]
+   }
   },
   {
    "start": 768.5,
@@ -37308,17 +37901,14 @@
    "server": "強哥",
    "player": "Ethan",
    "kind": "有效進攻",
-   "winner": "",
+   "winner": "A",
    "note": "雙方交換高球後，Ethan 躍起下壓，左方未再回球。",
    "shots": [
     {
      "time": 768.5,
      "player": "強哥",
      "type": "發球",
-     "speed": 27,
      "scale": 84.5,
-     "drag": 0.2116,
-     "errorPx": 2.32,
      "samples": [
       [
        23056,
@@ -37366,16 +37956,16 @@
        182
       ]
      ],
+     "speed": 27,
+     "errorPx": 2.32,
+     "drag": 0.2116,
      "speedMethod": "drag-fit"
     },
     {
      "time": 769.4,
      "player": "柏潔",
      "type": "回球",
-     "speed": 68,
      "scale": 74.5,
-     "drag": 0.218,
-     "errorPx": 1.33,
      "samples": [
       [
        23083,
@@ -37423,16 +38013,16 @@
        118
       ]
      ],
+     "speed": 68,
+     "errorPx": 1.33,
+     "drag": 0.218,
      "speedMethod": "drag-fit"
     },
     {
      "time": 770.4,
      "player": "志弘",
      "type": "回球",
-     "speed": 130,
      "scale": 75.2,
-     "drag": 0.2432,
-     "errorPx": 0.78,
      "samples": [
       [
        23113,
@@ -37485,16 +38075,16 @@
        60
       ]
      ],
+     "speed": 130,
+     "errorPx": 0.78,
+     "drag": 0.2432,
      "speedMethod": "drag-fit"
     },
     {
      "time": 771.3,
      "player": "Ethan",
      "type": "回球",
-     "speed": 55,
      "scale": 86.6,
-     "drag": 0.2025,
-     "errorPx": 0.69,
      "samples": [
       [
        23140,
@@ -37517,17 +38107,17 @@
        12
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 55,
+     "errorPx": 0.69,
+     "drag": 0.2025,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 772.89,
      "player": "強哥",
      "type": "殺球",
-     "speed": 112,
      "scale": 76.6,
-     "drag": 0.2104,
-     "errorPx": 0.66,
      "samples": [
       [
        23189,
@@ -37570,17 +38160,16 @@
        231
       ]
      ],
+     "speed": 112,
+     "errorPx": 0.66,
+     "drag": 0.2104,
      "speedMethod": "drag-fit"
     },
     {
      "time": 773.3333,
      "player": "Ethan",
      "type": "接殺",
-     "ms": 440,
-     "speed": 74,
      "scale": 85.2,
-     "drag": 0.1772,
-     "errorPx": 2.13,
      "samples": [
       [
        23201,
@@ -37623,16 +38212,17 @@
        91
       ]
      ],
+     "ms": 440,
+     "speed": 74,
+     "errorPx": 2.13,
+     "drag": 0.1772,
      "speedMethod": "drag-fit"
     },
     {
      "time": 774.7,
      "player": "強哥",
      "type": "回球",
-     "speed": 141,
      "scale": 90.2,
-     "drag": 0.1869,
-     "errorPx": 1.33,
      "samples": [
       [
        23242,
@@ -37685,16 +38275,16 @@
        22
       ]
      ],
+     "speed": 141,
+     "errorPx": 1.33,
+     "drag": 0.1869,
      "speedMethod": "drag-fit"
     },
     {
      "time": 775.933,
      "player": "柏潔",
      "type": "回球",
-     "speed": 193,
      "scale": 74.5,
-     "drag": 0.1972,
-     "errorPx": 1.31,
      "samples": [
       [
        23278,
@@ -37717,17 +38307,17 @@
        7
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 193,
+     "errorPx": 1.31,
+     "drag": 0.1972,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 777.4353,
      "player": "志弘",
      "type": "回球",
-     "speed": 118,
      "scale": 85.7,
-     "drag": 0.2422,
-     "errorPx": 0.79,
      "samples": [
       [
        23324,
@@ -37770,16 +38360,16 @@
        108
       ]
      ],
+     "speed": 118,
+     "errorPx": 0.79,
+     "drag": 0.2422,
      "speedMethod": "drag-fit"
     },
     {
      "time": 778.17,
      "player": "Ethan",
      "type": "殺球",
-     "speed": 158,
      "scale": 81.6,
-     "drag": 0.32,
-     "errorPx": 3.88,
      "samples": [
       [
        23346,
@@ -37827,8 +38417,11 @@
        232
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 158,
+     "errorPx": 3.88,
+     "drag": 0.32,
+     "speedMethod": "drag-fit"
     }
    ],
    "tracks": {
@@ -39789,10 +40382,11 @@
     ]
    ],
    "headline": "對抽後下壓",
-   "check": true,
-   "cutFrame": 3950,
-   "reason": "Ethan 接殺後已回到相持，最後搶高點打向左側，志弘轉身追球。暫記進攻，比分待核。",
-   "keyShot": 10
+   "check": false,
+   "cutFrame": 3988,
+   "reason": "人工複核確認Ethan的有效進攻，A 隊得分。",
+   "keyShot": 10,
+   "reviewed": true
   },
   {
    "start": 792.7,
@@ -39800,17 +40394,14 @@
    "server": "柏潔",
    "player": "強哥",
    "kind": "有效進攻",
-   "winner": "",
+   "winner": "B",
    "note": "柏潔回到網前，強哥提前截住，推向右側兩人之間。",
    "shots": [
     {
      "time": 792.7,
      "player": "柏潔",
      "type": "發球",
-     "speed": 31,
      "scale": 75.9,
-     "drag": 0.1973,
-     "errorPx": 0.85,
      "samples": [
       [
        23783,
@@ -39858,16 +40449,16 @@
        145
       ]
      ],
+     "speed": 31,
+     "errorPx": 0.85,
+     "drag": 0.1973,
      "speedMethod": "drag-fit"
     },
     {
      "time": 793.4,
      "player": "強哥",
      "type": "回球",
-     "speed": 21,
      "scale": 86.2,
-     "drag": 0.2132,
-     "errorPx": 2.52,
      "samples": [
       [
        23803,
@@ -39920,16 +40511,16 @@
        210
       ]
      ],
+     "speed": 21,
+     "errorPx": 2.52,
+     "drag": 0.2132,
      "speedMethod": "drag-fit"
     },
     {
      "time": 793.9667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 27,
      "scale": 77.3,
-     "drag": 0.1971,
-     "errorPx": 0.86,
      "samples": [
       [
        23820,
@@ -39982,16 +40573,16 @@
        141
       ]
      ],
+     "speed": 27,
+     "errorPx": 0.86,
+     "drag": 0.1971,
      "speedMethod": "drag-fit"
     },
     {
      "time": 794.9667,
      "player": "強哥",
      "type": "回球",
-     "speed": 24,
      "scale": 71.6,
-     "drag": 0.1992,
-     "errorPx": 1.29,
      "samples": [
       [
        23850,
@@ -40039,6 +40630,9 @@
        181
       ]
      ],
+     "speed": 24,
+     "errorPx": 1.29,
+     "drag": 0.1992,
      "speedMethod": "drag-fit"
     }
    ],
@@ -41025,28 +41619,26 @@
     ]
    ],
    "headline": "搶網推空檔",
-   "check": true,
-   "cutFrame": 4262,
-   "reason": "強哥在高點改變方向，右側未形成下一拍。暫記前場搶攻，無法確認本局比分。",
-   "keyShot": 4
+   "check": false,
+   "cutFrame": 4300,
+   "reason": "人工複核確認強哥的有效進攻，B 隊得分。",
+   "keyShot": 4,
+   "reviewed": true
   },
   {
    "start": 804.5333,
    "end": 808.5,
    "server": "志弘",
-   "player": "",
-   "kind": "末拍待核",
-   "winner": "",
-   "note": "志弘下壓，Ethan 追出畫面右側，無下一球可供核對。",
+   "player": "志弘",
+   "kind": "有效進攻",
+   "winner": "B",
+   "note": "志弘下壓，Ethan 追出右側畫面未能救回，強哥與志弘拿下最後一分。",
    "shots": [
     {
      "time": 804.5333,
      "player": "志弘",
      "type": "發球",
-     "speed": 34,
      "scale": 78.8,
-     "drag": 0.198,
-     "errorPx": 0.53,
      "samples": [
       [
        24137,
@@ -41094,16 +41686,16 @@
        160
       ]
      ],
+     "speed": 34,
+     "errorPx": 0.53,
+     "drag": 0.198,
      "speedMethod": "drag-fit"
     },
     {
      "time": 805.4,
      "player": "Ethan",
      "type": "回球",
-     "speed": 71,
      "scale": 84.5,
-     "drag": 0.1902,
-     "errorPx": 0.38,
      "samples": [
       [
        24163,
@@ -41156,16 +41748,16 @@
        151
       ]
      ],
+     "speed": 71,
+     "errorPx": 0.38,
+     "drag": 0.1902,
      "speedMethod": "drag-fit"
     },
     {
      "time": 805.9603,
      "player": "強哥",
      "type": "回球",
-     "speed": 140,
      "scale": 84.5,
-     "drag": 0.2455,
-     "errorPx": 2.14,
      "samples": [
       [
        24179,
@@ -41218,16 +41810,16 @@
        24
       ]
      ],
+     "speed": 140,
+     "errorPx": 2.14,
+     "drag": 0.2455,
      "speedMethod": "drag-fit"
     },
     {
      "time": 806.9667,
      "player": "柏潔",
      "type": "回球",
-     "speed": 129,
      "scale": 80,
-     "drag": 0.2047,
-     "errorPx": 0.6,
      "samples": [
       [
        24210,
@@ -41250,17 +41842,17 @@
        94
       ]
      ],
-     "speedMethod": "drag-fit",
-     "review": "取樣、角度或觸球點敏感，請複核"
+     "review": "取樣、角度或觸球點敏感，請複核",
+     "speed": 129,
+     "errorPx": 0.6,
+     "drag": 0.2047,
+     "speedMethod": "drag-fit"
     },
     {
      "time": 807.7,
      "player": "志弘",
      "type": "殺球",
-     "speed": 123,
      "scale": 71.6,
-     "drag": 0.2124,
-     "errorPx": 1.85,
      "samples": [
       [
        24232,
@@ -41313,6 +41905,9 @@
        195
       ]
      ],
+     "speed": 123,
+     "errorPx": 1.85,
+     "drag": 0.2124,
      "speedMethod": "drag-fit"
     }
    ],
@@ -42053,16 +42648,19 @@
      0.54815
     ]
    ],
-   "headline": "末球落點待核",
-   "check": true,
-   "cutFrame": 4356,
-   "reason": "球在畫面邊緣落下，界線與是否觸拍不明。隨後四人離開場地，不據此推定得分或失誤。",
-   "keyShot": null
+   "headline": "末拍下壓",
+   "check": false,
+   "cutFrame": 4394,
+   "reason": "人工複核確認志弘的有效進攻，B 隊得分。",
+   "keyShot": 5,
+   "reviewed": true
   }
  ],
- "review": "單機位側拍，依可見落點及下一回合發球權推估得分。第 38–41 回合未計分。每回合僅記一項事件，受迫回球歸入造成壓力的進攻或反擊。非受迫性失誤與主動失誤皆為暫判，末拍待核不歸責。影格自 0 起，原片重採樣至 30 fps。",
+ "review": "第 1 球從原片 03:34 起算。第 6 球後逐球累計 3–3，第 7 球發球前依現場報分校準為 4–2。校準只影響比分，不更動得分方及個人事件。10:02 核對為 15–13，12:24 為 19 平，終場 20–22。",
  "method": "球場線與擊球深度校正，取離拍後 4–10 格球心，扣除垂直加速度近似項後擬合二次阻力曲線。單機位僅推估影像平面離拍初速，未校正景深。接殺間隔包含球飛行及回拍時間，非生理反應。",
  "workflow": "RALLY LAB 2.0",
  "sampleWidth": 960,
- "sampleHeight": 540
+ "sampleHeight": 540,
+ "game": 3,
+ "mediaVersion": "42r1"
 }

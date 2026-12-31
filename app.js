@@ -45,6 +45,9 @@ function save(data,file,erase=false){
   })
 }
 function score(rows){
+  return rallyScore(rows).join(' – ')
+}
+function rallyWins(rows){
   return ['A','B'].map(team=>rows.filter(r=>r.winner===team).length).join(' – ')
 }
 async function loadLibrary(){

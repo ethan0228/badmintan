@@ -89,6 +89,14 @@ def finish(src, info, draft, out, no_video):
             record_render(stage)
         stage.rename(out)
     hits = [h for r in data['rows'] for h in r['shots']]
+    rows = data['rows']
+    calls = sum(r.get('scoreCall') is not None for r in rows)
+    shift = sum(r.get('scoreCorrection', 0) for r in rows)
+    a = sum(r.get('winner') == 'A' for r in rows) + shift
+    b = sum(r.get('winner') == 'B' for r in rows) - shift
+    print(f'現場報分核對 {calls} 處，比分 {a}–{b}，得分待確認 {len(rows)-a-b} 球。')
+    if not calls:
+        print('未提供可核對的現場報分。請在 review 記錄原因與其他比分依據。')
     print('，'.join(f"{kind} {sum(r['kind']==kind for r in data['rows'])}" for kind in EVENTS)
           + f"（其中 {sum(r['check'] for r in data['rows'])} 回合待複核）")
     print(f"{len(data['rows'])} 回合，{len(hits)} 拍，{sum('speed' in h for h in hits)} 拍有估速，"

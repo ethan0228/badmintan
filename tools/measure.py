@@ -80,19 +80,23 @@ def check_event(row, names, i):
     shots, winner = row['shots'], row.get('winner')
     if kind not in EVENTS or not isinstance(row.get('reason'), str) or not row['reason'].strip():
         raise ValueError(f'回合 {i} 請逐球分類並記錄判讀依據')
+    reviewed = row.get('reviewed') is True
     if type(row.get('check')) is not bool or (not row['check'] and
-            (kind in ('非受迫性失誤', '主動失誤', '末拍待核') or not winner)):
+            (kind == '末拍待核' or not winner or
+             (kind in ('非受迫性失誤', '主動失誤') and not reviewed))):
         raise ValueError(f'回合 {i} 請核對待複核標記')
     if kind == '末拍待核':
         if player != '' or key is not None:
             raise ValueError(f'回合 {i} 末拍待核不能歸責')
         return
-    if (type(key) is not int or not 1 <= key <= len(shots)
-            or player not in names or shots[key-1]['player'] != player):
+    # A human may identify an off-camera player without a measurable contact.
+    unseen = reviewed and key is None and kind != '發球失誤'
+    if player not in names or (not unseen and
+            (type(key) is not int or not 1 <= key <= len(shots) or shots[key-1]['player'] != player)):
         raise ValueError(f'回合 {i} 關鍵拍序與球員不符')
     if kind == '發球失誤' and (key != 1 or len(shots) != 1):
         raise ValueError(f'回合 {i} 發球失誤須確認未形成來回')
-    if kind in ('非受迫性失誤', '主動失誤') and (key == 1 or key != len(shots)):
+    if not unseen and kind in ('非受迫性失誤', '主動失誤') and (key == 1 or key != len(shots)):
         raise ValueError(f'回合 {i} 請核對失誤末拍')
     team = 'A' if names.index(player) < 2 else 'B'
     if winner and (team == winner) != (kind in ('有效進攻', '防守反擊')):
@@ -109,6 +113,7 @@ def analyze(data, height):
     data.pop('speedCalibration', None)
     data['complete'] = data.get('complete') is True and all(r.get('winner') for r in data['rows'])
     total = 0
+    points = [0, 0]
     for i, row in enumerate(data['rows'], 1):
         shots = row.get('shots', [])
         if not (shots and shots[0]['type'] == '發球' and shots[0]['player'] == row.get('server')
@@ -117,6 +122,18 @@ def analyze(data, height):
         if not (row.get('headline') and row.get('note') and row.get('kind')):
             raise ValueError(f'回合 {i} 缺少分類、標題或戰術字幕')
         check_event(row, names, i)
+        call = row.get('scoreCall')
+        shift = row.get('scoreCorrection', 0)
+        if call is not None and not isinstance(call, dict):
+            raise ValueError(f'回合 {i} 現場報分格式錯誤')
+        if type(shift) is not int or abs(shift) > 1 or (shift and not call):
+            raise ValueError(f'回合 {i} 比分校準缺少報分或超出一分')
+        points[0] += shift
+        points[1] -= shift
+        if min(points) < 0 or (call is not None and call.get('before') != points):
+            raise ValueError(f'回合 {i} 發球前累計 {points} 與現場報分不符，請回看原片')
+        if row.get('winner'):
+            points['AB'.index(row['winner'])] += 1
         if not (row.get('ball') and any(row.get('tracks', {}).values())) and not row.get('trackingReview'):
             raise ValueError(f'回合 {i} 需補球路和腳下軌跡，無法辨識時填 trackingReview 說明')
         row['cutFrame'] = total

@@ -21,8 +21,8 @@ function toReviewData(data,number,local){
     const pos=local?a:r.cutFrame
     if(!local && (data.fps!==30||pos!==cut||hi<=lo))throw Error('剪輯時間與分析不符')
     cut+=hi-lo
-    const score=[...scoreboard],w='AB'.indexOf(r.winner||'?')
-    if(w>=0)scoreboard[w]++
+    const score=advanceScore([...scoreboard],r,false),w='AB'.indexOf(r.winner||'?')
+    advanceScore(scoreboard,r)
     const hits=(r.shots||[]).map(h=>{
       if(!codes.has(h.type)){
         const code='X'+codes.size
@@ -62,7 +62,7 @@ function toReviewData(data,number,local){
     })
     const left=medians.findIndex(x=>x<.5)
     return {id:i,g:number,n:i+1,a,b,lo,hi,pos,s:key(r.server),p:key(r.player),w,k,score,
-      post:[...scoreboard],title:escapeText(r.headline||r.kind),note:escapeText(r.note),
+      calibrated:!!r.scoreCorrection,post:[...scoreboard],title:escapeText(r.headline||r.kind),note:escapeText(r.note),
       reason:escapeText(r.reason),keyShot:r.keyShot,
       reviewed:r.reviewed===true,check:!!(r.check||(!r.reviewed&&r.trackingReview)||w<0),hits,paths,ball,fx,left:left<0?null:left<2?0:1}
   })

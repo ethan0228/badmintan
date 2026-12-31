@@ -44,20 +44,22 @@ function mountMatch(D,refresh=false){
   const exportJSON={...source}
   for(const k of ['id','previousAnalysis'])delete exportJSON[k]
   if(unknown)exportJSON.complete=false
-  if(rows.some(r=>r.reviewed)){
-    exportJSON.review='已套用人工複核。待計分 '+unknown+' 球。影片字幕和個人評語保留原始判讀。'
-  }
+  const reviewStatus=rows.some(r=>r.reviewed)?'已套用人工複核。待計分 '+unknown+' 球。':''
   const raw=(local||rows.some(r=>r.reviewed))?URL.createObjectURL(new Blob([JSON.stringify(exportJSON)],{type:'application/json'})):source.id+'/RallyLab.json'
   link(actions,'分析 JSON ↓',raw,'RallyLab.json')
   if(local)link(actions,'編輯與匯出','index.html?match='+source.id+'&edit=1')
-  else for(const mode of ['LIVE','LAB'])link(actions,mode+' ↓',source.id+'/'+mode+'.mp4',mode+'.mp4')
-  link(actions,'逐球 CSV ↓',rallyCSV([['回合','原片開始秒','原片結束秒','發球','得分方','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核'],
-    ...source.rows.map((r,i)=>[i+1,r.start,r.end,r.server,r.winner,rows[i].post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,rows[i].check?'是':'否'])]),'Rallies.csv')
+  else for(const mode of ['LIVE','LAB'])link(actions,mode+' ↓',publicAsset(source,mode+'.mp4'),mode+'.mp4')
+  link(actions,'逐球 CSV ↓',rallyCSV([['回合','原片開始秒','原片結束秒','發球','得分方','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核','發球前比分','報分原片秒','現場報分（A–B）','校準（A 增減）'],
+    ...source.rows.map((r,i)=>[i+1,r.start,r.end,r.server,r.winner,rows[i].post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,rows[i].check?'是':'否',rows[i].score.join('–'),r.scoreCall?.time??'',r.scoreCall?.before.join('–')??'',r.scoreCorrection??''])]),'Rallies.csv')
   $('telemetry').querySelector('a[download]').href=local?rallyCSV([
     ['回合','拍序','球員','球種','估速 km/h','接殺 ms','原片秒','取樣格數','備註'],
     ...source.rows.flatMap((r,i)=>(r.shots||[]).map((h,j)=>
-      [i+1,j+1,h.player,h.type,h.speed,h.ms,h.time,h.samples?.length,h.review]))]):source.id+'/Shots.csv'
-  $('series').querySelector('p').textContent=[exportJSON.review,unknown?'陰影為待確認得分，不累加到任一隊。':''].filter(Boolean).join(' ')
+      [i+1,j+1,h.player,h.type,h.speed,h.ms,h.time,h.samples?.length,h.review]))]):publicAsset(source,'Shots.csv')
+  const calls=source.rows.filter(r=>r.scoreCall).length
+  const mismatch=source.rows.findIndex((r,i)=>r.scoreCall&&r.scoreCall.before.some((v,j)=>v!==rows[i].score[j]))
+  const audit=mismatch>=0?'第 '+(mismatch+1)+' 球前的累計與原片報分不符，請核對。':calls?'已核對 '+calls+' 處現場報分。':''
+  const original=calls&&exportJSON.review?'製片時紀錄　'+exportJSON.review:exportJSON.review
+  $('series').querySelector('p').textContent=[audit,original,reviewStatus,unknown?'陰影為待確認得分，不累加到任一隊。':''].filter(Boolean).join(' ')
   if(refresh)return
   const quick=$('quick')
   quick.querySelectorAll('button').forEach(b=>b.remove())

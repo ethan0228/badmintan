@@ -205,7 +205,7 @@ function analytics(){
     }
   }
   const trend=panel(match.complete?'逐球比分 · 已確認':'逐球比分 · 推估')
-  const done=match.rows.filter(r=>r.winner)
+  const done=match.rows.filter(r=>r.winner||r.scoreCorrection)
   const graph=element(trend,'canvas')
   graph.width=900;graph.height=200
   const c=graph.getContext('2d')
@@ -213,11 +213,11 @@ function analytics(){
   for(const [i,k] of ['A','B'].entries()){
     c.strokeStyle=colors[i*2];c.lineWidth=4;c.beginPath();c.moveTo(10,185)
     let n=0
-    done.forEach((r,j)=>{if(r.winner===k)n++;c.lineTo(10+880*(j+1)/done.length,185-170*n/max)})
+    done.forEach((r,j)=>{n+=(i?-1:1)*(r.scoreCorrection||0);if(r.winner===k)n++;c.lineTo(10+880*(j+1)/done.length,185-170*n/max)})
     c.stroke()
   }
   graph.onclick=e=>{const row=done[Math.round((e.offsetX/graph.clientWidth*900-10)/880*done.length)-1];if(row)playRow(row)}
-  element(trend,'p','青色 A 隊　橘色 B 隊　·　點圖回看　·　長回合 ≥ 6 秒　'+score(done.filter(r=>r.end-r.start>=6)))
+  element(trend,'p','青色 A 隊　橘色 B 隊　·　點圖回看　·　長回合 ≥ 6 秒　'+rallyWins(done.filter(r=>r.end-r.start>=6)))
   paint()
   if(!match.players)return
   const board=panel('四人表現')

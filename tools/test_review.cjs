@@ -4,32 +4,42 @@ const path=require('node:path')
 const vm=require('node:vm')
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8')
 const context={}
-vm.runInNewContext(read('history.js')+'\n'+read('review-data.js'),context)
+vm.runInNewContext(read('analysis.js')+'\n'+read('history.js')+'\n'+read('review-data.js'),context)
 const {toReviewData,reviewProfiles}=context
 const validate=require('../analysis.js')
 const third=validate(JSON.parse(read('IMG_0005/RallyLab.json')),Infinity,'IMG_0005')
 const game=toReviewData(third,3,false)
 const hits=game.rows.flatMap(r=>r.hits)
-assert.equal(game.rows.length,41)
-assert.equal(game.rows.at(-1).post.join('-'),'17-20')
-assert.equal(game.rows.filter(r=>r.w<0).length,4)
-for(const [k,count] of Object.entries({A:17,D:3,S:4,U:8,O:4,R:5})){
+assert.equal(game.rows.length,42)
+assert.equal(game.rows.at(-1).post.join('-'),'20-22')
+assert.equal(game.rows.filter(r=>r.w<0).length,0)
+for(const [k,count] of Object.entries({A:17,D:2,S:4,U:10,O:9,R:0})){
   const events=game.rows.filter(r=>r.k===k)
   assert.equal(events.length,count,k)
   for(const r of events){
     assert.ok(r.reason)
-    if('UOR'.includes(k)||r.w<0)assert.ok(r.check)
+    if('UOR'.includes(k)||r.w<0)assert.ok(r.check||r.reviewed)
     if(k==='R'){
       assert.equal(r.p,'-')
       assert.equal(r.keyShot,null)
-    }else assert.equal(r.hits[r.keyShot-1].p,r.p)
+    }else if(r.keyShot==null)assert.ok(r.reviewed&&[2,36].includes(r.n))
+    else assert.equal(r.hits[r.keyShot-1].p,r.p)
   }
 }
-assert.equal(hits.length,157)
+assert.equal(hits.length,160)
 assert.equal(hits.filter(h=>h.ms).length,11)
 assert.equal(hits.filter(h=>h.review).length,31)
 assert.equal(hits.filter(h=>h.k==='F').length,20)
 assert.equal(Object.keys(reviewProfiles(game)).length,4)
+assert.equal(game.rows.filter(r=>r.reviewed).length,25)
+assert.equal(game.rows.filter(r=>r.check).length,1)
+assert.equal(game.rows[0].post.join('-'),'1-0')
+assert.equal(game.rows[5].post.join('-'),'3-3')
+assert.equal(game.rows[6].score.join('-'),'4-2')
+for(const [i,r] of third.rows.entries()){
+  if(r.scoreCall)assert.equal(game.rows[i].score.join('-'),r.scoreCall.before.join('-'))
+}
+assert.equal(game.rows.slice(-5).map(r=>r.post.join('-')).join('/'),'19-19/19-20/20-20/20-21/20-22')
 const csv=read('IMG_0005/Shots.csv').trim().split('\n').slice(1)
 for(const h of hits){
   const r=game.rows[h.i]
@@ -59,4 +69,4 @@ delete old.rows[0].reason
 old.rows[0].kind='未分類'
 const saved=toReviewData(validate(old,Infinity,'1'),1,true)
 assert.equal(saved.cats[saved.rows[0].k],'未分類')
-console.log('PASS · 第三場逐拍時間、未計分回合、本機原片時間、模擬第四場與缺值處理')
+console.log('PASS · 第三場逐拍時間、現場報分與已複核事件、本機原片時間、模擬第四場與缺值處理')

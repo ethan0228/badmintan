@@ -8,19 +8,19 @@ const source=file=>fs.readFileSync(path.join(root,file),'utf8')
 const context={
   third:{...JSON.parse(source('IMG_0005/RallyLab.json')),id:'IMG_0005',gameNumber:3}
 }
-vm.runInNewContext(source('history.js')+'\n'+source('dashboard.js')+
+vm.runInNewContext(source('analysis.js')+'\n'+source('history.js')+'\n'+source('dashboard.js')+
   '\nthis.games=overviewData([...classicGames(),third])',context)
 const games=Array.from(context.games)
 const rows=games.flatMap(g=>g.rows)
 const shots=rows.flatMap(r=>r.shots)
-assert.deepEqual(games.map(g=>g.rows.length),[37,41,41])
-assert.deepEqual(games.map(g=>g.rows.flatMap(r=>r.shots).length),[125,146,157])
-assert.deepEqual(games.map(g=>g.rows.at(-1).post.join('-')),['16-21','20-22','17-20'])
-assert.deepEqual(games.map(g=>g.final?.join('-')),['16-21','20-22',undefined])
-assert.equal(rows.filter(r=>!r.winner).length,4)
+assert.deepEqual(games.map(g=>g.rows.length),[37,41,42])
+assert.deepEqual(games.map(g=>g.rows.flatMap(r=>r.shots).length),[125,146,160])
+assert.deepEqual(games.map(g=>g.rows.at(-1).post.join('-')),['16-21','20-22','20-22'])
+assert.deepEqual(games.map(g=>g.final?.join('-')),['16-21','20-22','20-22'])
+assert.equal(rows.filter(r=>!r.winner).length,0)
 assert.equal(shots.filter(h=>h.type==='殺球').length,44)
 assert.equal(shots.filter(h=>h.ms).length,20)
-assert.equal(shots.filter(h=>h.initial).length,428)
+assert.equal(shots.filter(h=>h.initial).length,431)
 const fastest=shots.sort((a,b)=>b.initial-a.initial)[0]
 assert.equal(fastest.initial,228)
 assert.ok(fastest.review)
@@ -34,4 +34,4 @@ for(const [file,group] of [['Shots.csv',games.slice(0,2)],['IMG_0005/Shots.csv',
     assert.ok(entry,'未對應到成片時間 '+cut+' '+h.player)
   }
 }
-console.log('三場比分、428 拍、殺球與接殺統計及成片時間皆通過檢查。')
+console.log('三場比分、431 拍、殺球與接殺統計及成片時間皆通過檢查。')

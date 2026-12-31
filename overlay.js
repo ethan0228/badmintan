@@ -52,15 +52,21 @@ function rallyOverlay(c,data,r,time,mode,on,height=540){
     box(22,18,190,81,ink,4)
     label('G'+game,31,33,12,lime,26,800,true)
     label('RALLY  '+String(index+1).padStart(2,'0'),60,33,10)
-    label(data.complete?'比分':'推估比分',162,33,10,'#b2c3d8',46)
-    const ended=data.rows.filter(q=>q.end<=time)
+    const final=data.complete&&r&&index===data.rows.length-1&&time>=Math.max(r.end-.55,(r.shots?.at(-1)?.time??r.start)+.2)
+    const advance=typeof module!=='undefined'?require('./analysis.js').advanceScore:advanceScore
+    const points=[0,0]
+    for(const row of data.rows){
+      if(row.start>time)break
+      advance(points,row,row.end<=time||final)
+    }
+    label(final?'終場':r?.scoreCorrection?'報分校準':data.complete?'比分':'推估比分',162,33,10,'#b2c3d8',46)
     for(const i of [0,1]){
       const y=39+i*30,col=palette[i*2]
       box(22,y,4,29,col);box(26,y,142,29,'#112237')
       label((teams[i]||'AB'[i]).replace('＋','  /  '),36,y+21,16,white,110)
-      if(r?.server&&side(r.server)===i)circle(156,y+15,2,2,lime,4)
+      if(!final&&r?.server&&side(r.server)===i)circle(156,y+15,2,2,lime,4)
       c.save();c.translate(170,y);c.transform(1,0,-.19,1,0,0);box(0,0,42,29,col);c.restore()
-      label(ended.filter(q=>q.winner==='AB'[i]).length,180,y+22,21,ink,26,900,true)
+      label(points[i],180,y+22,21,ink,26,900,true)
     }
   }
   if(!r){c.restore();return}

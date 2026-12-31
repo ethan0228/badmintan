@@ -4,7 +4,7 @@ if(extra)mountMatch(D)
 else refreshClassic(D)
 const {rows:R,names:N,colors:C,cats:K}=D,$=id=>document.getElementById(id),v=$('v'),players=[...'EBGT'],team=p=>'EB'.includes(p)?0:1,tn=extra?[D.source.teamA,D.source.teamB].map(escapeText):['Ethan／柏潔','強哥／志弘'],clk=x=>[Math.floor(x/60),Math.floor(x%60)].map(n=>String(n).padStart(2,'0')).join(':'),len=r=>(r.b-r.a)/30,at=r=>r.pos/30,finish=r=>(r.pos+r.hi-r.lo)/30,score=r=>r.post.join(' – '),sum=(rows,f)=>rows.reduce((s,r)=>s+ +f(r),0),pct=(a,b)=>b?Math.round(a*100/b)+'%':'—',num=n=>String(n).padStart(2,'0'),dot=p=>'<span style="color:'+C[p]+'"><i class="dot"></i>'+N[p]+'</span>';
 const drawFX=D.local?mountLocalFX(D,v):null
-const media=mode=>!extra?(mode?'02_Rally_Lab.mp4':'01_Rally_Live.mp4'):D.local?D.video:D.source.id+'/'+(mode?'LAB':'LIVE')+'.mp4'
+const media=mode=>!extra?(mode?'02_Rally_Lab.mp4':'01_Rally_Live.mp4'):D.local?D.video:publicAsset(D.source,(mode?'LAB':'LIVE')+'.mp4')
 const label=g=>D.local?'本機':'G'+g
 const fullLabel=g=>D.local?'本機場次':'第 '+g+' 場'
 const speedText=s=>s.v??(s.average?s.average+' 均速':'—')
@@ -173,7 +173,7 @@ const editor=mountRulingEditor(D,()=>{
 function focusRow(i){if(i==cur)return;cur=i;let r=R[i];editor.show(r);$('clipInfo').hidden=true;hitButtons(r);mark();$('tag').textContent=' ／ '+fullLabel(r.g)+' · '+num(r.n);
 $('cue').innerHTML='<div class="between"><h3>'+label(r.g)+'　'+num(r.n)+'　'+r.title+'</h3><div class="tags"><span class="pill">'+(r.p==='-'?'':N[r.p]+' · ')+K[r.k]+'</span>'+(r.check?'<span class="warn small">待複核</span>':'')+'</div></div><p>'+(r.reviewed?'原觀察 · ':'')+r.note+'</p>'+
 (r.reason?'<p class="small"><b>判讀依據'+(r.keyShot?' · 第 '+r.keyShot+' 拍':'')+'</b>　'+r.reason+'</p>':'')+
-'<div class="hint">原片 '+clk(r.a/30)+'　·　'+len(r).toFixed(1)+' 秒　·　'+N[r.s]+' 發球　·　<span class="'+(r.w<0?'warn':r.w?'b':'a')+'">'+ (r.w<0?'得分待確認':tn[r.w]+' 得分')+'</span>　'+r.score.join('–')+' → '+score(r)+(!extra&&r.id===58?'　·　暫停後依報分校準':'')+'</div>';plot();pointer()}
+'<div class="hint">原片 '+clk(r.a/30)+'　·　'+len(r).toFixed(1)+' 秒　·　'+N[r.s]+' 發球　·　<span class="'+(r.w<0?'warn':r.w?'b':'a')+'">'+ (r.w<0?'得分待確認':tn[r.w]+' 得分')+'</span>　'+r.score.join('–')+' → '+score(r)+(r.calibrated?'　·　發球前依現場報分校準':!extra&&r.id===58?'　·　暫停後依報分校準':'')+'</div>';plot();pointer()}
 function sync(){if(!seeking&&cur>=0){let t=v.currentTime;watchClip(t);if(editor.active()&&!loop&&!v.paused&&t>=finish(R[cur])-.025&&t<finish(R[cur])+.25){
   v.pause();v.currentTime=Math.max(at(R[cur]),finish(R[cur])-.034);return
 }
@@ -199,8 +199,9 @@ for(let n=0;n<=limit;n+=5)z+=path('M30 '+Y(n)+'H576','#2a394e',1)+text(21,Y(n)+5
 for(let n=5;n<=a.length;n+=5)z+=text(X(n),222,n,'middle')
 for(const [i,r] of a.entries())if(r.w<0)z+='<rect x="'+X(i)+'" y="39" width="'+(X(i+1)-X(i))+'" height="159" fill="#ffb64420"/>'
 for(let j of [0,1]){
-let d='M30 198',color=j?'#ffb644':'#26ebd5';for(let [i,r] of a.entries()){if(!extra&&r.id===58)d+='M'+X(i)+' '+Y(r.score[j]);d+='H'+X(i+1)+'V'+Y(r.post[j]);if(r.w===j)z+=circle(X(i+1),Y(r.post[j]),3.1,color)}
+let d='M30 198',color=j?'#ffb644':'#26ebd5';for(let [i,r] of a.entries()){if(r.calibrated||(!extra&&r.id===58))d+='M'+X(i)+' '+Y(r.score[j]);d+='H'+X(i+1)+'V'+Y(r.post[j]);if(r.w===j)z+=circle(X(i+1),Y(r.post[j]),3.1,color)}
 z+=path(d,color,2.5)}
+for(const [i,r] of a.entries())if(r.calibrated)z+=path('M'+X(i)+' 40V198','#a2aebf',1.4)+text(X(i),33,'報分校準','middle')
 if(!extra&&g==2)z+=path('M'+X(21)+' 40V198','#a2aebf',1.4)+text(X(21)-6,33,'報分校準','end')
 return '<div><h3 style="margin-top:12px">'+fullLabel(g)+'　<span class="secondary">'+a.length+' 回合　'+score(a.at(-1))+'</span></h3><svg data-graph="'+g+'" class="plot" viewBox="0 0 600 235">'+z+'</svg></div>'}).join('')+'</div>';
 document.querySelectorAll('[data-graph]').forEach(el=>el.onclick=e=>{let g=el.dataset.graph,a=R.filter(r=>r.g==g);choose(g);go(a[Math.max(0,Math.min(a.length-1,Math.round((mouse(e).x-30)*a.length/546)-1))].id,true,true)})

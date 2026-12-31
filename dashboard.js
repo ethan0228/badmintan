@@ -29,14 +29,15 @@ function overviewData(input){
       link:g.classic?'archive.html#'+g.gameNumber:'?match='+encodeURIComponent(g.id)}
     const score=[0,0]
     game.rows=g.rows.map((r,j)=>{
-      if(r.winner)score[r.winner==='A'?0:1]++
-      const row={...r,game,n:j+1,post:r.post||[...score],duration:r.end-r.start,
+      const before=r.before||advanceScore([...score],r,false)
+      advanceScore(score,r)
+      const row={...r,game,n:j+1,before,post:g.classic?r.post:[...score],duration:r.end-r.start,
         offset:g.classic?r.offset:isPublic?(r.cutFrame-Math.round(r.start*g.fps))/g.fps:0}
       row.shots=(r.shots||[]).map((h,index)=>({...h,row,index:index+1,
         initial:h.speedMethod==='projected-segment'?null:h.speed}))
       return row
     })
-    game.final=g.final||(g.complete&&g.rows.length&&g.rows.every(r=>r.winner)?score:null)
+    game.final=(g.classic&&g.final)||(g.complete&&g.rows.length&&g.rows.every(r=>r.winner)?score:null)
     return game
   })
 }
@@ -246,8 +247,8 @@ function showDashboard(input){
     const head=box(section,'row')
     el(head,'h2','逐球回放與路徑')
     button(head,'回合 CSV ↓',()=>csv('RallyLab-Rallies',[
-      ['場次','回合','原片開始秒','原片結束秒','發球者','得分隊','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核'],
-      ...rows.map(r=>[r.game.label,r.n,r.start,r.end,r.server,r.winner,r.post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,needsReview(r)?'是':'否'])]))
+      ['場次','回合','原片開始秒','原片結束秒','發球者','得分隊','回合後比分','關鍵球員','分類','觀察','關鍵拍序','判讀依據','待複核','發球前比分','報分原片秒','現場報分（A–B）','校準（A 增減）'],
+      ...rows.map(r=>[r.game.label,r.n,r.start,r.end,r.server,r.winner,r.post.join('–'),r.player,r.kind,r.note,r.keyShot,r.reason,needsReview(r)?'是':'否',r.before.join('–'),r.scoreCall?.time??'',r.scoreCall?.before.join('–')??'',r.scoreCorrection??''])]))
     if(!rows.length){
       el(section,'p','尚無回合。');filterRallies=()=>{};return
     }
@@ -313,7 +314,7 @@ function showDashboard(input){
       const request=++token,g=row.game
       pause()
       const url=g.classic?(mode.value==='LIVE'?'01_Rally_Live.mp4':'02_Rally_Lab.mp4'):
-        g.isPublic?g.id+'/'+mode.value+'.mp4':'local:'+g.id
+        g.isPublic?publicAsset(g,mode.value+'.mp4'):'local:'+g.id
       const time=replayTime(row,t)
       const ready=()=>{
         if(token!==request)return
@@ -498,7 +499,7 @@ function showDashboard(input){
     const longs=rows.filter(long)
     for(const [label,value] of [
       ['實際回合',rows.length],['平均對打時間',rows.length?(rows.reduce((n,r)=>n+r.duration,0)/rows.length).toFixed(1)+' 秒':'—'],
-      ['長回合 ≥ 6 秒',longs.length],['長回合勝分 · A / B',score(longs)]]){
+      ['長回合 ≥ 6 秒',longs.length],['長回合勝分 · A / B',rallyWins(longs)]]){
       const stat=el(summary,'article')
       el(stat,'span',label);el(stat,'strong',value)
     }
@@ -534,6 +535,7 @@ function showDashboard(input){
         }
       },x=>{selectRally(a[Math.max(0,Math.min(a.length-1,Math.round((x-40)*a.length/540)-1))]);jump('rallyReview')})
       el(card,'p',game.id==='classic-2'?'第 21 球後保留現場報分校準，A 隊加 1 分，不計入球員事件。':
+        a.some(r=>r.scoreCorrection)?'圖中依現場報分校準比分，個人事件和發球得分率按逐球判讀統計。':
         a.some(r=>!r.winner)?'陰影為得分待確認的回合，暫不累加。':'點擊走勢回看該球。')
     }
   }

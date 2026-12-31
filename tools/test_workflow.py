@@ -59,6 +59,15 @@ class WorkflowTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     analyze(data, 540)
 
+    def test_score_calls(self):
+        row = self.data['rows'][0]
+        row.update(scoreCorrection=1)
+        with self.assertRaisesRegex(ValueError, '缺少報分'):
+            analyze(self.data, 540)
+        row.update(scoreCorrection=0, scoreCall=dict(before=[1, 0], time=0))
+        with self.assertRaisesRegex(ValueError, '現場報分不符'):
+            analyze(self.data, 540)
+
     def test_unseen_finish(self):
         self.data['rows'][0].update(kind='末拍待核', keyShot=None, player='', reason='末段出鏡')
         self.assertEqual(analyze(self.data, 540), 60)
@@ -67,9 +76,9 @@ class WorkflowTests(unittest.TestCase):
     def test_reference(self):
         original = json.loads(REFERENCE.read_text(encoding='utf8'))
         data = deepcopy(original)
-        self.assertEqual(analyze(data, 540), 4475)
+        self.assertEqual(analyze(data, 540), 4513)
         hits = [h for row in data['rows'] for h in row['shots']]
-        self.assertEqual(len(hits), 157)
+        self.assertEqual(len(hits), 160)
         self.assertEqual(sum(h['type']=='殺球' for h in hits), 20)
         self.assertEqual(sum('ms' in h for h in hits), 11)
         for a,b in zip(original['rows'],data['rows'],strict=True):

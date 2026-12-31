@@ -1,4 +1,18 @@
+// A called score may transfer a point before service. It never changes a rally winner.
+function advanceScore(points,row,includeWinner=true){
+  const shift=row.scoreCorrection??0
+  points[0]+=shift
+  points[1]-=shift
+  if(includeWinner&&row.winner)points[row.winner==='A'?0:1]++
+  return points
+}
+function rallyScore(rows){
+  return rows.reduce((points,row)=>advanceScore(points,row),[0,0])
+}
 const samplesOf=r=>[...(r.shots||[]).map(h=>h.time),...(r.ball||[]).map(p=>p[0]),...Object.values(r.tracks||{}).flat().map(p=>p[0])]
+function publicAsset(game,file){
+  return game.id+'/'+file+(game.mediaVersion?'?v='+encodeURIComponent(game.mediaVersion):'')
+}
 function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防守反擊','發球失誤','非受迫性失誤','主動失誤','末拍待核']){
   const check=(ok,msg)=>{if(!ok) throw Error(msg)}
   const text=x=>typeof x==='string'&&x.trim()
@@ -14,6 +28,10 @@ function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防�
   for(const [i,r] of d.rows.entries()){
     const valid=(ok,label)=>check(ok,'第 '+(i+1)+' 回合 '+label)
     valid(Number.isFinite(r.start)&&Number.isFinite(r.end)&&r.start>=last&&r.end>r.start&&r.end<=duration,'時間重疊、順序錯誤或超過片長')
+    const call=r.scoreCall
+    if(call!=null)valid(dict(call)&&Number.isFinite(call.time)&&call.time>=last&&call.time<=r.start&&
+      Array.isArray(call.before)&&call.before.length===2&&call.before.every(x=>Number.isSafeInteger(x)&&x>=0),'現場報分格式或時間無效')
+    if(r.scoreCorrection!=null)valid(call&&Number.isSafeInteger(r.scoreCorrection)&&Math.abs(r.scoreCorrection)<=1,'比分校準須有現場報分依據')
     last=r.end
     r.winner??='';r.kind??='未分類';r.note??=''
     valid(['','A','B'].includes(r.winner)&&kinds.includes(r.kind)&&typeof r.note==='string','分類、筆記或得分方無效')
@@ -29,4 +47,4 @@ function validateAnalysis(d,duration,id,kinds=['未分類','有效進攻','防�
   }
   return {...d,id,complete:d.complete===true&&d.rows.every(r=>r.winner),fps:d.fps||30,teamA:manual?d.teamA:p.slice(0,2).join('＋'),teamB:manual?d.teamB:p.slice(2).join('＋')}
 }
-if(typeof module!=='undefined')module.exports=validateAnalysis
+if(typeof module!=='undefined')module.exports=Object.assign(validateAnalysis,{advanceScore,rallyScore})

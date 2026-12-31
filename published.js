@@ -53,9 +53,13 @@ async function showOverview(local){
   })
   const remaining=new Set(local)
   for(const game of await publicGames){
-    const copy=local.find(m=>m.date===game.date && m.title===game.title &&
-      m.rows[0]?.start===game.rows[0].start)
-    if(copy)remaining.delete(copy)
+    // A corrected release can add an opening rally. Match old imports by their cut times.
+    const cuts=new Set(game.rows.map(r=>r.start+':'+r.end))
+    const copies=local.filter(m=>m.date===game.date && m.title===game.title && m.rows.length &&
+      (m.rows[0].start===game.rows[0].start ||
+       (m.rows.length===game.rows.length-1&&m.rows.every(r=>cuts.has(r.start+':'+r.end)))))
+    for(const item of copies)remaining.delete(item)
+    const copy=copies.find(m=>m.rows[0].start===game.rows[0].start)
     // A saved import may predate the published rally rulings. Leave it intact in the library.
     const older=copy&&game.rows.every(r=>r.reason)&&!copy.rows.some(r=>r.reason)
     games.push(copy&&!older&&!game.rows.some(r=>r.reviewed) ? {...copy,gameNumber:game.gameNumber} : game)

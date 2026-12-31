@@ -7,7 +7,7 @@ const http=require('node:http')
 const {companion,port,origin,publish}=require('./mac-publisher.cjs')
 const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')
 const ledger='repos/ethan0228/badmintan/contents/public-rulings.json'
-const change={id:'IMG_0005:9',base:'',value:{start:357.7333,end:361.4333,player:3,kind:'主動失誤',winner:'A'}}
+const change={id:'IMG_0005:10',base:'',value:{start:357.7333,end:361.4333,player:3,kind:'主動失誤',winner:'A'}}
 let approved=false,browserKey='',writes=0,auth='ethan0228',state={version:1,calls:{}}
 const api=async (url,body)=>{
   if(url==='user')return {login:auth}
