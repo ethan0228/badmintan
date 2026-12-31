@@ -126,6 +126,55 @@
       "kind": "非受迫性失誤",
       "player": 0,
       "winner": "B"
+    },
+    "IMG_0005:35": {
+      "start": 707.9667,
+      "end": 710.5667,
+      "kind": "非受迫性失誤",
+      "player": 0,
+      "winner": "B"
+    },
+    "IMG_0005:36": {
+      "start": 719.7,
+      "end": 722.0667,
+      "kind": "非受迫性失誤",
+      "player": 3,
+      "winner": "A"
+    },
+    "IMG_0005:37": {
+      "start": 733.3,
+      "end": 738.2667,
+      "kind": "主動失誤",
+      "player": 3,
+      "winner": "A"
+    },
+    "IMG_0005:38": {
+      "start": 749.4333,
+      "end": 752.2667,
+      "kind": "有效進攻",
+      "player": 3,
+      "winner": "B"
+    },
+    "IMG_0005:39": {
+      "start": 768.5,
+      "end": 778.9,
+      "kind": "有效進攻",
+      "player": 0,
+      "winner": "A"
+    },
+    "IMG_0005:40": {
+      "start": 792.7,
+      "end": 795.8333,
+      "kind": "有效進攻",
+      "player": 2,
+      "winner": "B"
+    },
+    "IMG_0005:41": {
+      "start": 804.5333,
+      "end": 808.5,
+      "kind": "有效進攻",
+      "player": 3,
+      "winner": "B"
     }
   }
 }
